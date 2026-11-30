@@ -1,0 +1,22 @@
+{
+  "method3_verdict": "AGREE",
+  "method3_primary": "AGREE",
+  "method3_nj": "AGREE",
+  "method3_reason": "primary AGREE (nearest reference is in S_cov and d_cov < d_flu (strict): AGREE); NJ topology concurs (rooted NJ: {Q + S_cov} is a clade excluding S_flu and the outgroup: supports AGREE)",
+  "fasta_sha256": "787a51c247a3fa2195f75989a28783e6edbe3ff38c76117115a87349ababa0b3",
+  "nearest": {"accession": "NC_004718.3", "kind": "S_cov", "intersection": 1457, "union": 58141, "J": 0.025059768494, "D_J": 0.974940231506, "D_M": 0.143718824223, "selected_by": "D_M"},
+  "d_cov": "placeholder-dominated (2 of 6 pairs J=0; finite-only mean 0.3324332597)",
+  "d_flu": "placeholder-dominated (7 of 7 pairs J=0; finite-only mean undefined)",
+  "test1_letter_unchanged": "B-blast",
+  "primary_reason": "nearest reference is in S_cov and d_cov < d_flu (strict): AGREE",
+  "primary_ambiguous_case": false,
+  "nj_reason": "rooted NJ: {Q + S_cov} is a clade excluding S_flu and the outgroup: supports AGREE",
+  "nj_q_plus_s_cov_is_clade": true,
+  "nj_q_plus_s_flu_is_clade": false,
+  "nj_smallest_clade_containing_q": "NC_045512.2,NC_004718.3",
+  "nj_q_ties": 5,
+  "d_cov_detail": {"n": 6, "n_J0_placeholder": 2, "mean_D_M": null, "finite_only_mean_D_M": 0.332433259724, "placeholder_rule": "J=0 pair counts as L > any finite D_M, L -> infinity"},
+  "d_flu_detail": {"n": 7, "n_J0_placeholder": 7, "mean_D_M": null, "finite_only_mean_D_M": null, "placeholder_rule": "J=0 pair counts as L > any finite D_M, L -> infinity"},
+  "k": 21,
+  "engine": "engine3-claude kmer3 (Rust std-only, rustc +1.89.0)"
+}
