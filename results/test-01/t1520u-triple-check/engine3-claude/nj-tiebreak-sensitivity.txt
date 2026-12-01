@@ -1,0 +1,5 @@
+permutations	5000
+q_plus_s_cov_clade	5000
+q_plus_s_flu_clade	0
+neither	0
+runs_with_Q_ties	5000

@@ -1,0 +1,9 @@
+{
+  "method2_verdict": "AGREE",
+  "method2_attempt": "T-full",
+  "method2_reason": "The tree rooted on NC_140766.1 contains a monophyletic clade of Q and all six S_cov genomes, excluding all seven S_flu genomes and the outgroup. The critical branch meets both frozen support thresholds.",
+  "fasta_sha256": "787a51c247a3fa2195f75989a28783e6edbe3ff38c76117115a87349ababa0b3",
+  "sh_alrt": 100,
+  "ufboot": 100,
+  "test1_letter_unchanged": "B-blast"
+}

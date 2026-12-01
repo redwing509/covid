@@ -1,0 +1,17 @@
+source /workspace/covid-tools/env.sh
+TZ=America/Los_Angeles date -Is
+hostname
+nice -n 19 ionice -c3 mafft --version
+nice -n 19 ionice -c3 iqtree --version
+sha256sum /workspace/covid/data/raw/test-01/fasta/all-selected.fasta
+jq -r '([.query], (.cov | to_entries | map(.value)), [((.flu_a + .flu_b)[]) | .segs | sort_by(.segment) | map(.accession)][], [.outgroup]) | if length == 6 then .[] else . end | if type == "array" then join(" ") else . end' /workspace/covid/results/test-01/selection.json > genomes.txt
+rustc +1.89.0 --edition=2021 -O runner.rs -o runner
+./runner > runner.stdout 2> runner.stderr
+
+Commands issued by runner for T-full
+# From t-full/
+nice -n 19 ionice -c3 mafft --auto --maxiterate 1000 --thread 1 in.fa > aln.fa 2> mafft.stderr
+# runner.rs drops columns with a gap fraction greater than 0.50
+/usr/bin/python3 /workspace/covid/tools/test01_mean_pairwise_identity.py aln.filtered.fa
+# From the newly created empty t-full/iqtree/ directory, if the identity gate passes
+nice -n 19 ionice -c3 iqtree -s ../aln.filtered.fa -m MFP --ufboot 1000 --alrt 1000 --seed 12345 -T 1 -o NC_140766.1 -pre tree
