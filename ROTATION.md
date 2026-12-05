@@ -31,6 +31,21 @@ This is a long list of units, not a conclusion. Later claimants or sub-questions
 Test 1 was run on the decision host on 21 Nov 2026, evening Pacific Time, as a manual Covid unit run requested by James t1252u / t1253u after the t1251u hold lift. The pre-registered letter is **B-blast**. Write-up: [`results/test-01/TEST-01-RESULT.md`](results/test-01/TEST-01-RESULT.md). No email was sent. The pull request that carries this run is not merged without James's yes.
 
 
-## Unit 2, first sub-unit (t1358u)
+## Triple check (t1520u)
 
+James t1520u (29 Nov 2026, 9:43 PM PST): every result is held to a triple check before a PR, and any result that needs a code engine is held to three independent engines. Codex, Claude, and Grok Bot each build at most one engine; if engines must be built, Codex and Claude build them. New project code is in Rust; BLAST, MAFFT, and IQ-TREE stay as they are.
+
+Test 1 letter remains **B-blast** (engine 1, BLAST+, already run). Engines 2 and 3 were launched off-rotation on 29 Nov 2026, evening Pacific Time, under the frozen Q-17 agreement rule in [`tests/PRE-REGISTERED-AGREEMENT-Q17.md`](tests/PRE-REGISTERED-AGREEMENT-Q17.md), with the builder/implementation amendment recorded outside this public repository (box path `/workspace/covid-t1520u-triple-check/PRE-REGISTERED-AMENDMENT-T1520U.md`). Codex builds/runs the MAFFT + IQ-TREE engine; Claude builds/runs a std-only Rust k-mer engine. The earlier Q-17 verification (PR #2) is historical and does not satisfy the one-builder-per-engine rule. Results will be reported as-is. Nothing in this note is a merge or a new letter.
+
+Unit 2 literature write-ups (isolation and culture; electron microscopy) require independent Codex and Claude citation checks in addition to the controller check. No email.
+
+## t1520u / t1535u Test 1 engine results (30 Nov 2026)
+
+Engines 2 and 3 finished and were peer-reviewed for accuracy, then pushed to this PR #2 branch (no merge). The Test 1 letter remains **B-blast**.
+
+- Engine 2 (Codex, MAFFT 7.526 + IQ-TREE 3.1.4): **AGREE** on T-full (T-protocol INCONCLUSIVE, C-homology). Write-up: [`results/test-01/t1520u-triple-check/engine2-codex/METHOD2-SUMMARY.md`](results/test-01/t1520u-triple-check/engine2-codex/METHOD2-SUMMARY.md).
+- Engine 3 (Claude, std-only Rust k-mer): **AGREE**. Write-up: [`results/test-01/t1520u-triple-check/engine3-claude/METHOD3-SUMMARY.md`](results/test-01/t1520u-triple-check/engine3-claude/METHOD3-SUMMARY.md). Codex accuracy re-review r3: **PASS**.
+- Reviews: [`results/test-01/t1520u-triple-check/GROKBOT-ENGINE-REVIEW.md`](results/test-01/t1520u-triple-check/GROKBOT-ENGINE-REVIEW.md), [`peer-review/cross-claude-reviews-e2/REVIEW.md`](results/test-01/t1520u-triple-check/peer-review/cross-claude-reviews-e2/REVIEW.md), [`peer-review/cross-codex-reviews-e3-r3/REVIEW.md`](results/test-01/t1520u-triple-check/peer-review/cross-codex-reviews-e3-r3/REVIEW.md).
+- The implementation amendment is now in this folder: [`results/test-01/t1520u-triple-check/PRE-REGISTERED-AMENDMENT-T1520U.md`](results/test-01/t1520u-triple-check/PRE-REGISTERED-AMENDMENT-T1520U.md).
+## Unit 2, first sub-unit (t1358u)
 Pathogen-existence checks, isolation and culture only, were run as bite-size Hermes jobs on 24 Nov 2026, Pacific Time, on NVIDIA NIM Nemotron 3.5 Super VL, then citation-checked by fetching the cited pages. Write-up: [`results/unit-02-isolation-culture/UNIT-02-ISOLATION-CULTURE.md`](results/unit-02-isolation-culture/UNIT-02-ISOLATION-CULTURE.md). This does not finish the rest of unit 2 (electron microscopy, transmission, animal challenge, variant tracking), and it is not a conclusion about H-A or H-B. No email was sent. The pull request that carries this write-up is not merged without James's yes.

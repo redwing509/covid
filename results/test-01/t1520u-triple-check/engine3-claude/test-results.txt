@@ -1,0 +1,45 @@
+   Compiling kmer3 v0.1.0 (/workspace/covid-t1520u-triple-check/engine3-claude/engine)
+    Finished `release` profile [optimized] target(s) in 1.73s
+     Running unittests src/lib.rs (target/release/deps/kmer3-f699889019081313)
+
+running 2 tests
+test unit::fasta_parse_keeps_case_and_first_token ... ok
+test unit::sha256_vectors ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/main.rs (target/release/deps/kmer3-285a8d763f746198)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/constructed.rs (target/release/deps/constructed-facd4649b9bd1369)
+
+running 16 tests
+test canonical_matches_bruteforce_and_is_strand_symmetric ... ok
+test canonical_small_examples ... ok
+test case_agree ... ok
+test case_all_disjoint_uses_dj_and_ties ... ok
+test case_disagree_by_mean_although_nearest_is_cov ... ok
+test case_disagree_nearest_flu ... ok
+test case_inconclusive_empty_set ... ok
+test case_inconclusive_nearest_outgroup ... ok
+test case_inconclusive_tie_cov_vs_flu ... ok
+test case_inconclusive_tie_within_cov ... ok
+test concatenation_sorted_no_spacer ... ok
+test conflict_is_inconclusive ... ok
+test jaccard_counts_and_exact_compare ... ok
+test mash_distance_formula ... ok
+test nj_recovers_additive_tree ... ok
+test placeholder_mean_ordering ... ok
+
+test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.08s
+
+   Doc-tests kmer3
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+exit 0
