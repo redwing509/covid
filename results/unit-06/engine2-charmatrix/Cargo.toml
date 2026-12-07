@@ -1,0 +1,12 @@
+[package]
+name = "unit06-e2"
+version = "0.1.0"
+edition = "2021"
+description = "Covid unit 6 engine 2: planar tissue stack, characteristic-matrix (Born & Wolf) method, std-only"
+license = "MIT"
+
+[dependencies]
+
+[profile.release]
+opt-level = 3
+debug = false
