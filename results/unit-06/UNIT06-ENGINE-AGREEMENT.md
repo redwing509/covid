@@ -99,3 +99,11 @@ engine 3 to ~1e-8 after Richardson), before the full comparison. Whole-grid resu
 * Rule D: `TABLE_GATE PASS` for both new engines (18 external reference values each).
 * Monte-Carlo run started 7 Dec 2026 11:51 AM PST (engine 2, vps3, 3 threads, nice 10, 20 seeds x 10000 samples) and 11:57 AM PST (engine 3, box, 2 threads, nice 10, 20 seeds x 5000 samples).
   The rule B comparison is run by `compare/compare_mc.py` after both finish (see `MC-REPORT.md`). Until it exists, rule B is NOT satisfied and unit 6 does not yet meet the 2-engine rule.
+* Rule B (Monte Carlo percentile curves), finished 7 Dec 2026 2:09 PM PST: see `mc/MC-REPORT.md` (re-run of `compare/compare_mc.py` on the same inputs reproduced it byte for byte, SHA-256 9655d333...).
+  Engine 2 20 seeds, engine 3 20 seeds, engine 1 20 seeds. OVERALL PASS: B1 peak(grid) e2-e1 0.39 % |z|>3.5, max |z| 4.80, mean z -0.030;
+  B1 R e2-e1 0.39 %, 4.91, -0.011; B2 R e3-e1 0.25 %, 4.53, -0.069; B3 dense peak e3-e2 0.18 %, 4.48, +0.146; B3b R e3-e2 0.27 %, 4.41, -0.153.
+  The largest relative p50 difference was 4.664 % (B2, stack/freq (4, 6)); the rule says only "reported (expected < 1 %)", so this is above
+  the expectation but not a pass criterion. Not investigated further here. Thresholds unchanged.
+* Citation check of the Gabriel 1996 Table 1 rows (7 Dec 2026, about 2:25 PM PST): the publisher PDF copy was opened and all five tissue
+  rows used by the engines match it, including the skin (wet) and fat (infiltrated) rows that were open above. Authors, title, journal,
+  volume and pages 2271–2293 also match Crossref (DOI 10.1088/0031-9155/41/11/003). See `CITATION-CHECK-GABRIEL1996.md`.
