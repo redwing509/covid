@@ -111,3 +111,8 @@ engine 3 to ~1e-8 after Richardson), before the full comparison. Whole-grid resu
   R p50 over seeds: engine 1 mean 0.08231 (sd 0.00517), engine 2 0.07858 (sd 0.00103), engine 3 0.07848 (sd 0.00180). Engines 2 and 3 agree
   with each other to 0.13 %; engine 1 is the outlier and has the larger seed-to-seed spread, consistent with its 500 samples per seed against
   10000 (engine 2) and 5000 (engine 3). The gap is within engine 1's own seed noise (z about -3.2 for that cell).
+* Status after the above (7 Dec 2026, about 2:55 PM PST; the pre-registered text above is not edited): the citation check named as open in
+  "Known limit of the independence" and in "Outcome rule" is done, see `CITATION-CHECK-GABRIEL1996.md` (skin (wet) and fat (infiltrated)
+  Table 1 rows MATCH the opened publisher PDF copy). What remains before a PR is the review set (t997u; Claude slot staged, not sent,
+  Claude hold t1825u) and James's per-PR yes. Free-model review (Nemotron on vps3, job 20261207-233801): PASS WITH NITS; findings listed in
+  /workspace/covid-unit06-engines/review/FREE-MODEL-REVIEW.md (outside the repo).
