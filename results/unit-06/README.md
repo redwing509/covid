@@ -1,0 +1,27 @@
+# Covid unit 6 (SAR and photon energy): independent engines 2 and 3
+
+MODEL-ONLY physics (planar skin / fat / muscle stack under a plane wave, 0.6 to 60 GHz). Not medical advice; no deployed-field
+claim (SAR is per 1 W/m^2 incident intensity). Rule and outcome: [`UNIT06-ENGINE-AGREEMENT.md`](UNIT06-ENGINE-AGREEMENT.md).
+
+| engine | where | method | independence |
+|---|---|---|---|
+| 1 | `engine1-reference/` (driver) + cancer-cure `ccq.analytic` on mail | layer-amplitude transfer matrix, Python/numpy | built earlier by Grok Bot |
+| 2 | `engine2-charmatrix/` | Born & Wolf characteristic matrices of tangential fields, outgoing-wave substrate; complex ln/exp Cole-Cole; own xoshiro256** | no code shared with 1 or 3 |
+| 3 | `engine3-fdfd/` | 1-D finite-difference frequency-domain Helmholtz solve on a tridiagonal complex system, exact outgoing boundary conditions, 2 grids + Richardson, parabola-refined peak; real closed-form Cole-Cole; own splitmix64 | no code shared with 1 or 2; no transfer matrix |
+
+Build and run (Rust 1.89.0, std only, no crates):
+
+```
+cd engine2-charmatrix && cargo +1.89.0 build --release
+./target/release/unit06-e2 gate                       # external dielectric-table check
+./target/release/unit06-e2 sweep OUT                  # 24 stacks x 61 f x 3 angles x TE/TM
+./target/release/unit06-e2 mc OUT SEEDS SAMPLES THREADS [SEED0]
+./target/release/unit06-e2 summary                    # photon energy
+# engine3-fdfd: same commands, binary unit06-e3 (`photon` instead of `summary`)
+python3 compare/compare_det.py E1_DIR E2_DIR E3_DIR REPORT.md
+python3 compare/compare_mc.py  E1_DIR E2_DIR E3_DIR REPORT.md
+```
+
+`outputs/` holds the deterministic sweeps of engines 2 and 3 and `DET-REPORT.md`. Engine 1's outputs stay on mail
+(`/opt/covid-tools/unit06-sar/results`) and in `/workspace/covid-unit06-engines/e1-results` on the box.
+`compare/finish-unit06.sh` waits for the Monte-Carlo runs and then writes `MC-REPORT.md`.
