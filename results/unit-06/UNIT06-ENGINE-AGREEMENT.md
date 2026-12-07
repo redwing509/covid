@@ -107,3 +107,7 @@ engine 3 to ~1e-8 after Richardson), before the full comparison. Whole-grid resu
 * Citation check of the Gabriel 1996 Table 1 rows (7 Dec 2026, about 2:25 PM PST): the publisher PDF copy was opened and all five tissue
   rows used by the engines match it, including the skin (wet) and fat (infiltrated) rows that were open above. Authors, title, journal,
   volume and pages 2271–2293 also match Crossref (DOI 10.1088/0031-9155/41/11/003). See `CITATION-CHECK-GABRIEL1996.md`.
+* Controller look at the 4.664 % p50 gap (7 Dec 2026, about 2:30 PM PST; observation only, no threshold change): at stack/freq (4, 6),
+  R p50 over seeds: engine 1 mean 0.08231 (sd 0.00517), engine 2 0.07858 (sd 0.00103), engine 3 0.07848 (sd 0.00180). Engines 2 and 3 agree
+  with each other to 0.13 %; engine 1 is the outlier and has the larger seed-to-seed spread, consistent with its 500 samples per seed against
+  10000 (engine 2) and 5000 (engine 3). The gap is within engine 1's own seed noise (z about -3.2 for that cell).
