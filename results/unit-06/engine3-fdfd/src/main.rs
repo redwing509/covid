@@ -79,6 +79,7 @@ struct Sol {
     pl: Vec<f64>,
     pr: Vec<f64>,
     h: Vec<f64>,
+    cm: Vec<usize>,
 }
 
 fn solve(f: f64, layers: &[Medium], last: Z, theta_deg: f64, te: bool, ppw: f64, refine: usize) -> Sol {
@@ -158,7 +159,10 @@ fn solve(f: f64, layers: &[Medium], last: Z, theta_deg: f64, te: bool, ppw: f64,
     fnode[0] = IU.mul(kz0).mul(Z(2.0, 0.0).sub(u[0]));
     fnode[nn - 1] = IU.mul(kzs).mul(u[nn - 1]).div(p(nm - 1));
     for i in 1..nn - 1 {
-        fnode[i] = fcell[i - 1].add(fcell[i]).sc(0.5);
+        // F' = -g u inside a cell, and g jumps at material interfaces, so an average of the two
+        // neighbouring midpoint fluxes would be only first order there. Use the left-sided relation
+        // F_i = F_{i-1/2} - (h/2) g u_i, which equals the right-sided one by the node equation.
+        fnode[i] = fcell[i - 1].sub(g(cm[i - 1]).mul(u[i]).sc(0.5 * h[i - 1]));
     }
     // rho*SAR at a node, evaluated with the dielectric of cell c
     let pw = |c: usize, node: usize| -> f64 {
@@ -190,6 +194,7 @@ fn solve(f: f64, layers: &[Medium], last: Z, theta_deg: f64, te: bool, ppw: f64,
         z += h[c];
     }
     let hh = h.clone();
+    let cmm = cm.clone();
     // flux leaving through the far end (exact outgoing condition): Re(conj(u) v)/(k0 cos), v = Y_s u
     let ys = if te { kzs } else { kzs.div(eps[nm - 1]) };
     let end = u[nn - 1].n2() * ys.0 / (k0 * cth);
@@ -197,7 +202,7 @@ fn solve(f: f64, layers: &[Medium], last: Z, theta_deg: f64, te: bool, ppw: f64,
     let layer_abs: Vec<f64> = absl[..nm - 1].to_vec();
     let bal = (1.0 - r - layer_abs.iter().sum::<f64>() - into).abs();
     let _ = Z::conj;
-    Sol { r, absl: layer_abs, into, peak, peak_z, bal, pl, pr, h: hh }
+    Sol { r, absl: layer_abs, into, peak, peak_z, bal, pl, pr, h: hh, cm: cmm }
 }
 
 /// two-grid solution with Richardson extrapolation of the O(h^2) quantities
@@ -205,21 +210,56 @@ fn solve_rich(f: f64, layers: &[Medium], last: Z, th: f64, te: bool, ppw: f64) -
     let a = solve(f, layers, last, th, te, ppw, 1);
     let b = solve(f, layers, last, th, te, ppw, 2);
     let ex = |x: f64, y: f64| y + (y - x) / 3.0;
-    // peak: coarse cell c <-> fine cells 2c (left end) and 2c+1 (right end), same positions
+    // peak: coarse cell c <-> fine cells 2c (left end) and 2c+1 (right end), same positions.
+    // Node values are extrapolated first; inside a medium the maximum node is refined by the vertex of the
+    // parabola through its two neighbours (error O(h^4) in the sampling of a smooth maximum).
     let mut peak = 0.0f64;
     let mut peak_z = 0.0f64;
     let mut z = 0.0;
-    for c in 0..a.pl.len() {
-        let l = ex(a.pl[c], b.pl[2 * c]);
-        let r = ex(a.pr[c], b.pr[2 * c + 1]);
-        if l > peak { peak = l; peak_z = z; }
-        z += a.h[c];
-        if r > peak { peak = r; peak_z = z; }
+    let nc = a.pl.len();
+    let mut c = 0;
+    while c < nc {
+        let m = a.cm[c];
+        let mut c1 = c;
+        while c1 < nc && a.cm[c1] == m { c1 += 1; }
+        // nodes of this medium
+        let mut vals: Vec<f64> = (c..c1).map(|k| ex(a.pl[k], b.pl[2 * k])).collect();
+        vals.push(ex(a.pr[c1 - 1], b.pr[2 * (c1 - 1) + 1]));
+        let mut zz = Vec::with_capacity(vals.len());
+        let mut acc = z;
+        for k in c..c1 { zz.push(acc); acc += a.h[k]; }
+        zz.push(acc);
+        // argmax node of this medium, then a 3-node parabola (interior: centred; at a medium end: the
+        // two nearest inward neighbours, accepted only if the vertex falls inside the first cell)
+        let nv = vals.len();
+        let mut im = 0;
+        for i in 1..nv { if vals[i] > vals[im] { im = i; } }
+        let (mut val, mut zp) = (vals[im], zz[im]);
+        if nv >= 3 {
+            let (i0, lo_ok) = if im == 0 { (1usize, true) } else if im == nv - 1 { (nv - 2, true) } else { (im, true) };
+            let _ = lo_ok;
+            let den = vals[i0 - 1] - 2.0 * vals[i0] + vals[i0 + 1];
+            if den < 0.0 {
+                let off = 0.5 * (vals[i0 - 1] - vals[i0 + 1]) / den; // vertex at node i0 + off (cells)
+                let vv = vals[i0] - 0.25 * (vals[i0 - 1] - vals[i0 + 1]) * off;
+                let pos = i0 as f64 + off;
+                // accept the vertex when it lies within one cell of the argmax node and inside the medium
+                if (pos - im as f64).abs() <= 1.0 && pos >= 0.0 && pos <= (nv - 1) as f64 && vv >= val {
+                    let k = pos.floor() as usize;
+                    let k = k.min(nv - 2);
+                    val = vv;
+                    zp = zz[k] + (pos - k as f64) * (zz[k + 1] - zz[k]);
+                }
+            }
+        }
+        if val > peak { peak = val; peak_z = zp; }
+        z = acc;
+        c = c1;
     }
     let absl: Vec<f64> = a.absl.iter().zip(&b.absl).map(|(x, y)| ex(*x, *y)).collect();
     let (r, into) = (ex(a.r, b.r), ex(a.into, b.into));
     let bal = (1.0 - r - absl.iter().sum::<f64>() - into).abs();
-    Sol { r, absl, into, peak, peak_z, bal, pl: vec![], pr: vec![], h: vec![] }
+    Sol { r, absl, into, peak, peak_z, bal, pl: vec![], pr: vec![], h: vec![], cm: vec![] }
 }
 
 // ---------------------------------------------------------------- spec: stacks, grid

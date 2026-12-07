@@ -83,3 +83,19 @@ James's per-PR yes are still needed.
 ## Tolerance provenance
 A1-A4 were chosen after a one-stack, one-row smoke check of engines 2 and 3 (stack 0, 0.6 GHz: engine 2 matched engine 1 to ~1e-14,
 engine 3 to ~1e-8 after Richardson), before the full comparison. Whole-grid results were not looked at when setting them.
+
+## Execution log (append-only; thresholds above were not changed)
+
+* 7 Dec 2026 11:52 AM PST: first full deterministic comparison (rule A). A1 (engine 2 vs engine 1) and A2 (engine 3 vs engine 1)
+  passed. **A3 failed** (engine 3 vs engine 2 dense peak SAR, 960 of 8784 rows, worst 3.4e-3, all TM and near an
+  interface). Cause found in engine 3: the node flux u'/p was the average of the two neighbouring midpoint fluxes, which is only
+  first order where g = kz^2/p jumps at a material interface. Fix (engine 3 code only): left-sided relation F_i = F_(i-1/2) - (h/2) g u_i.
+* A3 then failed on 365 rows at 2.1e-4: the sampled maximum of an interior standing-wave peak (node sampling). Fix (engine 3
+  post-processing only): vertex of a 3-node parabola around the maximum node of each medium. Then 20 rows failed at 2.1e-4 where the maximum lies just
+  inside a layer end; the parabola was extended to the two inward neighbours at a medium end. Final A3 worst 2.0e-6. Tolerances A1-A4 unchanged; no engine 1 or engine 2 change.
+  The final committed engine 3 is the one used for the sweep and the Monte-Carlo run below.
+* Final rule A result (engine 1 outputs from mail `/opt/covid-tools/unit06-sar/results`, 24 tmm files): see `DET-REPORT.md` in this directory. PASS.
+* Rule C (photon energy): engines 2 and 3 print E_min = 2.481400618154315e-06 eV and E_max = 2.481400618154315e-04 eV, bit-identical to engine 1's SUMMARY.json. PASS.
+* Rule D: `TABLE_GATE PASS` for both new engines (18 external reference values each).
+* Monte-Carlo run started 7 Dec 2026 11:51 AM PST (engine 2, vps3, 3 threads, nice 10, 20 seeds x 10000 samples) and 11:57 AM PST (engine 3, box, 2 threads, nice 10, 20 seeds x 5000 samples).
+  The rule B comparison is run by `compare/compare_mc.py` after both finish (see `MC-REPORT.md`). Until it exists, rule B is NOT satisfied and unit 6 does not yet meet the 2-engine rule.

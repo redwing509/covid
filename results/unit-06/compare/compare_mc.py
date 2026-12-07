@@ -6,6 +6,7 @@ import csv, sys, math, os, glob
 e1d, e2d, e3d, rep = sys.argv[1:5]
 K2 = int(sys.argv[5]) if len(sys.argv) > 5 else 20
 K3 = int(sys.argv[6]) if len(sys.argv) > 6 else 20
+STACKS = [int(x) for x in os.environ.get('STACKS', ','.join(map(str, range(24)))).split(',')]
 def rd(p):
     with open(p) as fh:
         r = csv.reader(fh); next(r)
@@ -16,13 +17,13 @@ C2 = {"peak": (1, 2, 3), "R": (4, 5, 6), "dense": (10, 11, 12)}
 C3 = {"R": (1, 2, 3), "dense": (4, 5, 6)}
 def load(d, pat, ns):
     out = {}
-    for s in range(24):
+    for s in STACKS:
         fl = sorted(glob.glob(os.path.join(d, pat.format(s=s))))
         if len(fl) < ns: raise SystemExit(f"{d} stack {s}: found {len(fl)} seed files, need {ns}")
         out[s] = [rd(f) for f in fl[:ns]]
     return out
 D1 = {}
-for s in range(24):
+for s in STACKS:
     fl = sorted(glob.glob(os.path.join(e1d, f"mc_s{s:02d}_seed*.csv")))
     assert len(fl) == 20, (s, len(fl))
     D1[s] = [rd(f) for f in fl]
@@ -37,7 +38,7 @@ def stats(D, s, fi, col):
 
 def compare(A, ca, B, cb, name, key):
     zs = []; maxrel = 0.0; worst = None
-    for s in range(24):
+    for s in STACKS:
         for fi in range(61):
             for q in range(3):
                 ma, sa, na = stats(A, s, fi, ca[key][q])
