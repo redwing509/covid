@@ -1,0 +1,5 @@
+=== stdout
+=== stderr
+selection S_cov accessions are not unique
+=== rc
+1

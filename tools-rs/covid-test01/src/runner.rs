@@ -16,7 +16,7 @@ impl Log {
 }
 
 /// `subprocess.run(..., text=True)` output: universal newlines.
-fn text(b: &[u8]) -> String {
+pub fn text(b: &[u8]) -> String {
     String::from_utf8_lossy(b)
         .replace("\r\n", "\n")
         .replace('\r', "\n")
@@ -28,7 +28,7 @@ pub struct Out {
     pub code: i32,
 }
 
-fn exec(full: &[String], cwd: &Path) -> R<Out> {
+pub fn exec(full: &[String], cwd: &Path) -> R<Out> {
     let o = Command::new(&full[0])
         .args(&full[1..])
         .current_dir(cwd)

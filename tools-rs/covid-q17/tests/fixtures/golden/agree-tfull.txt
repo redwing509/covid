@@ -1,0 +1,1975 @@
+=== stdout
+{
+  "d_cov": 0.10842320225116608,
+  "d_flu": 1.2647943633816918,
+  "fasta_sha256": "0b83ccafba05c9d6adfc0831f042e742cd9a57306b29465e678dc979c0e86537",
+  "method2_attempt": "T-full",
+  "method2_reason": "Q groups with S_cov to the exclusion of S_flu with support at threshold",
+  "method2_verdict": "AGREE",
+  "method3_nj": "AGREE",
+  "method3_primary": "AGREE",
+  "method3_reason": "nearest reference is in S_cov and mean d_cov < d_flu",
+  "method3_verdict": "AGREE",
+  "nearest": {
+    "D_J": 0.37209302325581395,
+    "D_M": 0.012357675975480216,
+    "jaccard": 0.627906976744186,
+    "kind": "S_cov",
+    "name": "XC000005.1",
+    "used": 0.012357675975480216
+  },
+  "q17_verification": "PASS",
+  "status": "Q-17 PASS (letter remains B-blast)",
+  "test1_letter_unchanged": "B-blast",
+  "written_at": "@NOW@"
+}
+=== stderr
+=== rc
+0
+=== results/test-01/q17/SUMMARY.json
+{
+  "d_cov": 0.10842320225116608,
+  "d_flu": 1.2647943633816918,
+  "fasta_sha256": "0b83ccafba05c9d6adfc0831f042e742cd9a57306b29465e678dc979c0e86537",
+  "method2_attempt": "T-full",
+  "method2_reason": "Q groups with S_cov to the exclusion of S_flu with support at threshold",
+  "method2_verdict": "AGREE",
+  "method3_nj": "AGREE",
+  "method3_primary": "AGREE",
+  "method3_reason": "nearest reference is in S_cov and mean d_cov < d_flu",
+  "method3_verdict": "AGREE",
+  "nearest": {
+    "D_J": 0.37209302325581395,
+    "D_M": 0.012357675975480216,
+    "jaccard": 0.627906976744186,
+    "kind": "S_cov",
+    "name": "XC000005.1",
+    "used": 0.012357675975480216
+  },
+  "q17_verification": "PASS",
+  "status": "Q-17 PASS (letter remains B-blast)",
+  "test1_letter_unchanged": "B-blast",
+  "written_at": "@NOW@"
+}
+<<EOF>>
+=== results/test-01/q17/commands.log
+
+# Q-17 start @NOW@
+# FASTA sha256=0b83ccafba05c9d6adfc0831f042e742cd9a57306b29465e678dc979c0e86537
+$ nice -n 19 @CRATE@/tests/fake-bin/mafft --version
+# cwd=@ROOT@/results/test-01/q17
+v7.526 (2024/Apr/26)
+# exit=0
+$ nice -n 19 @CRATE@/tests/fake-bin/iqtree3 --version
+# cwd=@ROOT@/results/test-01/q17
+IQ-TREE version 3.1.4 for Linux x86 64-bit built (fake)
+# exit=0
+# tool versions ok: MAFFT 7.526, IQ-TREE 3.1.4
+$ nice -n 19 @CRATE@/tests/fake-bin/mafft --auto --maxiterate 1000 --thread 1 @ROOT@/results/test-01/q17/work/t-full/combined.full.fa
+# cwd=@ROOT@/results/test-01/q17/work/t-full
+>XQ000001.1
+ACCAACCGTTGCGTTATTAAGACCTACCTTTTCAGTTACCCGACATAAACCCACTAATTC
+CGGGGACCTTGCTGAGCAGGTCACTATGCACACATCGATGCCGAGCACAGCATTCGCACG
+AACCCTATAACCAGCTCCAGGCTTACCAACCCGTGTATGCCCGTATCAGGGACTCTACCC
+CGTTATAGGCGTGCTGCACTCCTGGTCACCGACTCACGTTGACGCAAATTGGGAGGCTCG
+GTGGAGTGATCGCTAAAGATGATGTACCCTGACGCAGTTCACGGCCCCGTCTAAATTTCT
+--------------------------------------------------
+>XF010101.1
+AACTAGGCCCCGGGCGCGTGGACACTTATATGTTTNNNNNNNNNNTGCCCGGCATCTACG
+CTGCACAGGTGGATTTTACTNNNNNNNNNNTGGGTGCACTGTGGGTTGACGTACATTCTC
+CATAANNNNNNNNNNAAATTGCCGCGAATACTCCCGGCGATAATGAGGATNNNNNNNNNN
+CCCAAGAAAGAAGGTGTGCAGGTCTTCTTTGGGGTNNNNNNNNNNACAGCCAAAAAAATG
+AATGCTTACTCTGAATTTACNNNNNNNNNNGACCGGGCAGGATCGGTAAGGCACACCTCG
+TGCGANNNNNNNNNNGGTGACAATAACGGAGGAGTTATCACGAAACAACC
+>XF020101.1
+AACTAGGGCCAGGGCGCGTGGACACTTATAGGTTTNNNNNNNNNNAGCCCGGCCTTTACG
+CAGCACAGGTGGATTTTACTNNNNNNNNNNTGGGTTCTCAGTGGGTTGACGTACATTCTC
+CGTGANNNNNNNNNNAAATTGGGGTGAAACCTCCCGGCGATAATGAGCATNNNNNNNNNN
+CCCAGGAAACAAGTTGTCCAGGTCTTCTTTGGGGTNNNNNNNNNNACAGCCAAAAAAATG
+AATGCTTACTCAGAATTTGCNNNNNNNNNNGACCGGGCAGGATCGGTAAGGCACACCTCG
+TTCGANNNNNNNNNNGGGGACAATATCGAAGCAGTTAACACGAAACACCC
+>XF030101.1
+AACTAGGTGCAGGGCGCGTGGACCCTTATAGGTTTNNNNNNNNNNTGCACGGCCTCTACG
+CAGCACAGGTGGATTTTACTNNNNNNNNNNTGGGTTCTCAGTGGGTTAACGTAGATTCTC
+CGTAANNNNNNNNNNAAATTGCCGTGAAGACTCCCGGCGATAATGAGGATNNNNNNNNNN
+CCCATGAAAGAAGGTGTGCAGGTCTTCTTTGGGGTNNNNNNNNNNATAGCCAAAAAAATG
+AATGCTTACTTTGAATTTTCNNNNNNNNNNGACCGGGCAGGATCGGTAAGGCACACCTCG
+TGCGANNNNNNNNNNGGTGACATAAACGGAGGAGTTATCACGAAACACCC
+>XF040101.1
+AACTAGGTCGAGGGCGCGTGGACACTTATAGGTTTNNNNNNNNNNTGACCGGCCTGTACG
+CAGCACAGGAGGATTTTACTNNNNNNNNNNTGGGTGCTCATTGGGTTGACGTACATACTC
+CGTAANNNNNNNNNNAAATTTCCATGAATACTCCCGGCGATAATGAGGATNNNNNNNNNN
+CCCAGGAAAGAAGGTGTGCAGGACTTCTTTGGGGTNNNNNNNNNNACCGCCAAAAGAATG
+AATGCTTACTCTTAATTTGCNNNNNNNNNNGTCCGGGCTGGATCGGTAAGGCACACCTCG
+TCCGANNNNNNNNNNGGTGACAATTACGGAGGATGTATCACGAAACAACC
+>XF050101.1
+AACTAGGTCCAGGGCGCGTTGACACTTTCAGGTTTNNNNNNNNNNTGCCCGGCATCTACG
+CTGCACAGGTGGATTTTACTNNNNNNNNNNTGGGTGCTCAGTGGGTTCACTTACATTCTA
+CATAANNNNNNNNNNAAATTGCCGTGAATTCTCCCGGCGAAAATGAGGATNNNNNNNNNN
+CCCATGAGAAAAGGTGTGCAGGTCTTCTTTGGGGANNNNNNNNNNACAGTCAAAAAAATG
+AATGCTTACTCTGAATTTGCNNNNNNNNNNGATCACGCAGGATCGGTAAGGCACACCTCG
+GGCGANNNNNNNNNNGGTGACAATAATGGAGGCTTTATCACGAAAGACCC
+>XF060101.1
+TAGTAGGTCCAGGCCGCGTGTACACTTATAGGTTTNNNNNNNNNNTGCCCGGAGTCCACG
+CAGCACAGGGCAATTTTAATNNNNNNNNNNTCGGGGCTCAGTGGGTTGATGTACATTCTC
+CGTAANNNNNNNNNNAAATTGCCGTGAATAGTCGCGGCGATAATGAGGATNNNNNNNNNN
+CCCAGGAAAGAAGGTGTGCGGGTCTTATTTGGGGTNNNNNNNNNNACAGGCAAAAAATTG
+AATGGTTACTCTGAATGTGCNNNNNNNNNNGACCGGGGCGGATAGGTAAGGCTCACCTCG
+TGCGANNNNNNNNNNGGTGACAAAAACGGAGGAGTTATCACGATACTCCC
+>XF070101.1
+AACTAGGTCCAGGGCGCGTGGACACTTATAGGTTTNNNNNNNNNNAGCCCGGCCTCTACG
+GAGCACCGTTGGTATTAACTNNNNNNNNNNTGGGTGCCCGGTGGGTTGACGAACACTCTC
+CGTAANNNNNNNNNNAAATTGCCGGGGATTCGTCCGCCGATAAGGAGGAANNNNNNNNNN
+CCCAGGCAAGAGGGTGTGCAGGTCTACTATGAGGTNNNNNNNNNNACTGGCAAAAAACTA
+AATGCTTACTATGAACTTCCNNNNNNNNNNCACCGGGCAAGATCGGGAAGGCACATCTCG
+GGCGANNNNNNNNNNGGTGACAATAACGGAGGATTTGTCACGAAACACCC
+>XC000001.1
+CCCAACCGTTGCGTTATTAACACCTACCTTTTCAGTTACCCGAAATAAACCCACTAATTC
+CGGGGACCTTGCTGAGCAGGTCCCTATGCACACATGTATGCCGATCACAGCCTTCGCACG
+AACCCCATAACCCGCTCCACGCGGCCCAACCCGTGTATGCCTGTATCAGGTACTCTACCC
+CGGTATAGGCGTGCTGCACTCCTGGTCTCCGACTCACGTCGACGCAAATTGTGAGGCTCG
+GTGGAGTGAGTACTAAGGATGATGTACCCTGAATCAGTTCACGGCCCCGTCTATATTACT
+--------------------------------------------------
+>XC000002.1
+cccaaccgttgcgttattaacacctagcttttcagttaccCGAAATAAACCCACTAATTC
+CGGGGACCTTGCTGAGCAGGTCACTGTGCACACATCAATGCCGCGCACAGCATTCCCCCG
+AACCCTATTGCTTGCACCACGCGGACCAACCCGTGTATGCCCGTATCGGGGACTCTACCC
+CTTTATAGACGTGCTGCTCTCCTGGTCACCGACTCACGTCGACGCGACTTGGGAGGCTCG
+GTGGAGTGAGCGCTAAGGATGATGTACCCTGACGCTGTTCACGGCCCCGTCTAAATTTCT
+--------------------------------------------------
+>XC000003.1
+CCCAACCGTTGTGTTATTAACACCTACCTTTACAGTTACCCGAAATAAACCCACTATTTC
+CGGGGACCTTGCTGAGCAGGTCACTATGTACTCATCGATGRCGAGCACATTATTCGCACG
+AACCCTATAACCCGCACCACGGGCACCAACCCGTGTATGCCCGTATCAGGGGCTCTACCC
+CGTTATAGCCGTGCTGCACCnCTGGTCAGCGCCTCACGTTGACGCGTATTGGGAGGCTCG
+GTGGAGAGAGCGCTAAGGATGTTGTACCCTGACGCCGTTCAGGGCCCCGTCTAAATTACT
+--------------------------------------------------
+>XC000004.1
+CCCAACCGTAGCGTTATTAACACCTACCTTTTCAGTTACCCGAAATAAACCCACTAATTC
+CGGGGACCTTGCTGAGCAGGTCACTATGCACACATCGATGCCAAGCACAGCATTCGAACG
+AATCCTATAACCCGAAACAGGCGGTCCAACCCGTGTTTGCCCGTATCAGAGACTCTACCC
+CGTTATAGGCGTTCTGCACTCCTGGTCACGGACTCACGTTTACCAAAATTGGGAGTCTCG
+GTGGAGTGAGCGGTAATGATGATGTACCCTGACGCAGTTGACTGCCGCGACAAAATTTCT
+--------------------------------------------------
+>XC000005.1
+CCCAACCGTTGCGTTATTAAGACCTACCTTTTCAGTTACCCGAAATAAACCCACTAATTC
+CGGGGACCTTGCTGAGCAGGTCACTATGCACACATCGATGCCGAGCACAGCATTCGCACG
+AACCCTATAACCAGCTCCACGCTTACCAACCCGTGTATGCCCGTATCAGGGACTCTACCC
+CGTTATAGGCGTGCTGCACTCCTGGTCACCGACTCACGTTGACGCAAATTGGGAGGCTCG
+GTGGAGTGATCGCTAAGGATGATGTACCCTGACGCAGTTCACGGCCCCGTCTAAATTTCT
+--------------------------------------------------
+>XC000006.1
+GCCGCCCGTTGCGTTATTAACACCTACCTTTGAAGTTACCCGAAATAAACCCACTGATTC
+CGGGGACCTTGCTGAGAAGGTCAATATGCACACATCGATGACGAGGACAAGATTCTCACG
+AACCCTATATCCTGCGCCACGCGGACCAACCCGTGTATGCCCCTGTCCGGGACTTTACTC
+CGTTACAGGGGTGCTGCGCTCCTGGTCACCGACTAACGTTGACCCAAGTTTGGAGGCTCG
+GTGGAGTGATCGCTAGGGATGATGTACCCTGAGGCAGTTCACGGCCCCGTCTTAATTTCT
+--------------------------------------------------
+>XO000001.1
+CGCACCCGTAGGTTGGATACGCGGGACATAATGACATTTACAACGTATAAACCTGATTTC
+CGGGGACCTCCTTTTGAAGGTAATTTCGCTCACATTAGAGCCCCTGGCAGCGGACGCATT
+ACCCGGGGGATCAGGAACACGCGAACCCAGGCCAATACTCTCGTAGCAACTACAAAGCCT
+CGTAACAGTCGTTCTCTGTTGCGTCTTACCTAACAACATTTTTAACTGTTGTAGGGGTAG
+GTTCAGGGCGGGACAAGAATGGATTACTTTGGCACACGACTCCGTTCAATGTGTACAATT
+--------------------------------------------------
+fake mafft @ROOT@/results/test-01/q17/work/t-full/combined.full.fa
+# exit=0
+$ covid-pairwise-identity @ROOT@/results/test-01/q17/work/t-full/t-full.aln.filtered.fa
+# cwd=@ROOT@/results/test-01/q17/work/t-full
+MEAN_PAIRWISE_IDENTITY=0.496683 PAIRS=105
+# exit=0
+$ nice -n 19 @CRATE@/tests/fake-bin/iqtree3 -s @ROOT@/results/test-01/q17/work/t-full/t-full-iqtree/aln.filtered.fa -m MFP --ufboot 1000 --alrt 1000 --seed 12345 -T 1 -o XO000001.1 -pre t-full
+# cwd=@ROOT@/results/test-01/q17/work/t-full/t-full-iqtree
+fake iqtree3 pre=t-full
+# exit=0
+# Q-17 end @NOW@ verification=PASS
+<<EOF>>
+=== results/test-01/q17/method2.json
+{
+  "assessment": {
+    "expected_ok": true,
+    "has_q_cov": true,
+    "has_q_flu": false,
+    "leaves": [
+      "XC000001.1",
+      "XC000002.1",
+      "XC000003.1",
+      "XC000004.1",
+      "XC000005.1",
+      "XC000006.1",
+      "XF010101.1",
+      "XF020101.1",
+      "XF030101.1",
+      "XF040101.1",
+      "XF050101.1",
+      "XF060101.1",
+      "XF070101.1",
+      "XO000001.1",
+      "XQ000001.1"
+    ],
+    "outgroup_label": "inferred-from-monophyly-split",
+    "outgroup_split": true,
+    "q_cov_label": "100/100",
+    "q_cov_sh": 100.0,
+    "q_cov_uf": 100.0,
+    "q_flu_label": null,
+    "q_flu_sh": null,
+    "q_flu_uf": null,
+    "reason": "Q groups with S_cov to the exclusion of S_flu with support at threshold",
+    "verdict": "AGREE"
+  },
+  "attempt": "T-full",
+  "raw": {
+    "aligned_columns": 350,
+    "filtered_columns": 300,
+    "identity_pairs": 105,
+    "iqtree_report": "@ROOT@/results/test-01/q17/work/t-full/t-full-iqtree/t-full.iqtree",
+    "mean_pairwise_identity": 0.496683,
+    "newick": "(((XQ000001.1,XC000005.1)99/100,(XC000001.1,XC000002.1,XC000003.1,XC000004.1)95/99,XC000006.1)100/100,(XF010101.1,XF020101.1,XF030101.1,XF040101.1,XF050101.1,XF060101.1,XF070101.1)100/100,XO000001.1);",
+    "notes": [
+      "Column filter: 350 aligned columns, 300 remaining after dropping gap fraction > 0.50.",
+      "Identity gate output: MEAN_PAIRWISE_IDENTITY=0.496683 PAIRS=105"
+    ],
+    "status": "tree",
+    "sub": null,
+    "treefile": "@ROOT@/results/test-01/q17/work/t-full/t-full-iqtree/t-full.treefile"
+  },
+  "reason": "Q groups with S_cov to the exclusion of S_flu with support at threshold",
+  "t_protocol": {
+    "notes": [
+      "Site-homology trim left zero kept bases in at least one required genome; MAFFT and IQ-TREE were not run (C-homology). Zero genomes: outgroup:outgroup:XO000001.1"
+    ],
+    "status": "INCONCLUSIVE",
+    "sub": "C-homology",
+    "trim": {
+      "genomes": [
+        {
+          "header": "XQ000001.1",
+          "kept_bases": 256,
+          "kind": "Q",
+          "org": "Q",
+          "trimmed_len": 256
+        },
+        {
+          "header": "XF010101.1",
+          "kept_bases": 280,
+          "kind": "S_flu",
+          "org": "Influenza A virus (synthetic 1)",
+          "trimmed_len": 350
+        },
+        {
+          "header": "XF020101.1",
+          "kept_bases": 280,
+          "kind": "S_flu",
+          "org": "Influenza A virus (synthetic 2)",
+          "trimmed_len": 350
+        },
+        {
+          "header": "XF030101.1",
+          "kept_bases": 280,
+          "kind": "S_flu",
+          "org": "Influenza A virus (synthetic 3)",
+          "trimmed_len": 350
+        },
+        {
+          "header": "XF040101.1",
+          "kept_bases": 280,
+          "kind": "S_flu",
+          "org": "Influenza A virus (synthetic 4)",
+          "trimmed_len": 350
+        },
+        {
+          "header": "XF050101.1",
+          "kept_bases": 280,
+          "kind": "S_flu",
+          "org": "Influenza B virus (synthetic 5)",
+          "trimmed_len": 350
+        },
+        {
+          "header": "XF060101.1",
+          "kept_bases": 280,
+          "kind": "S_flu",
+          "org": "Influenza B virus (synthetic 6)",
+          "trimmed_len": 350
+        },
+        {
+          "header": "XF070101.1",
+          "kept_bases": 280,
+          "kind": "S_flu",
+          "org": "Influenza B virus (synthetic 7)",
+          "trimmed_len": 350
+        },
+        {
+          "header": "XC000001.1",
+          "kept_bases": 241,
+          "kind": "S_cov",
+          "org": "CoV-1",
+          "trimmed_len": 241
+        },
+        {
+          "header": "XC000002.1",
+          "kept_bases": 241,
+          "kind": "S_cov",
+          "org": "CoV-2",
+          "trimmed_len": 241
+        },
+        {
+          "header": "XC000003.1",
+          "kept_bases": 241,
+          "kind": "S_cov",
+          "org": "CoV-3",
+          "trimmed_len": 241
+        },
+        {
+          "header": "XC000004.1",
+          "kept_bases": 241,
+          "kind": "S_cov",
+          "org": "CoV-4",
+          "trimmed_len": 241
+        },
+        {
+          "header": "XC000005.1",
+          "kept_bases": 241,
+          "kind": "S_cov",
+          "org": "CoV-5",
+          "trimmed_len": 241
+        },
+        {
+          "header": "XC000006.1",
+          "kept_bases": 241,
+          "kind": "S_cov",
+          "org": "CoV-6",
+          "trimmed_len": 241
+        },
+        {
+          "header": "XO000001.1",
+          "kept_bases": 0,
+          "kind": "outgroup",
+          "org": "outgroup",
+          "trimmed_len": 0
+        }
+      ],
+      "intervals_note": "kept bases exclude N spacers",
+      "zero": [
+        {
+          "header": "XO000001.1",
+          "kind": "outgroup",
+          "org": "outgroup"
+        }
+      ]
+    }
+  },
+  "verdict": "AGREE"
+}
+<<EOF>>
+=== results/test-01/q17/method3-pairs.json
+{
+  "XC000001.1|XC000002.1": {
+    "D_J": 0.9210019267822736,
+    "D_M": 0.09148654935547343,
+    "jaccard": 0.0789980732177264
+  },
+  "XC000001.1|XC000003.1": {
+    "D_J": 0.9823182711198428,
+    "D_M": 0.15998111830301515,
+    "jaccard": 0.01768172888015717
+  },
+  "XC000001.1|XC000004.1": {
+    "D_J": 0.8976377952755905,
+    "D_M": 0.08016885164703916,
+    "jaccard": 0.10236220472440945
+  },
+  "XC000001.1|XC000005.1": {
+    "D_J": 0.912621359223301,
+    "D_M": 0.0870536720666157,
+    "jaccard": 0.08737864077669903
+  },
+  "XC000001.1|XC000006.1": {
+    "D_J": 0.9855072463768116,
+    "D_M": 0.16930228864235303,
+    "jaccard": 0.014492753623188406
+  },
+  "XC000001.1|XF010101.1": {
+    "D_J": 1.0,
+    "D_M": "undefined",
+    "jaccard": 0.0
+  },
+  "XC000001.1|XF020101.1": {
+    "D_J": 1.0,
+    "D_M": "undefined",
+    "jaccard": 0.0
+  },
+  "XC000001.1|XF030101.1": {
+    "D_J": 1.0,
+    "D_M": "undefined",
+    "jaccard": 0.0
+  },
+  "XC000001.1|XF040101.1": {
+    "D_J": 1.0,
+    "D_M": "undefined",
+    "jaccard": 0.0
+  },
+  "XC000001.1|XF050101.1": {
+    "D_J": 1.0,
+    "D_M": "undefined",
+    "jaccard": 0.0
+  },
+  "XC000001.1|XF060101.1": {
+    "D_J": 1.0,
+    "D_M": "undefined",
+    "jaccard": 0.0
+  },
+  "XC000001.1|XF070101.1": {
+    "D_J": 1.0,
+    "D_M": "undefined",
+    "jaccard": 0.0
+  },
+  "XC000001.1|XO000001.1": {
+    "D_J": 1.0,
+    "D_M": "undefined",
+    "jaccard": 0.0
+  },
+  "XC000001.1|XQ000001.1": {
+    "D_J": 0.9552238805970149,
+    "D_M": 0.11698741775339543,
+    "jaccard": 0.04477611940298507
+  },
+  "XC000002.1|XC000001.1": {
+    "D_J": 0.9210019267822736,
+    "D_M": 0.09148654935547343,
+    "jaccard": 0.0789980732177264
+  },
+  "XC000002.1|XC000003.1": {
+    "D_J": 0.9701789264413518,
+    "D_M": 0.13565608859987274,
+    "jaccard": 0.02982107355864811
+  },
+  "XC000002.1|XC000004.1": {
+    "D_J": 0.9272030651340997,
+    "D_M": 0.09510492587823159,
+    "jaccard": 0.07279693486590039
+  },
+  "XC000002.1|XC000005.1": {
+    "D_J": 0.8976377952755905,
+    "D_M": 0.08016885164703916,
+    "jaccard": 0.10236220472440945
+  },
+  "XC000002.1|XC000006.1": {
+    "D_J": 0.9836660617059891,
+    "D_M": 0.1636935726587157,
+    "jaccard": 0.016333938294010888
+  },
+  "XC000002.1|XF010101.1": {
+    "D_J": 1.0,
+    "D_M": "undefined",
+    "jaccard": 0.0
+  },
+  "XC000002.1|XF020101.1": {
+    "D_J": 1.0,
+    "D_M": "undefined",
+    "jaccard": 0.0
+  },
+  "XC000002.1|XF030101.1": {
+    "D_J": 1.0,
+    "D_M": "undefined",
+    "jaccard": 0.0
+  },
+  "XC000002.1|XF040101.1": {
+    "D_J": 1.0,
+    "D_M": "undefined",
+    "jaccard": 0.0
+  },
+  "XC000002.1|XF050101.1": {
+    "D_J": 1.0,
+    "D_M": "undefined",
+    "jaccard": 0.0
+  },
+  "XC000002.1|XF060101.1": {
+    "D_J": 1.0,
+    "D_M": "undefined",
+    "jaccard": 0.0
+  },
+  "XC000002.1|XF070101.1": {
+    "D_J": 1.0,
+    "D_M": "undefined",
+    "jaccard": 0.0
+  },
+  "XC000002.1|XO000001.1": {
+    "D_J": 1.0,
+    "D_M": "undefined",
+    "jaccard": 0.0
+  },
+  "XC000002.1|XQ000001.1": {
+    "D_J": 0.9433962264150944,
+    "D_M": 0.10636153435748068,
+    "jaccard": 0.05660377358490566
+  },
+  "XC000003.1|XC000001.1": {
+    "D_J": 0.9823182711198428,
+    "D_M": 0.15998111830301515,
+    "jaccard": 0.01768172888015717
+  },
+  "XC000003.1|XC000002.1": {
+    "D_J": 0.9701789264413518,
+    "D_M": 0.13565608859987274,
+    "jaccard": 0.02982107355864811
+  },
+  "XC000003.1|XC000004.1": {
+    "D_J": 0.9701789264413518,
+    "D_M": 0.13565608859987274,
+    "jaccard": 0.02982107355864811
+  },
+  "XC000003.1|XC000005.1": {
+    "D_J": 0.9535353535353536,
+    "D_M": 0.1153016117033518,
+    "jaccard": 0.046464646464646465
+  },
+  "XC000003.1|XC000006.1": {
+    "D_J": 0.9961240310077519,
+    "D_M": 0.23160385148283774,
+    "jaccard": 0.003875968992248062
+  },
+  "XC000003.1|XF010101.1": {
+    "D_J": 1.0,
+    "D_M": "undefined",
+    "jaccard": 0.0
+  },
+  "XC000003.1|XF020101.1": {
+    "D_J": 1.0,
+    "D_M": "undefined",
+    "jaccard": 0.0
+  },
+  "XC000003.1|XF030101.1": {
+    "D_J": 1.0,
+    "D_M": "undefined",
+    "jaccard": 0.0
+  },
+  "XC000003.1|XF040101.1": {
+    "D_J": 1.0,
+    "D_M": "undefined",
+    "jaccard": 0.0
+  },
+  "XC000003.1|XF050101.1": {
+    "D_J": 1.0,
+    "D_M": "undefined",
+    "jaccard": 0.0
+  },
+  "XC000003.1|XF060101.1": {
+    "D_J": 1.0,
+    "D_M": "undefined",
+    "jaccard": 0.0
+  },
+  "XC000003.1|XF070101.1": {
+    "D_J": 1.0,
+    "D_M": "undefined",
+    "jaccard": 0.0
+  },
+  "XC000003.1|XO000001.1": {
+    "D_J": 1.0,
+    "D_M": "undefined",
+    "jaccard": 0.0
+  },
+  "XC000003.1|XQ000001.1": {
+    "D_J": 0.9619238476953907,
+    "D_M": 0.12439948012062367,
+    "jaccard": 0.03807615230460922
+  },
+  "XC000004.1|XC000001.1": {
+    "D_J": 0.8976377952755905,
+    "D_M": 0.08016885164703916,
+    "jaccard": 0.10236220472440945
+  },
+  "XC000004.1|XC000002.1": {
+    "D_J": 0.9272030651340997,
+    "D_M": 0.09510492587823159,
+    "jaccard": 0.07279693486590039
+  },
+  "XC000004.1|XC000003.1": {
+    "D_J": 0.9701789264413518,
+    "D_M": 0.13565608859987274,
+    "jaccard": 0.02982107355864811
+  },
+  "XC000004.1|XC000005.1": {
+    "D_J": 0.8686868686868687,
+    "D_M": 0.06954296825112438,
+    "jaccard": 0.13131313131313133
+  },
+  "XC000004.1|XC000006.1": {
+    "D_J": 0.9946140035906643,
+    "D_M": 0.21600844354767332,
+    "jaccard": 0.005385996409335727
+  },
+  "XC000004.1|XF010101.1": {
+    "D_J": 1.0,
+    "D_M": "undefined",
+    "jaccard": 0.0
+  },
+  "XC000004.1|XF020101.1": {
+    "D_J": 1.0,
+    "D_M": "undefined",
+    "jaccard": 0.0
+  },
+  "XC000004.1|XF030101.1": {
+    "D_J": 1.0,
+    "D_M": "undefined",
+    "jaccard": 0.0
+  },
+  "XC000004.1|XF040101.1": {
+    "D_J": 1.0,
+    "D_M": "undefined",
+    "jaccard": 0.0
+  },
+  "XC000004.1|XF050101.1": {
+    "D_J": 1.0,
+    "D_M": "undefined",
+    "jaccard": 0.0
+  },
+  "XC000004.1|XF060101.1": {
+    "D_J": 1.0,
+    "D_M": "undefined",
+    "jaccard": 0.0
+  },
+  "XC000004.1|XF070101.1": {
+    "D_J": 1.0,
+    "D_M": "undefined",
+    "jaccard": 0.0
+  },
+  "XC000004.1|XO000001.1": {
+    "D_J": 1.0,
+    "D_M": "undefined",
+    "jaccard": 0.0
+  },
+  "XC000004.1|XQ000001.1": {
+    "D_J": 0.9147286821705426,
+    "D_M": 0.08812380805957087,
+    "jaccard": 0.08527131782945736
+  },
+  "XC000005.1|XC000001.1": {
+    "D_J": 0.912621359223301,
+    "D_M": 0.0870536720666157,
+    "jaccard": 0.08737864077669903
+  },
+  "XC000005.1|XC000002.1": {
+    "D_J": 0.8976377952755905,
+    "D_M": 0.08016885164703916,
+    "jaccard": 0.10236220472440945
+  },
+  "XC000005.1|XC000003.1": {
+    "D_J": 0.9535353535353536,
+    "D_M": 0.1153016117033518,
+    "jaccard": 0.046464646464646465
+  },
+  "XC000005.1|XC000004.1": {
+    "D_J": 0.8686868686868687,
+    "D_M": 0.06954296825112438,
+    "jaccard": 0.13131313131313133
+  },
+  "XC000005.1|XC000006.1": {
+    "D_J": 0.9891696750902527,
+    "D_M": 0.18300143494958068,
+    "jaccard": 0.010830324909747292
+  },
+  "XC000005.1|XF010101.1": {
+    "D_J": 1.0,
+    "D_M": "undefined",
+    "jaccard": 0.0
+  },
+  "XC000005.1|XF020101.1": {
+    "D_J": 1.0,
+    "D_M": "undefined",
+    "jaccard": 0.0
+  },
+  "XC000005.1|XF030101.1": {
+    "D_J": 1.0,
+    "D_M": "undefined",
+    "jaccard": 0.0
+  },
+  "XC000005.1|XF040101.1": {
+    "D_J": 1.0,
+    "D_M": "undefined",
+    "jaccard": 0.0
+  },
+  "XC000005.1|XF050101.1": {
+    "D_J": 1.0,
+    "D_M": "undefined",
+    "jaccard": 0.0
+  },
+  "XC000005.1|XF060101.1": {
+    "D_J": 1.0,
+    "D_M": "undefined",
+    "jaccard": 0.0
+  },
+  "XC000005.1|XF070101.1": {
+    "D_J": 1.0,
+    "D_M": "undefined",
+    "jaccard": 0.0
+  },
+  "XC000005.1|XO000001.1": {
+    "D_J": 1.0,
+    "D_M": "undefined",
+    "jaccard": 0.0
+  },
+  "XC000005.1|XQ000001.1": {
+    "D_J": 0.37209302325581395,
+    "D_M": 0.012357675975480216,
+    "jaccard": 0.627906976744186
+  },
+  "XC000006.1|XC000001.1": {
+    "D_J": 0.9855072463768116,
+    "D_M": 0.16930228864235303,
+    "jaccard": 0.014492753623188406
+  },
+  "XC000006.1|XC000002.1": {
+    "D_J": 0.9836660617059891,
+    "D_M": 0.1636935726587157,
+    "jaccard": 0.016333938294010888
+  },
+  "XC000006.1|XC000003.1": {
+    "D_J": 0.9961240310077519,
+    "D_M": 0.23160385148283774,
+    "jaccard": 0.003875968992248062
+  },
+  "XC000006.1|XC000004.1": {
+    "D_J": 0.9946140035906643,
+    "D_M": 0.21600844354767332,
+    "jaccard": 0.005385996409335727
+  },
+  "XC000006.1|XC000005.1": {
+    "D_J": 0.9891696750902527,
+    "D_M": 0.18300143494958068,
+    "jaccard": 0.010830324909747292
+  },
+  "XC000006.1|XF010101.1": {
+    "D_J": 1.0,
+    "D_M": "undefined",
+    "jaccard": 0.0
+  },
+  "XC000006.1|XF020101.1": {
+    "D_J": 1.0,
+    "D_M": "undefined",
+    "jaccard": 0.0
+  },
+  "XC000006.1|XF030101.1": {
+    "D_J": 1.0,
+    "D_M": "undefined",
+    "jaccard": 0.0
+  },
+  "XC000006.1|XF040101.1": {
+    "D_J": 1.0,
+    "D_M": "undefined",
+    "jaccard": 0.0
+  },
+  "XC000006.1|XF050101.1": {
+    "D_J": 1.0,
+    "D_M": "undefined",
+    "jaccard": 0.0
+  },
+  "XC000006.1|XF060101.1": {
+    "D_J": 1.0,
+    "D_M": "undefined",
+    "jaccard": 0.0
+  },
+  "XC000006.1|XF070101.1": {
+    "D_J": 1.0,
+    "D_M": "undefined",
+    "jaccard": 0.0
+  },
+  "XC000006.1|XO000001.1": {
+    "D_J": 1.0,
+    "D_M": "undefined",
+    "jaccard": 0.0
+  },
+  "XC000006.1|XQ000001.1": {
+    "D_J": 0.9928057553956835,
+    "D_M": 0.20230929724044563,
+    "jaccard": 0.007194244604316547
+  },
+  "XF010101.1|XC000001.1": {
+    "D_J": 1.0,
+    "D_M": "undefined",
+    "jaccard": 0.0
+  },
+  "XF010101.1|XC000002.1": {
+    "D_J": 1.0,
+    "D_M": "undefined",
+    "jaccard": 0.0
+  },
+  "XF010101.1|XC000003.1": {
+    "D_J": 1.0,
+    "D_M": "undefined",
+    "jaccard": 0.0
+  },
+  "XF010101.1|XC000004.1": {
+    "D_J": 1.0,
+    "D_M": "undefined",
+    "jaccard": 0.0
+  },
+  "XF010101.1|XC000005.1": {
+    "D_J": 1.0,
+    "D_M": "undefined",
+    "jaccard": 0.0
+  },
+  "XF010101.1|XC000006.1": {
+    "D_J": 1.0,
+    "D_M": "undefined",
+    "jaccard": 0.0
+  },
+  "XF010101.1|XF020101.1": {
+    "D_J": 0.9189189189189189,
+    "D_M": 0.09033904689932767,
+    "jaccard": 0.08108108108108109
+  },
+  "XF010101.1|XF030101.1": {
+    "D_J": 0.8983050847457628,
+    "D_M": 0.08045145810036365,
+    "jaccard": 0.1016949152542373
+  },
+  "XF010101.1|XF040101.1": {
+    "D_J": 0.9783889980353635,
+    "D_M": 0.15060887420081698,
+    "jaccard": 0.021611001964636542
+  },
+  "XF010101.1|XF050101.1": {
+    "D_J": 0.9121338912133892,
+    "D_M": 0.08681009584438855,
+    "jaccard": 0.08786610878661087
+  },
+  "XF010101.1|XF060101.1": {
+    "D_J": 1.0,
+    "D_M": "undefined",
+    "jaccard": 0.0
+  },
+  "XF010101.1|XF070101.1": {
+    "D_J": 0.9961389961389961,
+    "D_M": 0.23178735478359913,
+    "jaccard": 0.003861003861003861
+  },
+  "XF010101.1|XO000001.1": {
+    "D_J": 1.0,
+    "D_M": "undefined",
+    "jaccard": 0.0
+  },
+  "XF010101.1|XQ000001.1": {
+    "D_J": 1.0,
+    "D_M": "undefined",
+    "jaccard": 0.0
+  },
+  "XF020101.1|XC000001.1": {
+    "D_J": 1.0,
+    "D_M": "undefined",
+    "jaccard": 0.0
+  },
+  "XF020101.1|XC000002.1": {
+    "D_J": 1.0,
+    "D_M": "undefined",
+    "jaccard": 0.0
+  },
+  "XF020101.1|XC000003.1": {
+    "D_J": 1.0,
+    "D_M": "undefined",
+    "jaccard": 0.0
+  },
+  "XF020101.1|XC000004.1": {
+    "D_J": 1.0,
+    "D_M": "undefined",
+    "jaccard": 0.0
+  },
+  "XF020101.1|XC000005.1": {
+    "D_J": 1.0,
+    "D_M": "undefined",
+    "jaccard": 0.0
+  },
+  "XF020101.1|XC000006.1": {
+    "D_J": 1.0,
+    "D_M": "undefined",
+    "jaccard": 0.0
+  },
+  "XF020101.1|XF010101.1": {
+    "D_J": 0.9189189189189189,
+    "D_M": 0.09033904689932767,
+    "jaccard": 0.08108108108108109
+  },
+  "XF020101.1|XF030101.1": {
+    "D_J": 0.9256198347107438,
+    "D_M": 0.0941506044075913,
+    "jaccard": 0.0743801652892562
+  },
+  "XF020101.1|XF040101.1": {
+    "D_J": 0.9863547758284601,
+    "D_M": 0.17213197533143879,
+    "jaccard": 0.01364522417153996
+  },
+  "XF020101.1|XF050101.1": {
+    "D_J": 0.984375,
+    "D_M": 0.1657733375874139,
+    "jaccard": 0.015625
+  },
+  "XF020101.1|XF060101.1": {
+    "D_J": 1.0,
+    "D_M": "undefined",
+    "jaccard": 0.0
+  },
+  "XF020101.1|XF070101.1": {
+    "D_J": 0.9662027833001988,
+    "D_M": 0.1298794422361577,
+    "jaccard": 0.033797216699801194
+  },
+  "XF020101.1|XO000001.1": {
+    "D_J": 1.0,
+    "D_M": "undefined",
+    "jaccard": 0.0
+  },
+  "XF020101.1|XQ000001.1": {
+    "D_J": 1.0,
+    "D_M": "undefined",
+    "jaccard": 0.0
+  },
+  "XF030101.1|XC000001.1": {
+    "D_J": 1.0,
+    "D_M": "undefined",
+    "jaccard": 0.0
+  },
+  "XF030101.1|XC000002.1": {
+    "D_J": 1.0,
+    "D_M": "undefined",
+    "jaccard": 0.0
+  },
+  "XF030101.1|XC000003.1": {
+    "D_J": 1.0,
+    "D_M": "undefined",
+    "jaccard": 0.0
+  },
+  "XF030101.1|XC000004.1": {
+    "D_J": 1.0,
+    "D_M": "undefined",
+    "jaccard": 0.0
+  },
+  "XF030101.1|XC000005.1": {
+    "D_J": 1.0,
+    "D_M": "undefined",
+    "jaccard": 0.0
+  },
+  "XF030101.1|XC000006.1": {
+    "D_J": 1.0,
+    "D_M": "undefined",
+    "jaccard": 0.0
+  },
+  "XF030101.1|XF010101.1": {
+    "D_J": 0.8983050847457628,
+    "D_M": 0.08045145810036365,
+    "jaccard": 0.1016949152542373
+  },
+  "XF030101.1|XF020101.1": {
+    "D_J": 0.9256198347107438,
+    "D_M": 0.0941506044075913,
+    "jaccard": 0.0743801652892562
+  },
+  "XF030101.1|XF040101.1": {
+    "D_J": 0.9863547758284601,
+    "D_M": 0.17213197533143879,
+    "jaccard": 0.01364522417153996
+  },
+  "XF030101.1|XF050101.1": {
+    "D_J": 0.9783889980353635,
+    "D_M": 0.15060887420081698,
+    "jaccard": 0.021611001964636542
+  },
+  "XF030101.1|XF060101.1": {
+    "D_J": 0.9922480620155039,
+    "D_M": 0.1987803461855065,
+    "jaccard": 0.007751937984496124
+  },
+  "XF030101.1|XF070101.1": {
+    "D_J": 1.0,
+    "D_M": "undefined",
+    "jaccard": 0.0
+  },
+  "XF030101.1|XO000001.1": {
+    "D_J": 1.0,
+    "D_M": "undefined",
+    "jaccard": 0.0
+  },
+  "XF030101.1|XQ000001.1": {
+    "D_J": 1.0,
+    "D_M": "undefined",
+    "jaccard": 0.0
+  },
+  "XF040101.1|XC000001.1": {
+    "D_J": 1.0,
+    "D_M": "undefined",
+    "jaccard": 0.0
+  },
+  "XF040101.1|XC000002.1": {
+    "D_J": 1.0,
+    "D_M": "undefined",
+    "jaccard": 0.0
+  },
+  "XF040101.1|XC000003.1": {
+    "D_J": 1.0,
+    "D_M": "undefined",
+    "jaccard": 0.0
+  },
+  "XF040101.1|XC000004.1": {
+    "D_J": 1.0,
+    "D_M": "undefined",
+    "jaccard": 0.0
+  },
+  "XF040101.1|XC000005.1": {
+    "D_J": 1.0,
+    "D_M": "undefined",
+    "jaccard": 0.0
+  },
+  "XF040101.1|XC000006.1": {
+    "D_J": 1.0,
+    "D_M": "undefined",
+    "jaccard": 0.0
+  },
+  "XF040101.1|XF010101.1": {
+    "D_J": 0.9783889980353635,
+    "D_M": 0.15060887420081698,
+    "jaccard": 0.021611001964636542
+  },
+  "XF040101.1|XF020101.1": {
+    "D_J": 0.9863547758284601,
+    "D_M": 0.17213197533143879,
+    "jaccard": 0.01364522417153996
+  },
+  "XF040101.1|XF030101.1": {
+    "D_J": 0.9863547758284601,
+    "D_M": 0.17213197533143879,
+    "jaccard": 0.01364522417153996
+  },
+  "XF040101.1|XF050101.1": {
+    "D_J": 0.9980732177263969,
+    "D_M": 0.26479436338169177,
+    "jaccard": 0.0019267822736030828
+  },
+  "XF040101.1|XF060101.1": {
+    "D_J": 0.9702970297029703,
+    "D_M": 0.13583959190063416,
+    "jaccard": 0.0297029702970297
+  },
+  "XF040101.1|XF070101.1": {
+    "D_J": 0.9902912621359223,
+    "D_M": 0.18815446278959178,
+    "jaccard": 0.009708737864077669
+  },
+  "XF040101.1|XO000001.1": {
+    "D_J": 1.0,
+    "D_M": "undefined",
+    "jaccard": 0.0
+  },
+  "XF040101.1|XQ000001.1": {
+    "D_J": 1.0,
+    "D_M": "undefined",
+    "jaccard": 0.0
+  },
+  "XF050101.1|XC000001.1": {
+    "D_J": 1.0,
+    "D_M": "undefined",
+    "jaccard": 0.0
+  },
+  "XF050101.1|XC000002.1": {
+    "D_J": 1.0,
+    "D_M": "undefined",
+    "jaccard": 0.0
+  },
+  "XF050101.1|XC000003.1": {
+    "D_J": 1.0,
+    "D_M": "undefined",
+    "jaccard": 0.0
+  },
+  "XF050101.1|XC000004.1": {
+    "D_J": 1.0,
+    "D_M": "undefined",
+    "jaccard": 0.0
+  },
+  "XF050101.1|XC000005.1": {
+    "D_J": 1.0,
+    "D_M": "undefined",
+    "jaccard": 0.0
+  },
+  "XF050101.1|XC000006.1": {
+    "D_J": 1.0,
+    "D_M": "undefined",
+    "jaccard": 0.0
+  },
+  "XF050101.1|XF010101.1": {
+    "D_J": 0.9121338912133892,
+    "D_M": 0.08681009584438855,
+    "jaccard": 0.08786610878661087
+  },
+  "XF050101.1|XF020101.1": {
+    "D_J": 0.984375,
+    "D_M": 0.1657733375874139,
+    "jaccard": 0.015625
+  },
+  "XF050101.1|XF030101.1": {
+    "D_J": 0.9783889980353635,
+    "D_M": 0.15060887420081698,
+    "jaccard": 0.021611001964636542
+  },
+  "XF050101.1|XF040101.1": {
+    "D_J": 0.9980732177263969,
+    "D_M": 0.26479436338169177,
+    "jaccard": 0.0019267822736030828
+  },
+  "XF050101.1|XF060101.1": {
+    "D_J": 1.0,
+    "D_M": "undefined",
+    "jaccard": 0.0
+  },
+  "XF050101.1|XF070101.1": {
+    "D_J": 1.0,
+    "D_M": "undefined",
+    "jaccard": 0.0
+  },
+  "XF050101.1|XO000001.1": {
+    "D_J": 1.0,
+    "D_M": "undefined",
+    "jaccard": 0.0
+  },
+  "XF050101.1|XQ000001.1": {
+    "D_J": 1.0,
+    "D_M": "undefined",
+    "jaccard": 0.0
+  },
+  "XF060101.1|XC000001.1": {
+    "D_J": 1.0,
+    "D_M": "undefined",
+    "jaccard": 0.0
+  },
+  "XF060101.1|XC000002.1": {
+    "D_J": 1.0,
+    "D_M": "undefined",
+    "jaccard": 0.0
+  },
+  "XF060101.1|XC000003.1": {
+    "D_J": 1.0,
+    "D_M": "undefined",
+    "jaccard": 0.0
+  },
+  "XF060101.1|XC000004.1": {
+    "D_J": 1.0,
+    "D_M": "undefined",
+    "jaccard": 0.0
+  },
+  "XF060101.1|XC000005.1": {
+    "D_J": 1.0,
+    "D_M": "undefined",
+    "jaccard": 0.0
+  },
+  "XF060101.1|XC000006.1": {
+    "D_J": 1.0,
+    "D_M": "undefined",
+    "jaccard": 0.0
+  },
+  "XF060101.1|XF010101.1": {
+    "D_J": 1.0,
+    "D_M": "undefined",
+    "jaccard": 0.0
+  },
+  "XF060101.1|XF020101.1": {
+    "D_J": 1.0,
+    "D_M": "undefined",
+    "jaccard": 0.0
+  },
+  "XF060101.1|XF030101.1": {
+    "D_J": 0.9922480620155039,
+    "D_M": 0.1987803461855065,
+    "jaccard": 0.007751937984496124
+  },
+  "XF060101.1|XF040101.1": {
+    "D_J": 0.9702970297029703,
+    "D_M": 0.13583959190063416,
+    "jaccard": 0.0297029702970297
+  },
+  "XF060101.1|XF050101.1": {
+    "D_J": 1.0,
+    "D_M": "undefined",
+    "jaccard": 0.0
+  },
+  "XF060101.1|XF070101.1": {
+    "D_J": 1.0,
+    "D_M": "undefined",
+    "jaccard": 0.0
+  },
+  "XF060101.1|XO000001.1": {
+    "D_J": 1.0,
+    "D_M": "undefined",
+    "jaccard": 0.0
+  },
+  "XF060101.1|XQ000001.1": {
+    "D_J": 1.0,
+    "D_M": "undefined",
+    "jaccard": 0.0
+  },
+  "XF070101.1|XC000001.1": {
+    "D_J": 1.0,
+    "D_M": "undefined",
+    "jaccard": 0.0
+  },
+  "XF070101.1|XC000002.1": {
+    "D_J": 1.0,
+    "D_M": "undefined",
+    "jaccard": 0.0
+  },
+  "XF070101.1|XC000003.1": {
+    "D_J": 1.0,
+    "D_M": "undefined",
+    "jaccard": 0.0
+  },
+  "XF070101.1|XC000004.1": {
+    "D_J": 1.0,
+    "D_M": "undefined",
+    "jaccard": 0.0
+  },
+  "XF070101.1|XC000005.1": {
+    "D_J": 1.0,
+    "D_M": "undefined",
+    "jaccard": 0.0
+  },
+  "XF070101.1|XC000006.1": {
+    "D_J": 1.0,
+    "D_M": "undefined",
+    "jaccard": 0.0
+  },
+  "XF070101.1|XF010101.1": {
+    "D_J": 0.9961389961389961,
+    "D_M": 0.23178735478359913,
+    "jaccard": 0.003861003861003861
+  },
+  "XF070101.1|XF020101.1": {
+    "D_J": 0.9662027833001988,
+    "D_M": 0.1298794422361577,
+    "jaccard": 0.033797216699801194
+  },
+  "XF070101.1|XF030101.1": {
+    "D_J": 1.0,
+    "D_M": "undefined",
+    "jaccard": 0.0
+  },
+  "XF070101.1|XF040101.1": {
+    "D_J": 0.9902912621359223,
+    "D_M": 0.18815446278959178,
+    "jaccard": 0.009708737864077669
+  },
+  "XF070101.1|XF050101.1": {
+    "D_J": 1.0,
+    "D_M": "undefined",
+    "jaccard": 0.0
+  },
+  "XF070101.1|XF060101.1": {
+    "D_J": 1.0,
+    "D_M": "undefined",
+    "jaccard": 0.0
+  },
+  "XF070101.1|XO000001.1": {
+    "D_J": 1.0,
+    "D_M": "undefined",
+    "jaccard": 0.0
+  },
+  "XF070101.1|XQ000001.1": {
+    "D_J": 1.0,
+    "D_M": "undefined",
+    "jaccard": 0.0
+  },
+  "XO000001.1|XC000001.1": {
+    "D_J": 1.0,
+    "D_M": "undefined",
+    "jaccard": 0.0
+  },
+  "XO000001.1|XC000002.1": {
+    "D_J": 1.0,
+    "D_M": "undefined",
+    "jaccard": 0.0
+  },
+  "XO000001.1|XC000003.1": {
+    "D_J": 1.0,
+    "D_M": "undefined",
+    "jaccard": 0.0
+  },
+  "XO000001.1|XC000004.1": {
+    "D_J": 1.0,
+    "D_M": "undefined",
+    "jaccard": 0.0
+  },
+  "XO000001.1|XC000005.1": {
+    "D_J": 1.0,
+    "D_M": "undefined",
+    "jaccard": 0.0
+  },
+  "XO000001.1|XC000006.1": {
+    "D_J": 1.0,
+    "D_M": "undefined",
+    "jaccard": 0.0
+  },
+  "XO000001.1|XF010101.1": {
+    "D_J": 1.0,
+    "D_M": "undefined",
+    "jaccard": 0.0
+  },
+  "XO000001.1|XF020101.1": {
+    "D_J": 1.0,
+    "D_M": "undefined",
+    "jaccard": 0.0
+  },
+  "XO000001.1|XF030101.1": {
+    "D_J": 1.0,
+    "D_M": "undefined",
+    "jaccard": 0.0
+  },
+  "XO000001.1|XF040101.1": {
+    "D_J": 1.0,
+    "D_M": "undefined",
+    "jaccard": 0.0
+  },
+  "XO000001.1|XF050101.1": {
+    "D_J": 1.0,
+    "D_M": "undefined",
+    "jaccard": 0.0
+  },
+  "XO000001.1|XF060101.1": {
+    "D_J": 1.0,
+    "D_M": "undefined",
+    "jaccard": 0.0
+  },
+  "XO000001.1|XF070101.1": {
+    "D_J": 1.0,
+    "D_M": "undefined",
+    "jaccard": 0.0
+  },
+  "XO000001.1|XQ000001.1": {
+    "D_J": 1.0,
+    "D_M": "undefined",
+    "jaccard": 0.0
+  },
+  "XQ000001.1|XC000001.1": {
+    "D_J": 0.9552238805970149,
+    "D_M": 0.11698741775339543,
+    "jaccard": 0.04477611940298507
+  },
+  "XQ000001.1|XC000002.1": {
+    "D_J": 0.9433962264150944,
+    "D_M": 0.10636153435748068,
+    "jaccard": 0.05660377358490566
+  },
+  "XQ000001.1|XC000003.1": {
+    "D_J": 0.9619238476953907,
+    "D_M": 0.12439948012062367,
+    "jaccard": 0.03807615230460922
+  },
+  "XQ000001.1|XC000004.1": {
+    "D_J": 0.9147286821705426,
+    "D_M": 0.08812380805957087,
+    "jaccard": 0.08527131782945736
+  },
+  "XQ000001.1|XC000005.1": {
+    "D_J": 0.37209302325581395,
+    "D_M": 0.012357675975480216,
+    "jaccard": 0.627906976744186
+  },
+  "XQ000001.1|XC000006.1": {
+    "D_J": 0.9928057553956835,
+    "D_M": 0.20230929724044563,
+    "jaccard": 0.007194244604316547
+  },
+  "XQ000001.1|XF010101.1": {
+    "D_J": 1.0,
+    "D_M": "undefined",
+    "jaccard": 0.0
+  },
+  "XQ000001.1|XF020101.1": {
+    "D_J": 1.0,
+    "D_M": "undefined",
+    "jaccard": 0.0
+  },
+  "XQ000001.1|XF030101.1": {
+    "D_J": 1.0,
+    "D_M": "undefined",
+    "jaccard": 0.0
+  },
+  "XQ000001.1|XF040101.1": {
+    "D_J": 1.0,
+    "D_M": "undefined",
+    "jaccard": 0.0
+  },
+  "XQ000001.1|XF050101.1": {
+    "D_J": 1.0,
+    "D_M": "undefined",
+    "jaccard": 0.0
+  },
+  "XQ000001.1|XF060101.1": {
+    "D_J": 1.0,
+    "D_M": "undefined",
+    "jaccard": 0.0
+  },
+  "XQ000001.1|XF070101.1": {
+    "D_J": 1.0,
+    "D_M": "undefined",
+    "jaccard": 0.0
+  },
+  "XQ000001.1|XO000001.1": {
+    "D_J": 1.0,
+    "D_M": "undefined",
+    "jaccard": 0.0
+  }
+}
+<<EOF>>
+=== results/test-01/q17/method3.json
+{
+  "d_cov": 0.10842320225116608,
+  "d_flu": 1.2647943633816918,
+  "k": 21,
+  "kmer_sizes": {
+    "XC000001.1": 280,
+    "XC000002.1": 280,
+    "XC000003.1": 238,
+    "XC000004.1": 280,
+    "XC000005.1": 280,
+    "XC000006.1": 280,
+    "XF010101.1": 260,
+    "XF020101.1": 260,
+    "XF030101.1": 260,
+    "XF040101.1": 260,
+    "XF050101.1": 260,
+    "XF060101.1": 260,
+    "XF070101.1": 260,
+    "XO000001.1": 280,
+    "XQ000001.1": 280
+  },
+  "nearest": {
+    "D_J": 0.37209302325581395,
+    "D_M": 0.012357675975480216,
+    "jaccard": 0.627906976744186,
+    "kind": "S_cov",
+    "name": "XC000005.1",
+    "used": 0.012357675975480216
+  },
+  "nj_newick": "((XC000002.1:0.04347539,(XC000003.1:0.07937148,(XC000006.1:0.09715991,(XO000001.1:0.50000000,((XF020101.1:-0.01379093,XF070101.1:0.14367037):0.19745946,((XF040101.1:-0.05711708,XF060101.1:0.19295667):0.13665953,(XF030101.1:0.04560037,(XF010101.1:0.01844716,XF050101.1:0.06836294):0.02652475):0.13230908):0.06507244):0.23760082):0.40284009):0.03643045):0.00737509):0.00229580,((XQ000001.1:0.01552474,XC000005.1:-0.00316707):0.03553100,(XC000001.1:0.04265202,XC000004.1:0.03751683):0.00863270):0.00229580);",
+  "nj_reason": "NJ: Q groups with S_cov excluding S_flu",
+  "nj_topology": "AGREE",
+  "primary": "AGREE",
+  "primary_reason": "nearest reference is in S_cov and mean d_cov < d_flu",
+  "reason": "nearest reference is in S_cov and mean d_cov < d_flu",
+  "ties": [
+    {
+      "D_J": 0.37209302325581395,
+      "D_M": 0.012357675975480216,
+      "jaccard": 0.627906976744186,
+      "kind": "S_cov",
+      "name": "XC000005.1",
+      "used": 0.012357675975480216
+    }
+  ],
+  "verdict": "AGREE"
+}
+<<EOF>>
+=== results/test-01/q17/work/t-full/combined.full.fa
+>XQ000001.1
+ACCAACCGTTGCGTTATTAAGACCTACCTTTTCAGTTACCCGACATAAACCCACTAATTCCGGGGACCTT
+GCTGAGCAGGTCACTATGCACACATCGATGCCGAGCACAGCATTCGCACGAACCCTATAACCAGCTCCAG
+GCTTACCAACCCGTGTATGCCCGTATCAGGGACTCTACCCCGTTATAGGCGTGCTGCACTCCTGGTCACC
+GACTCACGTTGACGCAAATTGGGAGGCTCGGTGGAGTGATCGCTAAAGATGATGTACCCTGACGCAGTTC
+ACGGCCCCGTCTAAATTTCT
+>XF010101.1
+AACTAGGCCCCGGGCGCGTGGACACTTATATGTTTNNNNNNNNNNTGCCCGGCATCTACGCTGCACAGGT
+GGATTTTACTNNNNNNNNNNTGGGTGCACTGTGGGTTGACGTACATTCTCCATAANNNNNNNNNNAAATT
+GCCGCGAATACTCCCGGCGATAATGAGGATNNNNNNNNNNCCCAAGAAAGAAGGTGTGCAGGTCTTCTTT
+GGGGTNNNNNNNNNNACAGCCAAAAAAATGAATGCTTACTCTGAATTTACNNNNNNNNNNGACCGGGCAG
+GATCGGTAAGGCACACCTCGTGCGANNNNNNNNNNGGTGACAATAACGGAGGAGTTATCACGAAACAACC
+>XF020101.1
+AACTAGGGCCAGGGCGCGTGGACACTTATAGGTTTNNNNNNNNNNAGCCCGGCCTTTACGCAGCACAGGT
+GGATTTTACTNNNNNNNNNNTGGGTTCTCAGTGGGTTGACGTACATTCTCCGTGANNNNNNNNNNAAATT
+GGGGTGAAACCTCCCGGCGATAATGAGCATNNNNNNNNNNCCCAGGAAACAAGTTGTCCAGGTCTTCTTT
+GGGGTNNNNNNNNNNACAGCCAAAAAAATGAATGCTTACTCAGAATTTGCNNNNNNNNNNGACCGGGCAG
+GATCGGTAAGGCACACCTCGTTCGANNNNNNNNNNGGGGACAATATCGAAGCAGTTAACACGAAACACCC
+>XF030101.1
+AACTAGGTGCAGGGCGCGTGGACCCTTATAGGTTTNNNNNNNNNNTGCACGGCCTCTACGCAGCACAGGT
+GGATTTTACTNNNNNNNNNNTGGGTTCTCAGTGGGTTAACGTAGATTCTCCGTAANNNNNNNNNNAAATT
+GCCGTGAAGACTCCCGGCGATAATGAGGATNNNNNNNNNNCCCATGAAAGAAGGTGTGCAGGTCTTCTTT
+GGGGTNNNNNNNNNNATAGCCAAAAAAATGAATGCTTACTTTGAATTTTCNNNNNNNNNNGACCGGGCAG
+GATCGGTAAGGCACACCTCGTGCGANNNNNNNNNNGGTGACATAAACGGAGGAGTTATCACGAAACACCC
+>XF040101.1
+AACTAGGTCGAGGGCGCGTGGACACTTATAGGTTTNNNNNNNNNNTGACCGGCCTGTACGCAGCACAGGA
+GGATTTTACTNNNNNNNNNNTGGGTGCTCATTGGGTTGACGTACATACTCCGTAANNNNNNNNNNAAATT
+TCCATGAATACTCCCGGCGATAATGAGGATNNNNNNNNNNCCCAGGAAAGAAGGTGTGCAGGACTTCTTT
+GGGGTNNNNNNNNNNACCGCCAAAAGAATGAATGCTTACTCTTAATTTGCNNNNNNNNNNGTCCGGGCTG
+GATCGGTAAGGCACACCTCGTCCGANNNNNNNNNNGGTGACAATTACGGAGGATGTATCACGAAACAACC
+>XF050101.1
+AACTAGGTCCAGGGCGCGTTGACACTTTCAGGTTTNNNNNNNNNNTGCCCGGCATCTACGCTGCACAGGT
+GGATTTTACTNNNNNNNNNNTGGGTGCTCAGTGGGTTCACTTACATTCTACATAANNNNNNNNNNAAATT
+GCCGTGAATTCTCCCGGCGAAAATGAGGATNNNNNNNNNNCCCATGAGAAAAGGTGTGCAGGTCTTCTTT
+GGGGANNNNNNNNNNACAGTCAAAAAAATGAATGCTTACTCTGAATTTGCNNNNNNNNNNGATCACGCAG
+GATCGGTAAGGCACACCTCGGGCGANNNNNNNNNNGGTGACAATAATGGAGGCTTTATCACGAAAGACCC
+>XF060101.1
+TAGTAGGTCCAGGCCGCGTGTACACTTATAGGTTTNNNNNNNNNNTGCCCGGAGTCCACGCAGCACAGGG
+CAATTTTAATNNNNNNNNNNTCGGGGCTCAGTGGGTTGATGTACATTCTCCGTAANNNNNNNNNNAAATT
+GCCGTGAATAGTCGCGGCGATAATGAGGATNNNNNNNNNNCCCAGGAAAGAAGGTGTGCGGGTCTTATTT
+GGGGTNNNNNNNNNNACAGGCAAAAAATTGAATGGTTACTCTGAATGTGCNNNNNNNNNNGACCGGGGCG
+GATAGGTAAGGCTCACCTCGTGCGANNNNNNNNNNGGTGACAAAAACGGAGGAGTTATCACGATACTCCC
+>XF070101.1
+AACTAGGTCCAGGGCGCGTGGACACTTATAGGTTTNNNNNNNNNNAGCCCGGCCTCTACGGAGCACCGTT
+GGTATTAACTNNNNNNNNNNTGGGTGCCCGGTGGGTTGACGAACACTCTCCGTAANNNNNNNNNNAAATT
+GCCGGGGATTCGTCCGCCGATAAGGAGGAANNNNNNNNNNCCCAGGCAAGAGGGTGTGCAGGTCTACTAT
+GAGGTNNNNNNNNNNACTGGCAAAAAACTAAATGCTTACTATGAACTTCCNNNNNNNNNNCACCGGGCAA
+GATCGGGAAGGCACATCTCGGGCGANNNNNNNNNNGGTGACAATAACGGAGGATTTGTCACGAAACACCC
+>XC000001.1
+CCCAACCGTTGCGTTATTAACACCTACCTTTTCAGTTACCCGAAATAAACCCACTAATTCCGGGGACCTT
+GCTGAGCAGGTCCCTATGCACACATGTATGCCGATCACAGCCTTCGCACGAACCCCATAACCCGCTCCAC
+GCGGCCCAACCCGTGTATGCCTGTATCAGGTACTCTACCCCGGTATAGGCGTGCTGCACTCCTGGTCTCC
+GACTCACGTCGACGCAAATTGTGAGGCTCGGTGGAGTGAGTACTAAGGATGATGTACCCTGAATCAGTTC
+ACGGCCCCGTCTATATTACT
+>XC000002.1
+cccaaccgttgcgttattaacacctagcttttcagttaccCGAAATAAACCCACTAATTCCGGGGACCTT
+GCTGAGCAGGTCACTGTGCACACATCAATGCCGCGCACAGCATTCCCCCGAACCCTATTGCTTGCACCAC
+GCGGACCAACCCGTGTATGCCCGTATCGGGGACTCTACCCCTTTATAGACGTGCTGCTCTCCTGGTCACC
+GACTCACGTCGACGCGACTTGGGAGGCTCGGTGGAGTGAGCGCTAAGGATGATGTACCCTGACGCTGTTC
+ACGGCCCCGTCTAAATTTCT
+>XC000003.1
+CCCAACCGTTGTGTTATTAACACCTACCTTTACAGTTACCCGAAATAAACCCACTATTTCCGGGGACCTT
+GCTGAGCAGGTCACTATGTACTCATCGATGRCGAGCACATTATTCGCACGAACCCTATAACCCGCACCAC
+GGGCACCAACCCGTGTATGCCCGTATCAGGGGCTCTACCCCGTTATAGCCGTGCTGCACCnCTGGTCAGC
+GCCTCACGTTGACGCGTATTGGGAGGCTCGGTGGAGAGAGCGCTAAGGATGTTGTACCCTGACGCCGTTC
+AGGGCCCCGTCTAAATTACT
+>XC000004.1
+CCCAACCGTAGCGTTATTAACACCTACCTTTTCAGTTACCCGAAATAAACCCACTAATTCCGGGGACCTT
+GCTGAGCAGGTCACTATGCACACATCGATGCCAAGCACAGCATTCGAACGAATCCTATAACCCGAAACAG
+GCGGTCCAACCCGTGTTTGCCCGTATCAGAGACTCTACCCCGTTATAGGCGTTCTGCACTCCTGGTCACG
+GACTCACGTTTACCAAAATTGGGAGTCTCGGTGGAGTGAGCGGTAATGATGATGTACCCTGACGCAGTTG
+ACTGCCGCGACAAAATTTCT
+>XC000005.1
+CCCAACCGTTGCGTTATTAAGACCTACCTTTTCAGTTACCCGAAATAAACCCACTAATTCCGGGGACCTT
+GCTGAGCAGGTCACTATGCACACATCGATGCCGAGCACAGCATTCGCACGAACCCTATAACCAGCTCCAC
+GCTTACCAACCCGTGTATGCCCGTATCAGGGACTCTACCCCGTTATAGGCGTGCTGCACTCCTGGTCACC
+GACTCACGTTGACGCAAATTGGGAGGCTCGGTGGAGTGATCGCTAAGGATGATGTACCCTGACGCAGTTC
+ACGGCCCCGTCTAAATTTCT
+>XC000006.1
+GCCGCCCGTTGCGTTATTAACACCTACCTTTGAAGTTACCCGAAATAAACCCACTGATTCCGGGGACCTT
+GCTGAGAAGGTCAATATGCACACATCGATGACGAGGACAAGATTCTCACGAACCCTATATCCTGCGCCAC
+GCGGACCAACCCGTGTATGCCCCTGTCCGGGACTTTACTCCGTTACAGGGGTGCTGCGCTCCTGGTCACC
+GACTAACGTTGACCCAAGTTTGGAGGCTCGGTGGAGTGATCGCTAGGGATGATGTACCCTGAGGCAGTTC
+ACGGCCCCGTCTTAATTTCT
+>XO000001.1
+CGCACCCGTAGGTTGGATACGCGGGACATAATGACATTTACAACGTATAAACCTGATTTCCGGGGACCTC
+CTTTTGAAGGTAATTTCGCTCACATTAGAGCCCCTGGCAGCGGACGCATTACCCGGGGGATCAGGAACAC
+GCGAACCCAGGCCAATACTCTCGTAGCAACTACAAAGCCTCGTAACAGTCGTTCTCTGTTGCGTCTTACC
+TAACAACATTTTTAACTGTTGTAGGGGTAGGTTCAGGGCGGGACAAGAATGGATTACTTTGGCACACGAC
+TCCGTTCAATGTGTACAATT
+<<EOF>>
+=== results/test-01/q17/work/t-full/t-full-iqtree/aln.filtered.fa
+>XQ000001.1
+ACCAACCGTTGCGTTATTAAGACCTACCTTTTCAGTTACCCGACATAAACCCACTAATTCCGGGGACCTT
+GCTGAGCAGGTCACTATGCACACATCGATGCCGAGCACAGCATTCGCACGAACCCTATAACCAGCTCCAG
+GCTTACCAACCCGTGTATGCCCGTATCAGGGACTCTACCCCGTTATAGGCGTGCTGCACTCCTGGTCACC
+GACTCACGTTGACGCAAATTGGGAGGCTCGGTGGAGTGATCGCTAAAGATGATGTACCCTGACGCAGTTC
+ACGGCCCCGTCTAAATTTCT
+>XF010101.1
+AACTAGGCCCCGGGCGCGTGGACACTTATATGTTTNNNNNNNNNNTGCCCGGCATCTACGCTGCACAGGT
+GGATTTTACTNNNNNNNNNNTGGGTGCACTGTGGGTTGACGTACATTCTCCATAANNNNNNNNNNAAATT
+GCCGCGAATACTCCCGGCGATAATGAGGATNNNNNNNNNNCCCAAGAAAGAAGGTGTGCAGGTCTTCTTT
+GGGGTNNNNNNNNNNACAGCCAAAAAAATGAATGCTTACTCTGAATTTACNNNNNNNNNNGACCGGGCAG
+GATCGGTAAGGCACACCTCG
+>XF020101.1
+AACTAGGGCCAGGGCGCGTGGACACTTATAGGTTTNNNNNNNNNNAGCCCGGCCTTTACGCAGCACAGGT
+GGATTTTACTNNNNNNNNNNTGGGTTCTCAGTGGGTTGACGTACATTCTCCGTGANNNNNNNNNNAAATT
+GGGGTGAAACCTCCCGGCGATAATGAGCATNNNNNNNNNNCCCAGGAAACAAGTTGTCCAGGTCTTCTTT
+GGGGTNNNNNNNNNNACAGCCAAAAAAATGAATGCTTACTCAGAATTTGCNNNNNNNNNNGACCGGGCAG
+GATCGGTAAGGCACACCTCG
+>XF030101.1
+AACTAGGTGCAGGGCGCGTGGACCCTTATAGGTTTNNNNNNNNNNTGCACGGCCTCTACGCAGCACAGGT
+GGATTTTACTNNNNNNNNNNTGGGTTCTCAGTGGGTTAACGTAGATTCTCCGTAANNNNNNNNNNAAATT
+GCCGTGAAGACTCCCGGCGATAATGAGGATNNNNNNNNNNCCCATGAAAGAAGGTGTGCAGGTCTTCTTT
+GGGGTNNNNNNNNNNATAGCCAAAAAAATGAATGCTTACTTTGAATTTTCNNNNNNNNNNGACCGGGCAG
+GATCGGTAAGGCACACCTCG
+>XF040101.1
+AACTAGGTCGAGGGCGCGTGGACACTTATAGGTTTNNNNNNNNNNTGACCGGCCTGTACGCAGCACAGGA
+GGATTTTACTNNNNNNNNNNTGGGTGCTCATTGGGTTGACGTACATACTCCGTAANNNNNNNNNNAAATT
+TCCATGAATACTCCCGGCGATAATGAGGATNNNNNNNNNNCCCAGGAAAGAAGGTGTGCAGGACTTCTTT
+GGGGTNNNNNNNNNNACCGCCAAAAGAATGAATGCTTACTCTTAATTTGCNNNNNNNNNNGTCCGGGCTG
+GATCGGTAAGGCACACCTCG
+>XF050101.1
+AACTAGGTCCAGGGCGCGTTGACACTTTCAGGTTTNNNNNNNNNNTGCCCGGCATCTACGCTGCACAGGT
+GGATTTTACTNNNNNNNNNNTGGGTGCTCAGTGGGTTCACTTACATTCTACATAANNNNNNNNNNAAATT
+GCCGTGAATTCTCCCGGCGAAAATGAGGATNNNNNNNNNNCCCATGAGAAAAGGTGTGCAGGTCTTCTTT
+GGGGANNNNNNNNNNACAGTCAAAAAAATGAATGCTTACTCTGAATTTGCNNNNNNNNNNGATCACGCAG
+GATCGGTAAGGCACACCTCG
+>XF060101.1
+TAGTAGGTCCAGGCCGCGTGTACACTTATAGGTTTNNNNNNNNNNTGCCCGGAGTCCACGCAGCACAGGG
+CAATTTTAATNNNNNNNNNNTCGGGGCTCAGTGGGTTGATGTACATTCTCCGTAANNNNNNNNNNAAATT
+GCCGTGAATAGTCGCGGCGATAATGAGGATNNNNNNNNNNCCCAGGAAAGAAGGTGTGCGGGTCTTATTT
+GGGGTNNNNNNNNNNACAGGCAAAAAATTGAATGGTTACTCTGAATGTGCNNNNNNNNNNGACCGGGGCG
+GATAGGTAAGGCTCACCTCG
+>XF070101.1
+AACTAGGTCCAGGGCGCGTGGACACTTATAGGTTTNNNNNNNNNNAGCCCGGCCTCTACGGAGCACCGTT
+GGTATTAACTNNNNNNNNNNTGGGTGCCCGGTGGGTTGACGAACACTCTCCGTAANNNNNNNNNNAAATT
+GCCGGGGATTCGTCCGCCGATAAGGAGGAANNNNNNNNNNCCCAGGCAAGAGGGTGTGCAGGTCTACTAT
+GAGGTNNNNNNNNNNACTGGCAAAAAACTAAATGCTTACTATGAACTTCCNNNNNNNNNNCACCGGGCAA
+GATCGGGAAGGCACATCTCG
+>XC000001.1
+CCCAACCGTTGCGTTATTAACACCTACCTTTTCAGTTACCCGAAATAAACCCACTAATTCCGGGGACCTT
+GCTGAGCAGGTCCCTATGCACACATGTATGCCGATCACAGCCTTCGCACGAACCCCATAACCCGCTCCAC
+GCGGCCCAACCCGTGTATGCCTGTATCAGGTACTCTACCCCGGTATAGGCGTGCTGCACTCCTGGTCTCC
+GACTCACGTCGACGCAAATTGTGAGGCTCGGTGGAGTGAGTACTAAGGATGATGTACCCTGAATCAGTTC
+ACGGCCCCGTCTATATTACT
+>XC000002.1
+cccaaccgttgcgttattaacacctagcttttcagttaccCGAAATAAACCCACTAATTCCGGGGACCTT
+GCTGAGCAGGTCACTGTGCACACATCAATGCCGCGCACAGCATTCCCCCGAACCCTATTGCTTGCACCAC
+GCGGACCAACCCGTGTATGCCCGTATCGGGGACTCTACCCCTTTATAGACGTGCTGCTCTCCTGGTCACC
+GACTCACGTCGACGCGACTTGGGAGGCTCGGTGGAGTGAGCGCTAAGGATGATGTACCCTGACGCTGTTC
+ACGGCCCCGTCTAAATTTCT
+>XC000003.1
+CCCAACCGTTGTGTTATTAACACCTACCTTTACAGTTACCCGAAATAAACCCACTATTTCCGGGGACCTT
+GCTGAGCAGGTCACTATGTACTCATCGATGRCGAGCACATTATTCGCACGAACCCTATAACCCGCACCAC
+GGGCACCAACCCGTGTATGCCCGTATCAGGGGCTCTACCCCGTTATAGCCGTGCTGCACCnCTGGTCAGC
+GCCTCACGTTGACGCGTATTGGGAGGCTCGGTGGAGAGAGCGCTAAGGATGTTGTACCCTGACGCCGTTC
+AGGGCCCCGTCTAAATTACT
+>XC000004.1
+CCCAACCGTAGCGTTATTAACACCTACCTTTTCAGTTACCCGAAATAAACCCACTAATTCCGGGGACCTT
+GCTGAGCAGGTCACTATGCACACATCGATGCCAAGCACAGCATTCGAACGAATCCTATAACCCGAAACAG
+GCGGTCCAACCCGTGTTTGCCCGTATCAGAGACTCTACCCCGTTATAGGCGTTCTGCACTCCTGGTCACG
+GACTCACGTTTACCAAAATTGGGAGTCTCGGTGGAGTGAGCGGTAATGATGATGTACCCTGACGCAGTTG
+ACTGCCGCGACAAAATTTCT
+>XC000005.1
+CCCAACCGTTGCGTTATTAAGACCTACCTTTTCAGTTACCCGAAATAAACCCACTAATTCCGGGGACCTT
+GCTGAGCAGGTCACTATGCACACATCGATGCCGAGCACAGCATTCGCACGAACCCTATAACCAGCTCCAC
+GCTTACCAACCCGTGTATGCCCGTATCAGGGACTCTACCCCGTTATAGGCGTGCTGCACTCCTGGTCACC
+GACTCACGTTGACGCAAATTGGGAGGCTCGGTGGAGTGATCGCTAAGGATGATGTACCCTGACGCAGTTC
+ACGGCCCCGTCTAAATTTCT
+>XC000006.1
+GCCGCCCGTTGCGTTATTAACACCTACCTTTGAAGTTACCCGAAATAAACCCACTGATTCCGGGGACCTT
+GCTGAGAAGGTCAATATGCACACATCGATGACGAGGACAAGATTCTCACGAACCCTATATCCTGCGCCAC
+GCGGACCAACCCGTGTATGCCCCTGTCCGGGACTTTACTCCGTTACAGGGGTGCTGCGCTCCTGGTCACC
+GACTAACGTTGACCCAAGTTTGGAGGCTCGGTGGAGTGATCGCTAGGGATGATGTACCCTGAGGCAGTTC
+ACGGCCCCGTCTTAATTTCT
+>XO000001.1
+CGCACCCGTAGGTTGGATACGCGGGACATAATGACATTTACAACGTATAAACCTGATTTCCGGGGACCTC
+CTTTTGAAGGTAATTTCGCTCACATTAGAGCCCCTGGCAGCGGACGCATTACCCGGGGGATCAGGAACAC
+GCGAACCCAGGCCAATACTCTCGTAGCAACTACAAAGCCTCGTAACAGTCGTTCTCTGTTGCGTCTTACC
+TAACAACATTTTTAACTGTTGTAGGGGTAGGTTCAGGGCGGGACAAGAATGGATTACTTTGGCACACGAC
+TCCGTTCAATGTGTACAATT
+<<EOF>>
+=== results/test-01/q17/work/t-full/t-full-iqtree/t-full.iqtree
+fake IQ-TREE report for t-full
+<<EOF>>
+=== results/test-01/q17/work/t-full/t-full-iqtree/t-full.treefile
+(((XQ000001.1,XC000005.1)99/100,(XC000001.1,XC000002.1,XC000003.1,XC000004.1)95/99,XC000006.1)100/100,(XF010101.1,XF020101.1,XF030101.1,XF040101.1,XF050101.1,XF060101.1,XF070101.1)100/100,XO000001.1);
+<<EOF>>
+=== results/test-01/q17/work/t-full/t-full.aln.fa
+>XQ000001.1
+ACCAACCGTTGCGTTATTAAGACCTACCTTTTCAGTTACCCGACATAAACCCACTAATTC
+CGGGGACCTTGCTGAGCAGGTCACTATGCACACATCGATGCCGAGCACAGCATTCGCACG
+AACCCTATAACCAGCTCCAGGCTTACCAACCCGTGTATGCCCGTATCAGGGACTCTACCC
+CGTTATAGGCGTGCTGCACTCCTGGTCACCGACTCACGTTGACGCAAATTGGGAGGCTCG
+GTGGAGTGATCGCTAAAGATGATGTACCCTGACGCAGTTCACGGCCCCGTCTAAATTTCT
+--------------------------------------------------
+>XF010101.1
+AACTAGGCCCCGGGCGCGTGGACACTTATATGTTTNNNNNNNNNNTGCCCGGCATCTACG
+CTGCACAGGTGGATTTTACTNNNNNNNNNNTGGGTGCACTGTGGGTTGACGTACATTCTC
+CATAANNNNNNNNNNAAATTGCCGCGAATACTCCCGGCGATAATGAGGATNNNNNNNNNN
+CCCAAGAAAGAAGGTGTGCAGGTCTTCTTTGGGGTNNNNNNNNNNACAGCCAAAAAAATG
+AATGCTTACTCTGAATTTACNNNNNNNNNNGACCGGGCAGGATCGGTAAGGCACACCTCG
+TGCGANNNNNNNNNNGGTGACAATAACGGAGGAGTTATCACGAAACAACC
+>XF020101.1
+AACTAGGGCCAGGGCGCGTGGACACTTATAGGTTTNNNNNNNNNNAGCCCGGCCTTTACG
+CAGCACAGGTGGATTTTACTNNNNNNNNNNTGGGTTCTCAGTGGGTTGACGTACATTCTC
+CGTGANNNNNNNNNNAAATTGGGGTGAAACCTCCCGGCGATAATGAGCATNNNNNNNNNN
+CCCAGGAAACAAGTTGTCCAGGTCTTCTTTGGGGTNNNNNNNNNNACAGCCAAAAAAATG
+AATGCTTACTCAGAATTTGCNNNNNNNNNNGACCGGGCAGGATCGGTAAGGCACACCTCG
+TTCGANNNNNNNNNNGGGGACAATATCGAAGCAGTTAACACGAAACACCC
+>XF030101.1
+AACTAGGTGCAGGGCGCGTGGACCCTTATAGGTTTNNNNNNNNNNTGCACGGCCTCTACG
+CAGCACAGGTGGATTTTACTNNNNNNNNNNTGGGTTCTCAGTGGGTTAACGTAGATTCTC
+CGTAANNNNNNNNNNAAATTGCCGTGAAGACTCCCGGCGATAATGAGGATNNNNNNNNNN
+CCCATGAAAGAAGGTGTGCAGGTCTTCTTTGGGGTNNNNNNNNNNATAGCCAAAAAAATG
+AATGCTTACTTTGAATTTTCNNNNNNNNNNGACCGGGCAGGATCGGTAAGGCACACCTCG
+TGCGANNNNNNNNNNGGTGACATAAACGGAGGAGTTATCACGAAACACCC
+>XF040101.1
+AACTAGGTCGAGGGCGCGTGGACACTTATAGGTTTNNNNNNNNNNTGACCGGCCTGTACG
+CAGCACAGGAGGATTTTACTNNNNNNNNNNTGGGTGCTCATTGGGTTGACGTACATACTC
+CGTAANNNNNNNNNNAAATTTCCATGAATACTCCCGGCGATAATGAGGATNNNNNNNNNN
+CCCAGGAAAGAAGGTGTGCAGGACTTCTTTGGGGTNNNNNNNNNNACCGCCAAAAGAATG
+AATGCTTACTCTTAATTTGCNNNNNNNNNNGTCCGGGCTGGATCGGTAAGGCACACCTCG
+TCCGANNNNNNNNNNGGTGACAATTACGGAGGATGTATCACGAAACAACC
+>XF050101.1
+AACTAGGTCCAGGGCGCGTTGACACTTTCAGGTTTNNNNNNNNNNTGCCCGGCATCTACG
+CTGCACAGGTGGATTTTACTNNNNNNNNNNTGGGTGCTCAGTGGGTTCACTTACATTCTA
+CATAANNNNNNNNNNAAATTGCCGTGAATTCTCCCGGCGAAAATGAGGATNNNNNNNNNN
+CCCATGAGAAAAGGTGTGCAGGTCTTCTTTGGGGANNNNNNNNNNACAGTCAAAAAAATG
+AATGCTTACTCTGAATTTGCNNNNNNNNNNGATCACGCAGGATCGGTAAGGCACACCTCG
+GGCGANNNNNNNNNNGGTGACAATAATGGAGGCTTTATCACGAAAGACCC
+>XF060101.1
+TAGTAGGTCCAGGCCGCGTGTACACTTATAGGTTTNNNNNNNNNNTGCCCGGAGTCCACG
+CAGCACAGGGCAATTTTAATNNNNNNNNNNTCGGGGCTCAGTGGGTTGATGTACATTCTC
+CGTAANNNNNNNNNNAAATTGCCGTGAATAGTCGCGGCGATAATGAGGATNNNNNNNNNN
+CCCAGGAAAGAAGGTGTGCGGGTCTTATTTGGGGTNNNNNNNNNNACAGGCAAAAAATTG
+AATGGTTACTCTGAATGTGCNNNNNNNNNNGACCGGGGCGGATAGGTAAGGCTCACCTCG
+TGCGANNNNNNNNNNGGTGACAAAAACGGAGGAGTTATCACGATACTCCC
+>XF070101.1
+AACTAGGTCCAGGGCGCGTGGACACTTATAGGTTTNNNNNNNNNNAGCCCGGCCTCTACG
+GAGCACCGTTGGTATTAACTNNNNNNNNNNTGGGTGCCCGGTGGGTTGACGAACACTCTC
+CGTAANNNNNNNNNNAAATTGCCGGGGATTCGTCCGCCGATAAGGAGGAANNNNNNNNNN
+CCCAGGCAAGAGGGTGTGCAGGTCTACTATGAGGTNNNNNNNNNNACTGGCAAAAAACTA
+AATGCTTACTATGAACTTCCNNNNNNNNNNCACCGGGCAAGATCGGGAAGGCACATCTCG
+GGCGANNNNNNNNNNGGTGACAATAACGGAGGATTTGTCACGAAACACCC
+>XC000001.1
+CCCAACCGTTGCGTTATTAACACCTACCTTTTCAGTTACCCGAAATAAACCCACTAATTC
+CGGGGACCTTGCTGAGCAGGTCCCTATGCACACATGTATGCCGATCACAGCCTTCGCACG
+AACCCCATAACCCGCTCCACGCGGCCCAACCCGTGTATGCCTGTATCAGGTACTCTACCC
+CGGTATAGGCGTGCTGCACTCCTGGTCTCCGACTCACGTCGACGCAAATTGTGAGGCTCG
+GTGGAGTGAGTACTAAGGATGATGTACCCTGAATCAGTTCACGGCCCCGTCTATATTACT
+--------------------------------------------------
+>XC000002.1
+cccaaccgttgcgttattaacacctagcttttcagttaccCGAAATAAACCCACTAATTC
+CGGGGACCTTGCTGAGCAGGTCACTGTGCACACATCAATGCCGCGCACAGCATTCCCCCG
+AACCCTATTGCTTGCACCACGCGGACCAACCCGTGTATGCCCGTATCGGGGACTCTACCC
+CTTTATAGACGTGCTGCTCTCCTGGTCACCGACTCACGTCGACGCGACTTGGGAGGCTCG
+GTGGAGTGAGCGCTAAGGATGATGTACCCTGACGCTGTTCACGGCCCCGTCTAAATTTCT
+--------------------------------------------------
+>XC000003.1
+CCCAACCGTTGTGTTATTAACACCTACCTTTACAGTTACCCGAAATAAACCCACTATTTC
+CGGGGACCTTGCTGAGCAGGTCACTATGTACTCATCGATGRCGAGCACATTATTCGCACG
+AACCCTATAACCCGCACCACGGGCACCAACCCGTGTATGCCCGTATCAGGGGCTCTACCC
+CGTTATAGCCGTGCTGCACCnCTGGTCAGCGCCTCACGTTGACGCGTATTGGGAGGCTCG
+GTGGAGAGAGCGCTAAGGATGTTGTACCCTGACGCCGTTCAGGGCCCCGTCTAAATTACT
+--------------------------------------------------
+>XC000004.1
+CCCAACCGTAGCGTTATTAACACCTACCTTTTCAGTTACCCGAAATAAACCCACTAATTC
+CGGGGACCTTGCTGAGCAGGTCACTATGCACACATCGATGCCAAGCACAGCATTCGAACG
+AATCCTATAACCCGAAACAGGCGGTCCAACCCGTGTTTGCCCGTATCAGAGACTCTACCC
+CGTTATAGGCGTTCTGCACTCCTGGTCACGGACTCACGTTTACCAAAATTGGGAGTCTCG
+GTGGAGTGAGCGGTAATGATGATGTACCCTGACGCAGTTGACTGCCGCGACAAAATTTCT
+--------------------------------------------------
+>XC000005.1
+CCCAACCGTTGCGTTATTAAGACCTACCTTTTCAGTTACCCGAAATAAACCCACTAATTC
+CGGGGACCTTGCTGAGCAGGTCACTATGCACACATCGATGCCGAGCACAGCATTCGCACG
+AACCCTATAACCAGCTCCACGCTTACCAACCCGTGTATGCCCGTATCAGGGACTCTACCC
+CGTTATAGGCGTGCTGCACTCCTGGTCACCGACTCACGTTGACGCAAATTGGGAGGCTCG
+GTGGAGTGATCGCTAAGGATGATGTACCCTGACGCAGTTCACGGCCCCGTCTAAATTTCT
+--------------------------------------------------
+>XC000006.1
+GCCGCCCGTTGCGTTATTAACACCTACCTTTGAAGTTACCCGAAATAAACCCACTGATTC
+CGGGGACCTTGCTGAGAAGGTCAATATGCACACATCGATGACGAGGACAAGATTCTCACG
+AACCCTATATCCTGCGCCACGCGGACCAACCCGTGTATGCCCCTGTCCGGGACTTTACTC
+CGTTACAGGGGTGCTGCGCTCCTGGTCACCGACTAACGTTGACCCAAGTTTGGAGGCTCG
+GTGGAGTGATCGCTAGGGATGATGTACCCTGAGGCAGTTCACGGCCCCGTCTTAATTTCT
+--------------------------------------------------
+>XO000001.1
+CGCACCCGTAGGTTGGATACGCGGGACATAATGACATTTACAACGTATAAACCTGATTTC
+CGGGGACCTCCTTTTGAAGGTAATTTCGCTCACATTAGAGCCCCTGGCAGCGGACGCATT
+ACCCGGGGGATCAGGAACACGCGAACCCAGGCCAATACTCTCGTAGCAACTACAAAGCCT
+CGTAACAGTCGTTCTCTGTTGCGTCTTACCTAACAACATTTTTAACTGTTGTAGGGGTAG
+GTTCAGGGCGGGACAAGAATGGATTACTTTGGCACACGACTCCGTTCAATGTGTACAATT
+--------------------------------------------------
+<<EOF>>
+=== results/test-01/q17/work/t-full/t-full.aln.filtered.fa
+>XQ000001.1
+ACCAACCGTTGCGTTATTAAGACCTACCTTTTCAGTTACCCGACATAAACCCACTAATTCCGGGGACCTT
+GCTGAGCAGGTCACTATGCACACATCGATGCCGAGCACAGCATTCGCACGAACCCTATAACCAGCTCCAG
+GCTTACCAACCCGTGTATGCCCGTATCAGGGACTCTACCCCGTTATAGGCGTGCTGCACTCCTGGTCACC
+GACTCACGTTGACGCAAATTGGGAGGCTCGGTGGAGTGATCGCTAAAGATGATGTACCCTGACGCAGTTC
+ACGGCCCCGTCTAAATTTCT
+>XF010101.1
+AACTAGGCCCCGGGCGCGTGGACACTTATATGTTTNNNNNNNNNNTGCCCGGCATCTACGCTGCACAGGT
+GGATTTTACTNNNNNNNNNNTGGGTGCACTGTGGGTTGACGTACATTCTCCATAANNNNNNNNNNAAATT
+GCCGCGAATACTCCCGGCGATAATGAGGATNNNNNNNNNNCCCAAGAAAGAAGGTGTGCAGGTCTTCTTT
+GGGGTNNNNNNNNNNACAGCCAAAAAAATGAATGCTTACTCTGAATTTACNNNNNNNNNNGACCGGGCAG
+GATCGGTAAGGCACACCTCG
+>XF020101.1
+AACTAGGGCCAGGGCGCGTGGACACTTATAGGTTTNNNNNNNNNNAGCCCGGCCTTTACGCAGCACAGGT
+GGATTTTACTNNNNNNNNNNTGGGTTCTCAGTGGGTTGACGTACATTCTCCGTGANNNNNNNNNNAAATT
+GGGGTGAAACCTCCCGGCGATAATGAGCATNNNNNNNNNNCCCAGGAAACAAGTTGTCCAGGTCTTCTTT
+GGGGTNNNNNNNNNNACAGCCAAAAAAATGAATGCTTACTCAGAATTTGCNNNNNNNNNNGACCGGGCAG
+GATCGGTAAGGCACACCTCG
+>XF030101.1
+AACTAGGTGCAGGGCGCGTGGACCCTTATAGGTTTNNNNNNNNNNTGCACGGCCTCTACGCAGCACAGGT
+GGATTTTACTNNNNNNNNNNTGGGTTCTCAGTGGGTTAACGTAGATTCTCCGTAANNNNNNNNNNAAATT
+GCCGTGAAGACTCCCGGCGATAATGAGGATNNNNNNNNNNCCCATGAAAGAAGGTGTGCAGGTCTTCTTT
+GGGGTNNNNNNNNNNATAGCCAAAAAAATGAATGCTTACTTTGAATTTTCNNNNNNNNNNGACCGGGCAG
+GATCGGTAAGGCACACCTCG
+>XF040101.1
+AACTAGGTCGAGGGCGCGTGGACACTTATAGGTTTNNNNNNNNNNTGACCGGCCTGTACGCAGCACAGGA
+GGATTTTACTNNNNNNNNNNTGGGTGCTCATTGGGTTGACGTACATACTCCGTAANNNNNNNNNNAAATT
+TCCATGAATACTCCCGGCGATAATGAGGATNNNNNNNNNNCCCAGGAAAGAAGGTGTGCAGGACTTCTTT
+GGGGTNNNNNNNNNNACCGCCAAAAGAATGAATGCTTACTCTTAATTTGCNNNNNNNNNNGTCCGGGCTG
+GATCGGTAAGGCACACCTCG
+>XF050101.1
+AACTAGGTCCAGGGCGCGTTGACACTTTCAGGTTTNNNNNNNNNNTGCCCGGCATCTACGCTGCACAGGT
+GGATTTTACTNNNNNNNNNNTGGGTGCTCAGTGGGTTCACTTACATTCTACATAANNNNNNNNNNAAATT
+GCCGTGAATTCTCCCGGCGAAAATGAGGATNNNNNNNNNNCCCATGAGAAAAGGTGTGCAGGTCTTCTTT
+GGGGANNNNNNNNNNACAGTCAAAAAAATGAATGCTTACTCTGAATTTGCNNNNNNNNNNGATCACGCAG
+GATCGGTAAGGCACACCTCG
+>XF060101.1
+TAGTAGGTCCAGGCCGCGTGTACACTTATAGGTTTNNNNNNNNNNTGCCCGGAGTCCACGCAGCACAGGG
+CAATTTTAATNNNNNNNNNNTCGGGGCTCAGTGGGTTGATGTACATTCTCCGTAANNNNNNNNNNAAATT
+GCCGTGAATAGTCGCGGCGATAATGAGGATNNNNNNNNNNCCCAGGAAAGAAGGTGTGCGGGTCTTATTT
+GGGGTNNNNNNNNNNACAGGCAAAAAATTGAATGGTTACTCTGAATGTGCNNNNNNNNNNGACCGGGGCG
+GATAGGTAAGGCTCACCTCG
+>XF070101.1
+AACTAGGTCCAGGGCGCGTGGACACTTATAGGTTTNNNNNNNNNNAGCCCGGCCTCTACGGAGCACCGTT
+GGTATTAACTNNNNNNNNNNTGGGTGCCCGGTGGGTTGACGAACACTCTCCGTAANNNNNNNNNNAAATT
+GCCGGGGATTCGTCCGCCGATAAGGAGGAANNNNNNNNNNCCCAGGCAAGAGGGTGTGCAGGTCTACTAT
+GAGGTNNNNNNNNNNACTGGCAAAAAACTAAATGCTTACTATGAACTTCCNNNNNNNNNNCACCGGGCAA
+GATCGGGAAGGCACATCTCG
+>XC000001.1
+CCCAACCGTTGCGTTATTAACACCTACCTTTTCAGTTACCCGAAATAAACCCACTAATTCCGGGGACCTT
+GCTGAGCAGGTCCCTATGCACACATGTATGCCGATCACAGCCTTCGCACGAACCCCATAACCCGCTCCAC
+GCGGCCCAACCCGTGTATGCCTGTATCAGGTACTCTACCCCGGTATAGGCGTGCTGCACTCCTGGTCTCC
+GACTCACGTCGACGCAAATTGTGAGGCTCGGTGGAGTGAGTACTAAGGATGATGTACCCTGAATCAGTTC
+ACGGCCCCGTCTATATTACT
+>XC000002.1
+cccaaccgttgcgttattaacacctagcttttcagttaccCGAAATAAACCCACTAATTCCGGGGACCTT
+GCTGAGCAGGTCACTGTGCACACATCAATGCCGCGCACAGCATTCCCCCGAACCCTATTGCTTGCACCAC
+GCGGACCAACCCGTGTATGCCCGTATCGGGGACTCTACCCCTTTATAGACGTGCTGCTCTCCTGGTCACC
+GACTCACGTCGACGCGACTTGGGAGGCTCGGTGGAGTGAGCGCTAAGGATGATGTACCCTGACGCTGTTC
+ACGGCCCCGTCTAAATTTCT
+>XC000003.1
+CCCAACCGTTGTGTTATTAACACCTACCTTTACAGTTACCCGAAATAAACCCACTATTTCCGGGGACCTT
+GCTGAGCAGGTCACTATGTACTCATCGATGRCGAGCACATTATTCGCACGAACCCTATAACCCGCACCAC
+GGGCACCAACCCGTGTATGCCCGTATCAGGGGCTCTACCCCGTTATAGCCGTGCTGCACCnCTGGTCAGC
+GCCTCACGTTGACGCGTATTGGGAGGCTCGGTGGAGAGAGCGCTAAGGATGTTGTACCCTGACGCCGTTC
+AGGGCCCCGTCTAAATTACT
+>XC000004.1
+CCCAACCGTAGCGTTATTAACACCTACCTTTTCAGTTACCCGAAATAAACCCACTAATTCCGGGGACCTT
+GCTGAGCAGGTCACTATGCACACATCGATGCCAAGCACAGCATTCGAACGAATCCTATAACCCGAAACAG
+GCGGTCCAACCCGTGTTTGCCCGTATCAGAGACTCTACCCCGTTATAGGCGTTCTGCACTCCTGGTCACG
+GACTCACGTTTACCAAAATTGGGAGTCTCGGTGGAGTGAGCGGTAATGATGATGTACCCTGACGCAGTTG
+ACTGCCGCGACAAAATTTCT
+>XC000005.1
+CCCAACCGTTGCGTTATTAAGACCTACCTTTTCAGTTACCCGAAATAAACCCACTAATTCCGGGGACCTT
+GCTGAGCAGGTCACTATGCACACATCGATGCCGAGCACAGCATTCGCACGAACCCTATAACCAGCTCCAC
+GCTTACCAACCCGTGTATGCCCGTATCAGGGACTCTACCCCGTTATAGGCGTGCTGCACTCCTGGTCACC
+GACTCACGTTGACGCAAATTGGGAGGCTCGGTGGAGTGATCGCTAAGGATGATGTACCCTGACGCAGTTC
+ACGGCCCCGTCTAAATTTCT
+>XC000006.1
+GCCGCCCGTTGCGTTATTAACACCTACCTTTGAAGTTACCCGAAATAAACCCACTGATTCCGGGGACCTT
+GCTGAGAAGGTCAATATGCACACATCGATGACGAGGACAAGATTCTCACGAACCCTATATCCTGCGCCAC
+GCGGACCAACCCGTGTATGCCCCTGTCCGGGACTTTACTCCGTTACAGGGGTGCTGCGCTCCTGGTCACC
+GACTAACGTTGACCCAAGTTTGGAGGCTCGGTGGAGTGATCGCTAGGGATGATGTACCCTGAGGCAGTTC
+ACGGCCCCGTCTTAATTTCT
+>XO000001.1
+CGCACCCGTAGGTTGGATACGCGGGACATAATGACATTTACAACGTATAAACCTGATTTCCGGGGACCTC
+CTTTTGAAGGTAATTTCGCTCACATTAGAGCCCCTGGCAGCGGACGCATTACCCGGGGGATCAGGAACAC
+GCGAACCCAGGCCAATACTCTCGTAGCAACTACAAAGCCTCGTAACAGTCGTTCTCTGTTGCGTCTTACC
+TAACAACATTTTTAACTGTTGTAGGGGTAGGTTCAGGGCGGGACAAGAATGGATTACTTTGGCACACGAC
+TCCGTTCAATGTGTACAATT
+<<EOF>>
+=== results/test-01/q17/work/t-protocol/TRIM-INFO.json
+{
+  "intervals_note": "kept bases exclude N spacers",
+  "zero": [
+    {
+      "kind": "outgroup",
+      "org": "outgroup",
+      "header": "XO000001.1"
+    }
+  ],
+  "genomes": [
+    {
+      "kind": "Q",
+      "org": "Q",
+      "header": "XQ000001.1",
+      "kept_bases": 256,
+      "trimmed_len": 256
+    },
+    {
+      "kind": "S_flu",
+      "org": "Influenza A virus (synthetic 1)",
+      "header": "XF010101.1",
+      "kept_bases": 280,
+      "trimmed_len": 350
+    },
+    {
+      "kind": "S_flu",
+      "org": "Influenza A virus (synthetic 2)",
+      "header": "XF020101.1",
+      "kept_bases": 280,
+      "trimmed_len": 350
+    },
+    {
+      "kind": "S_flu",
+      "org": "Influenza A virus (synthetic 3)",
+      "header": "XF030101.1",
+      "kept_bases": 280,
+      "trimmed_len": 350
+    },
+    {
+      "kind": "S_flu",
+      "org": "Influenza A virus (synthetic 4)",
+      "header": "XF040101.1",
+      "kept_bases": 280,
+      "trimmed_len": 350
+    },
+    {
+      "kind": "S_flu",
+      "org": "Influenza B virus (synthetic 5)",
+      "header": "XF050101.1",
+      "kept_bases": 280,
+      "trimmed_len": 350
+    },
+    {
+      "kind": "S_flu",
+      "org": "Influenza B virus (synthetic 6)",
+      "header": "XF060101.1",
+      "kept_bases": 280,
+      "trimmed_len": 350
+    },
+    {
+      "kind": "S_flu",
+      "org": "Influenza B virus (synthetic 7)",
+      "header": "XF070101.1",
+      "kept_bases": 280,
+      "trimmed_len": 350
+    },
+    {
+      "kind": "S_cov",
+      "org": "CoV-1",
+      "header": "XC000001.1",
+      "kept_bases": 241,
+      "trimmed_len": 241
+    },
+    {
+      "kind": "S_cov",
+      "org": "CoV-2",
+      "header": "XC000002.1",
+      "kept_bases": 241,
+      "trimmed_len": 241
+    },
+    {
+      "kind": "S_cov",
+      "org": "CoV-3",
+      "header": "XC000003.1",
+      "kept_bases": 241,
+      "trimmed_len": 241
+    },
+    {
+      "kind": "S_cov",
+      "org": "CoV-4",
+      "header": "XC000004.1",
+      "kept_bases": 241,
+      "trimmed_len": 241
+    },
+    {
+      "kind": "S_cov",
+      "org": "CoV-5",
+      "header": "XC000005.1",
+      "kept_bases": 241,
+      "trimmed_len": 241
+    },
+    {
+      "kind": "S_cov",
+      "org": "CoV-6",
+      "header": "XC000006.1",
+      "kept_bases": 241,
+      "trimmed_len": 241
+    },
+    {
+      "kind": "outgroup",
+      "org": "outgroup",
+      "header": "XO000001.1",
+      "kept_bases": 0,
+      "trimmed_len": 0
+    }
+  ]
+}
+<<EOF>>

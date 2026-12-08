@@ -1,0 +1,5 @@
+=== stdout
+=== stderr
+expected one record in @ROOT@/data/raw/test-01/fasta/by-accession/XQ000001.1.fasta
+=== rc
+1

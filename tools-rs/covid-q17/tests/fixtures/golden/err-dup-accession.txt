@@ -1,0 +1,5 @@
+=== stdout
+=== stderr
+duplicate accession XQ000001.1 in @ROOT@/data/raw/test-01/fasta/all-selected.fasta
+=== rc
+1

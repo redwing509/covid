@@ -1,0 +1,5 @@
+=== stdout
+=== stderr
+selection outgroup 'XO999999.1' != pin 'XO000001.1'
+=== rc
+1

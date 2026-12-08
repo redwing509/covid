@@ -1,0 +1,25 @@
+{
+  "id": "Q-17",
+  "fasta": {
+    "path": "data/raw/test-01/fasta/all-selected.fasta",
+    "sha256": "c5936dd80c47d94447838d27fd15386f0f891c5aa57e2f20224179bcdad54abd",
+    "n_records": 63
+  },
+  "query": [
+    "XQ000001.1"
+  ],
+  "s_cov": [
+    "XC000001.1",
+    "XC000002.1",
+    "XC000003.1",
+    "XC000004.1",
+    "XC000005.1",
+    "XC000006.1"
+  ],
+  "outgroup": "XO000001.1",
+  "tools": {
+    "mafft": "7.526",
+    "iqtree": "3.1.4",
+    "k": 21
+  }
+}

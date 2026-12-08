@@ -1,0 +1,23 @@
+{
+  "expected_ok": true,
+  "has_q_cov": false,
+  "has_q_flu": true,
+  "leaves": [
+    "C1",
+    "C2",
+    "F1",
+    "F2",
+    "O",
+    "Q"
+  ],
+  "outgroup_label": "inferred-from-monophyly-split",
+  "outgroup_split": true,
+  "q_cov_label": null,
+  "q_cov_sh": null,
+  "q_cov_uf": null,
+  "q_flu_label": "80/95",
+  "q_flu_sh": 80.0,
+  "q_flu_uf": 95.0,
+  "reason": "Q groups with S_flu to the exclusion of S_cov with support at threshold",
+  "verdict": "DISAGREE"
+}

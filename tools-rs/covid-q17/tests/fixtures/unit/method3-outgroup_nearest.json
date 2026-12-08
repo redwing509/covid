@@ -1,0 +1,200 @@
+{
+  "input": {
+    "C1": "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+    "C2": "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+    "F1": "ACGTACGTACGTACGTACGTACGTACGTACGTACGTACGTGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGG",
+    "F2": "ACGTACGTACGTACGTACGTACGTACGTACGTACGTACGTGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGG",
+    "O": "ACGTACGTACGTACGTACGTACGTACGTACGTACGTACGTACGTACGTACGTACGTACGTACGTACGTACGTACGTACGTACGTACGTACGTACGTACGTACGTACGTACGTACGTACGA",
+    "Q": "ACGTACGTACGTACGTACGTACGTACGTACGTACGTACGTACGTACGTACGTACGTACGTACGTACGTACGTACGTACGTACGTACGTACGTACGTACGTACGTACGTACGTACGTACGT"
+  },
+  "result": {
+    "d_cov": 1.0891334369953138,
+    "d_flu": 0.08726578398801477,
+    "k": 21,
+    "kmer_sizes": {
+      "C1": 1,
+      "C2": 1,
+      "F1": 23,
+      "F2": 23,
+      "O": 3,
+      "Q": 2
+    },
+    "nearest": {
+      "D_J": 0.33333333333333337,
+      "D_M": 0.010625883395914748,
+      "jaccard": 0.6666666666666666,
+      "kind": "outgroup",
+      "name": "O",
+      "used": 0.010625883395914748
+    },
+    "nj_newick": "((Q:0.00484603,O:0.00577985):0.01939343,((C1:0.00000000,C2:-0.00000000):0.95590019,(F1:0.00000000,F2:-0.00000000):0.04409981):0.01939343);",
+    "nj_reason": "outgroup split absent in NJ tree",
+    "nj_topology": "INCONCLUSIVE",
+    "pairs": {
+      "C1|C2": {
+        "D_J": 0.0,
+        "D_M": -0.0,
+        "jaccard": 1.0
+      },
+      "C1|F1": {
+        "D_J": 1.0,
+        "D_M": "undefined",
+        "jaccard": 0.0
+      },
+      "C1|F2": {
+        "D_J": 1.0,
+        "D_M": "undefined",
+        "jaccard": 0.0
+      },
+      "C1|O": {
+        "D_J": 1.0,
+        "D_M": "undefined",
+        "jaccard": 0.0
+      },
+      "C1|Q": {
+        "D_J": 1.0,
+        "D_M": "undefined",
+        "jaccard": 0.0
+      },
+      "C2|C1": {
+        "D_J": 0.0,
+        "D_M": -0.0,
+        "jaccard": 1.0
+      },
+      "C2|F1": {
+        "D_J": 1.0,
+        "D_M": "undefined",
+        "jaccard": 0.0
+      },
+      "C2|F2": {
+        "D_J": 1.0,
+        "D_M": "undefined",
+        "jaccard": 0.0
+      },
+      "C2|O": {
+        "D_J": 1.0,
+        "D_M": "undefined",
+        "jaccard": 0.0
+      },
+      "C2|Q": {
+        "D_J": 1.0,
+        "D_M": "undefined",
+        "jaccard": 0.0
+      },
+      "F1|C1": {
+        "D_J": 1.0,
+        "D_M": "undefined",
+        "jaccard": 0.0
+      },
+      "F1|C2": {
+        "D_J": 1.0,
+        "D_M": "undefined",
+        "jaccard": 0.0
+      },
+      "F1|F2": {
+        "D_J": 0.0,
+        "D_M": -0.0,
+        "jaccard": 1.0
+      },
+      "F1|O": {
+        "D_J": 0.9166666666666666,
+        "D_M": 0.08913343699531387,
+        "jaccard": 0.08333333333333333
+      },
+      "F1|Q": {
+        "D_J": 0.9130434782608696,
+        "D_M": 0.08726578398801477,
+        "jaccard": 0.08695652173913043
+      },
+      "F2|C1": {
+        "D_J": 1.0,
+        "D_M": "undefined",
+        "jaccard": 0.0
+      },
+      "F2|C2": {
+        "D_J": 1.0,
+        "D_M": "undefined",
+        "jaccard": 0.0
+      },
+      "F2|F1": {
+        "D_J": 0.0,
+        "D_M": -0.0,
+        "jaccard": 1.0
+      },
+      "F2|O": {
+        "D_J": 0.9166666666666666,
+        "D_M": 0.08913343699531387,
+        "jaccard": 0.08333333333333333
+      },
+      "F2|Q": {
+        "D_J": 0.9130434782608696,
+        "D_M": 0.08726578398801477,
+        "jaccard": 0.08695652173913043
+      },
+      "O|C1": {
+        "D_J": 1.0,
+        "D_M": "undefined",
+        "jaccard": 0.0
+      },
+      "O|C2": {
+        "D_J": 1.0,
+        "D_M": "undefined",
+        "jaccard": 0.0
+      },
+      "O|F1": {
+        "D_J": 0.9166666666666666,
+        "D_M": 0.08913343699531387,
+        "jaccard": 0.08333333333333333
+      },
+      "O|F2": {
+        "D_J": 0.9166666666666666,
+        "D_M": 0.08913343699531387,
+        "jaccard": 0.08333333333333333
+      },
+      "O|Q": {
+        "D_J": 0.33333333333333337,
+        "D_M": 0.010625883395914748,
+        "jaccard": 0.6666666666666666
+      },
+      "Q|C1": {
+        "D_J": 1.0,
+        "D_M": "undefined",
+        "jaccard": 0.0
+      },
+      "Q|C2": {
+        "D_J": 1.0,
+        "D_M": "undefined",
+        "jaccard": 0.0
+      },
+      "Q|F1": {
+        "D_J": 0.9130434782608696,
+        "D_M": 0.08726578398801477,
+        "jaccard": 0.08695652173913043
+      },
+      "Q|F2": {
+        "D_J": 0.9130434782608696,
+        "D_M": 0.08726578398801477,
+        "jaccard": 0.08695652173913043
+      },
+      "Q|O": {
+        "D_J": 0.33333333333333337,
+        "D_M": 0.010625883395914748,
+        "jaccard": 0.6666666666666666
+      }
+    },
+    "primary": "INCONCLUSIVE",
+    "primary_reason": "nearest reference is the outgroup",
+    "reason": "nearest reference is the outgroup",
+    "ties": [
+      {
+        "D_J": 0.33333333333333337,
+        "D_M": 0.010625883395914748,
+        "jaccard": 0.6666666666666666,
+        "kind": "outgroup",
+        "name": "O",
+        "used": 0.010625883395914748
+      }
+    ],
+    "verdict": "INCONCLUSIVE"
+  }
+}

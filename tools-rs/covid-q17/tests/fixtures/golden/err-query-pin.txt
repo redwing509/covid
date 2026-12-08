@@ -1,0 +1,5 @@
+=== stdout
+=== stderr
+selection query 'XQ999999.1' != pin 'XQ000001.1'
+=== rc
+1
