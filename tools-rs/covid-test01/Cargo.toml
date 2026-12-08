@@ -1,0 +1,10 @@
+[package]
+name = "covid-test01"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.89"
+license = "MIT"
+description = "Covid Test 1 genome classification runner (BLAST, MAFFT, IQ-TREE, decision rule); Rust port of tools/test01_run.py"
+
+[dependencies]
+covid-pairwise-identity = { path = "../covid-pairwise-identity" }

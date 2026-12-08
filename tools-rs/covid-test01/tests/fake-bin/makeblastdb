@@ -1,0 +1,3 @@
+#!/bin/bash
+# Fake makeblastdb for parity tests: records its arguments, writes nothing.
+echo "fake makeblastdb $*"

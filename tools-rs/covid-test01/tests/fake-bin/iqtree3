@@ -1,0 +1,5 @@
+#!/bin/bash
+# Fake iqtree3 for parity tests: writes $FAKE_CASE/tree.nwk and report.iqtree as <pre>.treefile / <pre>.iqtree.
+while [ $# -gt 0 ]; do case "$1" in -pre) pre=$2; shift;; esac; shift; done
+echo "fake iqtree3 pre=$pre"
+if [ -f "$FAKE_CASE/tree.nwk" ]; then cp "$FAKE_CASE/tree.nwk" "$pre.treefile"; cp "$FAKE_CASE/report.iqtree" "$pre.iqtree"; fi

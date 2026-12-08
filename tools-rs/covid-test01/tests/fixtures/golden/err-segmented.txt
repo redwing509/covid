@@ -1,0 +1,5 @@
+=== stdout
+=== stderr
+This runner does not implement segmented or multi-record Q (per-segment aggregation / C-mixed). Refusing to continue.
+=== rc
+1

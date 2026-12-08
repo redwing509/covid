@@ -43,7 +43,7 @@ pub fn splitlines(text: &str) -> Vec<&str> {
 }
 
 /// Python `str.isspace()` for one character (used by `split()` / `strip()`).
-fn py_space(c: char) -> bool {
+pub fn py_space(c: char) -> bool {
     c.is_whitespace() || matches!(c, '\x1c'..='\x1f')
 }
 

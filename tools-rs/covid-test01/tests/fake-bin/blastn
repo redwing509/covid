@@ -1,0 +1,6 @@
+#!/bin/bash
+# Fake blastn for parity tests: copies $FAKE_CASE/<db name>.tsv to the -out path.
+while [ $# -gt 0 ]; do case "$1" in -db) db=$2; shift;; -out) out=$2; shift;; esac; shift; done
+name=$(basename "$db")
+if [ -f "$FAKE_CASE/$name.tsv" ]; then cp "$FAKE_CASE/$name.tsv" "$out"; else : > "$out"; fi
+echo "fake blastn $name" >&2

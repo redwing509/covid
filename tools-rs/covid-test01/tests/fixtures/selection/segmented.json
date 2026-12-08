@@ -1,0 +1,47 @@
+{
+ "flu_a": [
+  {
+   "org": "Influenza A synthetic 1",
+   "subtype": "HxNx",
+   "segs": [
+    {
+     "segment": 1,
+     "accession": "XF000101.1",
+     "length": 1
+    },
+    {
+     "segment": 2,
+     "accession": "XF000102.1",
+     "length": 1
+    }
+   ]
+  }
+ ],
+ "flu_b": [
+  {
+   "org": "Influenza B synthetic 2",
+   "subtype": "HxNx",
+   "segs": [
+    {
+     "segment": 1,
+     "accession": "XF000201.1",
+     "length": 1
+    },
+    {
+     "segment": 2,
+     "accession": "XF000202.1",
+     "length": 1
+    }
+   ]
+  }
+ ],
+ "cov": {
+  "CoV-one": "XC000001.1",
+  "CoV-two": "XC000002.2"
+ },
+ "query": "XQ000001.1",
+ "outgroup": "XO000001.1",
+ "query_segs": [
+  "a"
+ ]
+}
