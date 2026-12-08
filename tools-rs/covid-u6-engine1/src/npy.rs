@@ -12,6 +12,25 @@ pub fn libm_pow(x: f64, y: f64) -> f64 {
 }
 
 /// numpy's pairwise summation (npy_sum): blocks of 8 with 8 accumulators up to 128 elements.
+/// Python 3.12+ builtin `sum()` of floats: Neumaier compensated summation.
+pub fn py_sum(v: &[f64]) -> f64 {
+    let mut f = 0.0f64;
+    let mut comp = 0.0f64;
+    for &x in v {
+        let t = f + x;
+        if f.abs() >= x.abs() {
+            comp += (f - t) + x;
+        } else {
+            comp += (x - t) + f;
+        }
+        f = t;
+    }
+    if comp != 0.0 && comp.is_finite() {
+        f += comp;
+    }
+    f
+}
+
 pub fn pairwise_sum(a: &[f64]) -> f64 {
     let n = a.len();
     if n < 8 {

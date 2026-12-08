@@ -169,7 +169,7 @@ pub fn layered(
             k = i;
         }
     }
-    let sum_abs = absorbed.iter().sum::<f64>();
+    let sum_abs = crate::npy::py_sum(&absorbed);
     Layered {
         r: refl,
         absorbed_layers: absorbed,
