@@ -1,0 +1,24 @@
+# engine	file	data_row(0-based, header excluded; * = every data row)	column(0-based)	new_value
+e2	e2_mc_s00_seed000.csv	5	2	100
+e3	e3_mc_s00_seed003.csv	7	5	-5
+e1	mc_s00_seed04.csv	9	5	0.95
+e3	e3_mc_s00_seed000.csv	*	2	0.5
+e3	e3_mc_s00_seed001.csv	*	2	0.5
+e3	e3_mc_s00_seed002.csv	*	2	0.5
+e3	e3_mc_s00_seed003.csv	*	2	0.5
+e3	e3_mc_s00_seed004.csv	*	2	0.5
+e3	e3_mc_s00_seed005.csv	*	2	0.5
+e3	e3_mc_s00_seed006.csv	*	2	0.5
+e3	e3_mc_s00_seed007.csv	*	2	0.5
+e3	e3_mc_s00_seed008.csv	*	2	0.5
+e3	e3_mc_s00_seed009.csv	*	2	0.5
+e3	e3_mc_s00_seed010.csv	*	2	0.5
+e3	e3_mc_s00_seed011.csv	*	2	0.5
+e3	e3_mc_s00_seed012.csv	*	2	0.5
+e3	e3_mc_s00_seed013.csv	*	2	0.5
+e3	e3_mc_s00_seed014.csv	*	2	0.5
+e3	e3_mc_s00_seed015.csv	*	2	0.5
+e3	e3_mc_s00_seed016.csv	*	2	0.5
+e3	e3_mc_s00_seed017.csv	*	2	0.5
+e3	e3_mc_s00_seed018.csv	*	2	0.5
+e3	e3_mc_s00_seed019.csv	*	2	0.5

@@ -1,0 +1,20 @@
+# engine	file	data_row(0-based, header excluded; * = every data row)	column(0-based)	new_value
+e2	e2_tmm_s03.csv	10	3	0.9
+e3	e3_tmm_s05.csv	20	7	1e-3
+e2	e2_tmm_s07.csv	30	8	0.5
+e2	e2_tmm_s07.csv	31	10	0
+e3	e3_tmm_s09.csv	40	9	nan
+e3	e3_tmm_s00.csv	0	0	600000001
+e2	e2_tmm_s11.csv	1	12	0.001
+e2	e2_tmm_s11.csv	2	12	0.004
+e2	e2_tmm_s11.csv	3	12	0.002
+e2	e2_tmm_s11.csv	4	12	0.009
+e2	e2_tmm_s11.csv	5	12	0.004
+e2	e2_tmm_s11.csv	6	12	0.003
+e2	e2_tmm_s11.csv	7	12	0.008
+e2	e2_tmm_s11.csv	8	12	0.004
+e2	e2_tmm_s11.csv	9	12	0.007
+e2	e2_tmm_s11.csv	10	12	0.006
+e2	e2_tmm_s11.csv	11	12	0.005
+e2	e2_tmm_s11.csv	12	12	0.010
+e2	e2_tmm_s11.csv	13	12	0.004
