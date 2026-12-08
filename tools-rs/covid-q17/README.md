@@ -40,3 +40,10 @@ tree rule, Method 3 rule, committed selection). The Python originals stay until 
   recorded MAFFT alignment and IQ-TREE tree replayed by the fake tools: Python and Rust outputs were
   byte-identical (12 files plus stdout), and `method3.json` / `method3-pairs.json` are byte-identical to the
   committed 22 Nov 2026 run (AGREE, nearest NC_004718.3, D_M 0.143719; overall PASS).
+- Real tools, 7 Dec 2026 on mail: the original `q17_run.py` and then `covid-q17` on the real Q-17 inputs (64-record
+  FASTA, selection, BLAST tables) with the real MAFFT 7.526 and IQ-TREE 3.1.4 in `/opt/covid-tools/bin` (one IQ-TREE run
+  each, one thread, nice 19). Every file matched after normalizing the two result-directory paths, the run
+  timestamps and IQ-TREE's own timing lines: SUMMARY.json, method2.json, method3.json, method3-pairs.json,
+  commands.log, TRIM-INFO.json, the MAFFT alignment, and IQ-TREE's treefile, contree, splits, mldist, bionj, report,
+  log, checkpoint and model files (the last two after gunzip). Both runs: Method 2 AGREE, Method 3 AGREE, overall
+  PASS. The only other differences are the intended identity-gate line and the missing identity-gate-script.py copy.
