@@ -1,0 +1,12 @@
+{
+ "photon_energy_eV": {
+  "f_min": 600000000.0,
+  "E_min_eV": 2.481400618154315e-06,
+  "f_max": 60000000000.0,
+  "E_max_eV": 0.0002481400618154315
+ },
+ "note": "SAR columns are W/kg per W/m^2 incident; model-only; engine 1 of 3",
+ "tmm_max_balance_err": 2.220446049250313e-15,
+ "tmm_jobs": 24,
+ "mc_jobs_done": 24
+}
