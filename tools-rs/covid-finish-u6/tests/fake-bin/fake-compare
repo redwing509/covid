@@ -1,0 +1,7 @@
+#!/bin/bash
+# Stands in for compare_mc.py (golden run, behind fake python3) and covid-u6-compare (Rust run): both end up with
+# "e1 e2 e3 report" and print the same text, write a report, and exit with $FAKE_CASE/compare-rc.
+echo "fake compare: $*"
+echo "fake compare stderr" >&2
+echo "report for $*" > "$4"
+exit "$(cat "$FAKE_CASE/compare-rc" 2>/dev/null || echo 0)"

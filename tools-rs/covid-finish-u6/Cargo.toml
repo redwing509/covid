@@ -1,0 +1,7 @@
+[package]
+name = "covid-finish-u6"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.89"
+license = "MIT"
+description = "Waits for the Covid unit 6 engine 2 and 3 Monte-Carlo runs, pulls engine 2 output and runs the rule B comparison; Rust port of finish-unit06.sh"

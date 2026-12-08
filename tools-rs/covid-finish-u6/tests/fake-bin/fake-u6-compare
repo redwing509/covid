@@ -1,0 +1,5 @@
+#!/bin/bash
+# Rust run: covid-u6-compare mc args... -> fake-compare args...
+[ "$1" = mc ] || { echo "bad subcommand $1" >&2; exit 2; }
+shift
+exec "$(dirname "$0")/fake-compare" "$@"
