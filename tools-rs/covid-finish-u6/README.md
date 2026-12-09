@@ -28,3 +28,10 @@ The shell original stays until James approves removing it.
 failures, engine 3 short then complete, rsync failure, compare exit 1 and 2, counts over target. Compared:
 FINISH.log (timestamps normalized), files in `run-e2-mc`, stdout, stderr, exit code, and the sequence of
 ssh/rsync/sleep calls. All 8 match.
+
+## Failure behaviour (Codex review of Covid PR 6, 9 Dec 2026)
+
+Changed from the shell original: if `mkdir run-e2-mc` or either rsync fails, the run stops before the comparison and
+exits 3 (a line `rsync failed: ...` is logged), so stale local files are not compared. The logged `finished rc=` and the
+exit code are the comparator's real status (127 if it cannot be started). Successful runs log and exit 0 as before.
+The shell script's output for the three failure cases is kept in `tests/fixtures/shell-golden/`.

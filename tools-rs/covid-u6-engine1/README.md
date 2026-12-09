@@ -52,3 +52,7 @@ and an AVX2+FMA CPU: all 24 TMM sweeps, the seed-00 Monte Carlo run of each stac
 The old Python (`results/unit-06/engine1-reference/unit06_sar.py`) is kept for comparison; it needs the `ccq` package from cancer-compute.
 
 Linux only (links glibc's libm for `cpow`, `csqrt`, `cexp`). Rust 1.89.
+
+## Licensing
+The crate is MIT, like the repository. `src/rng.rs` and `src/zig.rs` are ports of NumPy's random code (SeedSequence,
+PCG64, ziggurat normal and tables); the upstream NumPy, PCG (MIT) and Julia notices are in [`LICENSES/`](LICENSES/README.md).

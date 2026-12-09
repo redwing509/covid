@@ -102,7 +102,7 @@ fn append(log: &mut fs::File, s: &str) {
     let _ = log.write_all(s.as_bytes());
 }
 
-/// Runs the whole script; returns the exit code (always 0, like the script's last `echo`).
+/// Runs the whole script; returns the exit code (the comparator's status, 3 if a sync step failed).
 pub fn run(cfg: &Config) -> i32 {
     if let Err(e) = std::env::set_current_dir(&cfg.dir) {
         // bash: `cd` fails, prints an error, and the script carries on in the current directory.
@@ -140,27 +140,54 @@ pub fn run(cfg: &Config) -> i32 {
             .map(|s| s.success())
             .unwrap_or(false)
     };
-    if fs::create_dir_all("run-e2-mc").is_ok() {
-        let _ = rsync("vps3:covid-unit06/e2/") && rsync("mail:covid-unit06/e2b/");
+    // Changed after the Codex review of PR 6 (t2009u, M3). The shell original ignored rsync failures and
+    // logged/returned rc=0 (its `$?` was the status of the `date` substitution). Now a failed mkdir or rsync
+    // stops the run before the comparison (so stale local files are not compared), and the logged rc and the
+    // exit code are the comparator's real status. Successful runs log and exit 0 exactly as before.
+    let mut sync_ok = true;
+    match fs::create_dir_all("run-e2-mc") {
+        Ok(()) => {
+            for src in ["vps3:covid-unit06/e2/", "mail:covid-unit06/e2b/"] {
+                if !rsync(src) {
+                    sync_ok = false;
+                    if let Ok(mut l) = open() {
+                        append(&mut l, &format!("{} rsync failed: {src}\n", stamp()));
+                    }
+                }
+            }
+        }
+        Err(e) => {
+            sync_ok = false;
+            if let Ok(mut l) = open() {
+                append(&mut l, &format!("{} mkdir run-e2-mc failed: {e}\n", stamp()));
+            }
+        }
     }
-    // compare >> FINISH.log 2>&1
-    if let Ok(log) = open() {
+    let rc;
+    if !sync_ok {
+        rc = 3;
+    } else if let Ok(log) = open() {
+        // compare >> FINISH.log 2>&1
         let err = log.try_clone();
         let st = Command::new(&cfg.compare)
             .args(["mc", "e1-results", "run-e2-mc", "run-e3-mc", "MC-REPORT.md"])
             .stdout(Stdio::from(log))
             .stderr(err.map(Stdio::from).unwrap_or_else(|_| Stdio::null()))
             .status();
-        if let Err(e) = st {
-            if let Ok(mut l) = open() {
-                append(&mut l, &format!("{}: {e}\n", cfg.compare.display()));
+        rc = match st {
+            Ok(s) => s.code().unwrap_or(1),
+            Err(e) => {
+                if let Ok(mut l) = open() {
+                    append(&mut l, &format!("{}: {e}\n", cfg.compare.display()));
+                }
+                127
             }
-        }
+        };
+    } else {
+        rc = 1;
     }
-    // Quirk kept from the script: `$?` in `echo "$(date ...) finished rc=$?"` is the exit status of the
-    // `date` substitution, so the logged rc is 0 whatever the compare returned.
     if let Ok(mut log) = open() {
-        append(&mut log, &format!("{} finished rc=0\n", stamp()));
+        append(&mut log, &format!("{} finished rc={rc}\n", stamp()));
     }
-    0
+    rc
 }

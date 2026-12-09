@@ -1,12 +1,12 @@
 === stdout
 === stderr
 === rc
-0
+2
 === FINISH.log
 @STAMP@ e2=480/480 e3=480/480
 fake compare: e1-results run-e2-mc run-e3-mc MC-REPORT.md
 fake compare stderr
-@STAMP@ finished rc=0
+@STAMP@ finished rc=2
 === run-e2-mc
 from-mail.txt
 from-vps3.txt

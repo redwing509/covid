@@ -97,8 +97,11 @@ pub fn run(e1d: &str, e2d: &str, e3d: &str) -> Result<Outcome, String> {
             );
             nrows += 1;
             let (x1, y1) = (col(x, 1, &ctx)?, col(y, 1, &ctx)?);
-            if !(y1.starts_with(x1) || parse(x1)? == parse(y1)?) {
-                return Err(format!("AssertionError: {ctx}"));
+            // Row matching by angle (Codex review of PR 6, t2009u, M2): compare numerically for engine 2 and
+            // engine 3. The earlier string prefix match let "3" match "30" and skipped engine 3's angle.
+            let z1 = col(z, 1, &ctx)?;
+            if !(parse(x1)? == parse(y1)? && parse(x1)? == parse(z1)?) {
+                return Err(format!("AssertionError: {ctx} (angle e1={x1} e2={y1} e3={z1})"));
             }
             let (x2, y2, z2) = (col(x, 2, &ctx)?, col(y, 2, &ctx)?, col(z, 2, &ctx)?);
             if !(x2 == y2 && y2 == z2) {
@@ -175,7 +178,10 @@ pub fn run(e1d: &str, e2d: &str, e3d: &str) -> Result<Outcome, String> {
             st.chk(11, e2ie, 1e-6, &ctx);
         }
     }
-    let ok = st.fails.is_empty() && e2ge1_viol == 0;
+    // A1 requires the grid peak depth to be identical (ties excepted and listed). The outputs carry no tie
+    // flag, so a tie cannot be demonstrated here; any depth mismatch fails rule A (Codex review of PR 6, M2).
+    // The committed unit 6 data has 0 depth mismatches, so its report is unchanged.
+    let ok = st.fails.is_empty() && e2ge1_viol == 0 && depth_mismatch.is_empty();
     let mut r = String::new();
     let _ = write!(
         r,

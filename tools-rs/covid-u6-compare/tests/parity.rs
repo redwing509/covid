@@ -177,3 +177,148 @@ fn mc_missing_seeds_is_an_error() {
     assert_eq!(o.status.code(), Some(1));
     assert!(String::from_utf8_lossy(&o.stderr).contains("found 20 seed files, need 21"));
 }
+
+// ---- Regression tests for the Codex review of PR 6 (t2009u): M1 (rule B input validation) and M2 (rule A row matching, depth).
+
+fn run_bin(args: &[&str], e: [&Path; 3], report: &Path, stacks: &str) -> (Option<i32>, String, String) {
+    let o = Command::new(env!("CARGO_BIN_EXE_covid-u6-compare"))
+        .arg(args[0])
+        .args(e)
+        .arg(report)
+        .args(&args[1..])
+        .env("STACKS", stacks)
+        .output()
+        .unwrap();
+    (
+        o.status.code(),
+        String::from_utf8_lossy(&o.stdout).to_string(),
+        String::from_utf8_lossy(&o.stderr).to_string(),
+    )
+}
+
+fn csv_files(d: &Path) -> Vec<PathBuf> {
+    let mut v: Vec<PathBuf> = fs::read_dir(d)
+        .unwrap()
+        .map(|e| e.unwrap().path())
+        .filter(|p| p.extension().map(|x| x == "csv").unwrap_or(false))
+        .collect();
+    v.sort();
+    v
+}
+
+/// Apply `f(row_index_without_header, fields)` to every data row of every CSV in `d`.
+fn edit_rows(d: &Path, mut f: impl FnMut(usize, &mut Vec<String>)) {
+    for p in csv_files(d) {
+        let text = fs::read_to_string(&p).unwrap();
+        let mut out = String::new();
+        for (i, l) in text.lines().enumerate() {
+            if i == 0 || l.is_empty() {
+                out.push_str(l);
+            } else {
+                let mut fields: Vec<String> = l.split(',').map(str::to_string).collect();
+                f(i - 1, &mut fields);
+                out.push_str(&fields.join(","));
+            }
+            out.push('\n');
+        }
+        fs::write(&p, out).unwrap();
+    }
+}
+
+fn mc_copy(name: &str) -> PathBuf {
+    let root = tmp(name);
+    for e in ["e1", "e2", "e3"] {
+        copy_dir(&fixtures().join("mc").join(e), &root.join(e));
+    }
+    root
+}
+
+#[test]
+fn m1_mc_constant_unequal_populations_fail() {
+    let root = mc_copy("m1-const");
+    // engine 1 and engine 2: every seed identical (sd = 0); engine 2 values doubled (means differ by 100 %).
+    let e1_first = fs::read_to_string(&csv_files(&root.join("e1"))[0]).unwrap();
+    for p in csv_files(&root.join("e1")) {
+        fs::write(&p, &e1_first).unwrap();
+    }
+    let e2_first = fs::read_to_string(&csv_files(&root.join("e2"))[0]).unwrap();
+    let mut lines: Vec<String> = e2_first.lines().map(str::to_string).collect();
+    for l in lines.iter_mut().skip(1) {
+        let f: Vec<&str> = l.split(',').collect();
+        let mut g = vec![f[0].to_string()];
+        for v in &f[1..] {
+            g.push(format!("{:?}", 2.0 * v.parse::<f64>().unwrap()));
+        }
+        *l = g.join(",");
+    }
+    let doubled = lines.join("\n") + "\n";
+    for p in csv_files(&root.join("e2")) {
+        fs::write(&p, &doubled).unwrap();
+    }
+    let (rc, out, err) = run_bin(&["mc"], [&root.join("e1"), &root.join("e2"), &root.join("e3")], &root.join("r.md"), "0");
+    assert_eq!(rc, Some(1), "stdout: {out} stderr: {err}");
+    assert!(out.contains("OVERALL: **FAIL**"), "{out}");
+}
+
+#[test]
+fn m1_mc_nan_is_an_input_error() {
+    let root = mc_copy("m1-nan");
+    let p = csv_files(&root.join("e2"))[0].clone();
+    let text = fs::read_to_string(&p).unwrap();
+    let mut lines: Vec<String> = text.lines().map(str::to_string).collect();
+    let mut f: Vec<String> = lines[3].split(',').map(str::to_string).collect();
+    f[2] = "nan".into();
+    lines[3] = f.join(",");
+    fs::write(&p, lines.join("\n") + "\n").unwrap();
+    let (rc, _, err) = run_bin(&["mc"], [&root.join("e1"), &root.join("e2"), &root.join("e3")], &root.join("r.md"), "0");
+    assert_eq!(rc, Some(1));
+    assert!(err.contains("non-finite value"), "{err}");
+}
+
+#[test]
+fn m1_mc_shifted_frequency_grid_is_an_input_error() {
+    let root = mc_copy("m1-grid");
+    edit_rows(&root.join("e3"), |_, f| {
+        let v: f64 = f[0].parse().unwrap();
+        f[0] = format!("{:?}", v * 1.01);
+    });
+    let (rc, _, err) = run_bin(&["mc"], [&root.join("e1"), &root.join("e2"), &root.join("e3")], &root.join("r.md"), "0");
+    assert_eq!(rc, Some(1));
+    assert!(err.contains("frequency row"), "{err}");
+}
+
+fn det_copy(name: &str) -> PathBuf {
+    let root = tmp(name);
+    copy_dir(&fixtures().join("e1-tmm"), &root.join("e1"));
+    copy_dir(&sweep(2), &root.join("e2"));
+    copy_dir(&sweep(3), &root.join("e3"));
+    root
+}
+
+#[test]
+fn m2_det_engine3_angle_mismatch_is_an_error() {
+    let root = det_copy("m2-angle");
+    edit_rows(&root.join("e3"), |_, f| {
+        if f[1] == "30" || f[1] == "30.0" {
+            f[1] = "3".into();
+        }
+    });
+    let (rc, _, err) = run_bin(&["det"], [&root.join("e1"), &root.join("e2"), &root.join("e3")], &root.join("r.md"), "0");
+    assert_eq!(rc, Some(1));
+    assert!(err.contains("angle e1="), "{err}");
+}
+
+#[test]
+fn m2_det_depth_mismatch_fails_rule_a() {
+    let root = det_copy("m2-depth");
+    edit_rows(&root.join("e2"), |i, f| {
+        if i == 4 {
+            let v: f64 = f[8].parse().unwrap();
+            f[8] = format!("{:?}", v + 0.001);
+        }
+    });
+    let (rc, out, _) = run_bin(&["det"], [&root.join("e1"), &root.join("e2"), &root.join("e3")], &root.join("r.md"), "0");
+    assert_eq!(rc, Some(1));
+    assert!(out.contains("OVERALL: **FAIL**"), "{out}");
+    assert!(out.contains("grid peak depth mismatches (>1e-9 m): 24"), "{out}");
+}

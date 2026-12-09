@@ -1,3 +1,6 @@
+//! Corrected failure behaviour (Codex review of PR 6, t2009u, M3): the three failure cases
+//! (compare-exit-2, compare-fails, rsync-fails) compare against corrected goldens; the shell script's own output
+//! for them is kept in tests/fixtures/shell-golden/. The five successful cases still match the shell script.
 //! Parity: for each case, covid-finish-u6 must leave the same FINISH.log, run-e2-mc contents, stdout, stderr
 //! and exit code, and make the same ssh/rsync/sleep calls, as the original finish-unit06.sh (golden output
 //! from tests/regen-golden.sh). Both use the same fake ssh, rsync, sleep and compare; the golden's

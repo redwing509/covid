@@ -53,6 +53,50 @@ fn load(d: &str, prefix: &str, ns: usize, stacks: &[i64]) -> Result<Runs, String
     Ok(out)
 }
 
+/// Input validation added after the Codex review of PR 6 (t2009u, M1). The Python original compares rows by
+/// position and maps a zero or non-finite standard error to z = 0, so mismatched frequency grids, NaN values
+/// or two constant seed populations with different means could give PASS. These checks reject such inputs
+/// (exit 1, like any other input error). Valid inputs, including all committed unit 6 data, are unaffected.
+fn validate_inputs(sets: &[(&str, &str, &Runs)], stacks: &[i64]) -> Result<(), String> {
+    let mut reference: Option<(i64, Vec<f64>)> = None;
+    for (eng, dir, runs) in sets {
+        for &s in stacks {
+            let Some(files) = runs.get(&s) else { continue };
+            for (k, run) in files.iter().enumerate() {
+                if run.len() != 61 {
+                    return Err(format!(
+                        "input error: {eng} {dir} stack {s} seed file {k}: {} frequency rows, expected 61",
+                        run.len()
+                    ));
+                }
+                for (fi, row) in run.iter().enumerate() {
+                    if let Some(c) = row.iter().position(|v| !v.is_finite()) {
+                        return Err(format!(
+                            "input error: {eng} {dir} stack {s} seed file {k} freq row {fi} column {c}: non-finite value"
+                        ));
+                    }
+                }
+                let grid: Vec<f64> = run.iter().map(|r| r[0]).collect();
+                match &reference {
+                    None => reference = Some((s, grid)),
+                    Some((rs, rg)) => {
+                        if let Some(fi) = (0..61).find(|&fi| {
+                            let (a, b) = (grid[fi], rg[fi]);
+                            (a - b).abs() > 1e-12 * b.abs().max(a.abs())
+                        }) {
+                            return Err(format!(
+                                "input error: {eng} {dir} stack {s} seed file {k}: frequency row {fi} is {} but the reference grid (stack {rs}) has {}",
+                                grid[fi], rg[fi]
+                            ));
+                        }
+                    }
+                }
+            }
+        }
+    }
+    Ok(())
+}
+
 fn cell(run: &[Vec<f64>], fi: usize, col: usize) -> Result<f64, String> {
     run.get(fi)
         .and_then(|r| r.get(col))
@@ -106,7 +150,14 @@ fn compare(
                 let (ma, sa, na) = stats(a, s, fi, ca[q])?;
                 let (mb, sb, nb) = stats(b, s, fi, cb[q])?;
                 let se = (sa * sa / na as f64 + sb * sb / nb as f64).sqrt();
-                let z = if se > 0.0 { (ma - mb) / se } else { 0.0 };
+                // se == 0: equal means -> z = 0 (as before); different means -> infinite z, which fails the rule.
+                let z = if se > 0.0 {
+                    (ma - mb) / se
+                } else if ma == mb {
+                    0.0
+                } else {
+                    f64::INFINITY
+                };
                 zs.push(z);
                 if q == 1 && mb != 0.0 {
                     let rel = (ma - mb).abs() / mb.abs();
@@ -168,6 +219,10 @@ pub fn run(
     }
     let d2 = load(e2d, "e2_mc_s", k2, stacks)?;
     let d3 = load(e3d, "e3_mc_s", k3, stacks)?;
+    validate_inputs(
+        &[("engine 1", e1d, &d1), ("engine 2", e2d, &d2), ("engine 3", e3d, &d3)],
+        stacks,
+    )?;
     // column maps (0-based, after freq col 0)
     let c1_peak = [1, 2, 3];
     let c1_r = [4, 5, 6];

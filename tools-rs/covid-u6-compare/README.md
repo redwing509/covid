@@ -33,3 +33,16 @@ Full-data check on the box (7 Dec 2026, all 24 stacks, 480 Monte Carlo files per
 
 Number formatting copies Python (`.3e` gives `1.234e-05`), and sums use CPython 3.12+'s compensated
 (Neumaier) `sum()`, so the means match to the last bit.
+
+## Input validation and rule A depth check (Codex review of Covid PR 6, 9 Dec 2026)
+
+These checks are stricter than the Python originals, so on invalid inputs the Rust and Python results differ on purpose.
+On valid inputs, including all committed unit 6 data, the reports are byte-identical to Python (parity tests unchanged).
+
+- `mc` (rule B): rejects (exit 1, message `input error: ...`) a non-finite value in any seed file, a seed file without
+  exactly 61 frequency rows, and a frequency grid that differs from the first file's by more than relative 1e-12
+  (rows are compared by position). If the standard error is 0 and the two means differ, z is infinite, so the
+  comparison fails; equal means with se 0 still give z = 0.
+- `det` (rule A): the angle column is compared numerically for engine 2 and engine 3 (the old string prefix match let
+  "3" match "30" and did not look at engine 3's angle). Any engine 1 vs engine 2 grid peak-depth mismatch fails rule A,
+  because A1 requires identical depths except listed ties and the outputs carry no tie flag.
