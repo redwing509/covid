@@ -113,11 +113,22 @@ fn stats(d: &Runs, s: i64, fi: usize, col: usize) -> Result<(f64, f64, usize), S
     if n == 0 {
         return Err("ZeroDivisionError: division by zero".into());
     }
-    let m = sum(v.iter().copied()) / n as f64;
     if n == 1 {
         return Err("ZeroDivisionError: float division by zero".into());
     }
-    let sd = (sum(v.iter().map(|x| (x - m) * (x - m))) / (n - 1) as f64).sqrt();
+    // Codex re-check of PR 6 (t2009u): decide "constant" from the raw values, not from a computed sd, because
+    // compensated summation can turn 20 copies of one value into a mean one ulp away and a spurious tiny sd.
+    let constant = v.iter().all(|x| *x == v[0]);
+    let m = if constant {
+        v[0]
+    } else {
+        sum(v.iter().copied()) / n as f64
+    };
+    let sd = if constant {
+        0.0
+    } else {
+        (sum(v.iter().map(|x| (x - m) * (x - m))) / (n - 1) as f64).sqrt()
+    };
     Ok((m, sd, n))
 }
 

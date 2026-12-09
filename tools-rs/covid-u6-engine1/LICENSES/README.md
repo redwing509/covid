@@ -10,5 +10,6 @@ verbatim below from the NumPy 2.5.5 wheel's license files:
 | `numpy-random-LICENSE.md` | numpy/random (SeedSequence, bit generators), NCSA / BSD-3-Clause | numpy/random/LICENSE.md |
 | `numpy-random-distributions-LICENSE.md` | ziggurat normal tables (`src/zig.rs`), NumPy BSD-3-Clause + Julia MIT | numpy/random/src/distributions/LICENSE.md |
 | `pcg64-LICENSE.md` | PCG64 (`src/rng.rs`), PCG MIT (Melissa O'Neill) + NumPy BSD-3-Clause | numpy/random/src/pcg64/LICENSE.md |
+| `seedsequence-LICENSE.txt` | SeedSequence (`src/rng.rs`), MIT (Melissa E. O'Neill 2015, NumPy Developers 2019) | header of numpy/random/bit_generator.pyx |
 
 Ported files: `src/rng.rs` (SeedSequence, PCG64, ziggurat normal) and `src/zig.rs` (ziggurat tables).

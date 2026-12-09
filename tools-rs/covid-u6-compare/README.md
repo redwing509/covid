@@ -46,3 +46,8 @@ On valid inputs, including all committed unit 6 data, the reports are byte-ident
 - `det` (rule A): the angle column is compared numerically for engine 2 and engine 3 (the old string prefix match let
   "3" match "30" and did not look at engine 3's angle). Any engine 1 vs engine 2 grid peak-depth mismatch fails rule A,
   because A1 requires identical depths except listed ties and the outputs carry no tie flag.
+- Limit of the depth check: A1 excepts listed ties, but nothing in the sweep outputs says whether a depth difference is a
+  tie. The check therefore fails every depth mismatch. The committed unit 6 data has none. If a real tie ever shows up it
+  would need a tie marker in the engine output or a dated, logged amendment to the rule.
+- "Constant" seed populations are detected from the raw values (all equal), not from a computed standard deviation,
+  because compensated summation can give 20 copies of one value a mean one ulp away and a spurious tiny sd.

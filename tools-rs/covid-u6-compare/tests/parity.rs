@@ -322,3 +322,36 @@ fn m2_det_depth_mismatch_fails_rule_a() {
     assert!(out.contains("OVERALL: **FAIL**"), "{out}");
     assert!(out.contains("grid peak depth mismatches (>1e-9 m): 24"), "{out}");
 }
+
+#[test]
+fn m1_mc_adjacent_float_constants_fail() {
+    // Codex re-check: 20 copies each of two adjacent floats whose compensated means collide.
+    let root = mc_copy("m1-adjacent");
+    let set_const = |d: &Path, val: &str| {
+        for p in csv_files(d) {
+            let text = fs::read_to_string(&p).unwrap();
+            let mut out = String::new();
+            for (i, l) in text.lines().enumerate() {
+                if i == 0 {
+                    out.push_str(l);
+                } else {
+                    let f: Vec<&str> = l.split(',').collect();
+                    let mut g = vec![f[0].to_string()];
+                    for _ in &f[1..] {
+                        g.push(val.to_string());
+                    }
+                    out.push_str(&g.join(","));
+                }
+                out.push('\n');
+            }
+            fs::write(&p, out).unwrap();
+        }
+    };
+    set_const(&root.join("e1"), "0.10020000000000001");
+    set_const(&root.join("e2"), "0.10020000000000003");
+    let (rc, out, err) = run_bin(&["mc"], [&root.join("e1"), &root.join("e2"), &root.join("e3")], &root.join("r.md"), "0");
+    assert_eq!(rc, Some(1), "stdout: {out} stderr: {err}");
+    assert!(out.contains("| B1 peak(grid): engine2 - engine1 |") , "{out}");
+    let line = out.lines().find(|l| l.starts_with("| B1 peak(grid)")).unwrap();
+    assert!(line.ends_with("| FAIL |"), "{line}");
+}
