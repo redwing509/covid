@@ -153,12 +153,12 @@ fn every_case_matches_python() {
 }
 
 #[test]
-fn clock_matches_python_format() {
+fn clock_matches_c_library_format() {
+    // `date` uses the same strftime format string and the C library, as the Python runner's `_now()` did
+    // (strftime("%Y-%m-%d %I:%M %p %Z")). The minute can roll over between the two calls, so allow either side.
     let ours = covid_q17::clock::now();
-    let py = Command::new("python3")
-        .args(["-c", "from datetime import datetime, timezone; print(datetime.now(timezone.utc).astimezone().strftime('%Y-%m-%d %I:%M %p %Z'))"])
-        .output();
-    if let Ok(p) = py {
+    let date = Command::new("date").arg("+%Y-%m-%d %I:%M %p %Z").output();
+    if let Ok(p) = date {
         let theirs = String::from_utf8_lossy(&p.stdout).trim().to_string();
         let ours2 = covid_q17::clock::now();
         assert!(theirs == ours || theirs == ours2, "{theirs} vs {ours}");
