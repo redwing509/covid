@@ -1,0 +1,5 @@
+=== stdout
+=== stderr
+FASTA hash mismatch: expected 0b83ccafba05c9d6adfc0831f042e742cd9a57306b29465e678dc979c0e86537 got c47400da86b9a20f96e83e06a282842303d8791e1137fd9db676dbb26fed7104
+=== rc
+1

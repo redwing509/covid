@@ -1,0 +1,5 @@
+=== stdout
+=== stderr
+missing FASTA: ['XQ999999.1']
+=== rc
+1

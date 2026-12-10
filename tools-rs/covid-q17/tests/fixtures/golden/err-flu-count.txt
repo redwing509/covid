@@ -1,0 +1,5 @@
+=== stdout
+=== stderr
+selection must have 7 influenza genomes, got 6
+=== rc
+1

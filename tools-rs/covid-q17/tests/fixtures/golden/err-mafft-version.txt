@@ -1,0 +1,18 @@
+=== stdout
+=== stderr
+MAFFT version mismatch: wanted 7.526, got 'v7.505 (2022/Apr/10)'
+=== rc
+1
+=== results/test-01/q17/commands.log
+
+# Q-17 start @NOW@
+# FASTA sha256=0b83ccafba05c9d6adfc0831f042e742cd9a57306b29465e678dc979c0e86537
+$ nice -n 19 @CRATE@/tests/fake-bin/mafft --version
+# cwd=@ROOT@/results/test-01/q17
+v7.505 (2022/Apr/10)
+# exit=0
+$ nice -n 19 @CRATE@/tests/fake-bin/iqtree3 --version
+# cwd=@ROOT@/results/test-01/q17
+IQ-TREE version 3.1.4 for Linux x86 64-bit built (fake)
+# exit=0
+<<EOF>>

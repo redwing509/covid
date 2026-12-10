@@ -1,0 +1,8 @@
+#!/bin/bash
+# Fake sleep: no real wait. After the first poll it adds $FAKE_CASE/e3-add CSV files to run-e3-mc once.
+echo "sleep $1" >> "$FAKE_STATE/calls.log"
+if [ -f "$FAKE_CASE/e3-add" ] && [ ! -f "$FAKE_STATE/added" ]; then
+  for i in $(seq "$(cat "$FAKE_CASE/e3-add")"); do touch "run-e3-mc/add$i.csv"; done
+  touch "$FAKE_STATE/added"
+fi
+exit 0

@@ -1,0 +1,11 @@
+[package]
+name = "covid-q17"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.89"
+license = "MIT"
+description = "Covid Q-17 verification (MAFFT+IQ-TREE tree check and k=21 Mash-class k-mer distances); Rust port of tools/q17_run.py"
+
+[dependencies]
+covid-test01 = { path = "../covid-test01" }
+covid-pairwise-identity = { path = "../covid-pairwise-identity" }

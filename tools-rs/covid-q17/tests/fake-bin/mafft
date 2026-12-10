@@ -1,0 +1,13 @@
+#!/bin/bash
+# Fake mafft for parity tests. --version prints $FAKE_CASE/mafft.version or v7.526.
+# $FAKE_CASE/mafft.fail makes it fail; $FAKE_CASE/<input name>.aln is replayed as the alignment;
+# otherwise every sequence is padded with '-' to the longest length (FASTA on stdout).
+if [ "$1" = "--version" ]; then
+  if [ -f "$FAKE_CASE/mafft.version" ]; then cat "$FAKE_CASE/mafft.version" >&2; else echo "v7.526 (2024/Apr/26)" >&2; fi
+  exit 0
+fi
+in="${@: -1}"
+echo "fake mafft $in" >&2
+if [ -f "$FAKE_CASE/mafft.fail" ]; then echo "fake mafft failure" >&2; exit 3; fi
+if [ -f "$FAKE_CASE/$(basename "$in").aln" ]; then cat "$FAKE_CASE/$(basename "$in").aln"; exit 0; fi
+awk '/^>/{if(n)s[n]=q; n++; h[n]=$0; q=""; next}{q=q $0}END{s[n]=q; m=0; for(i=1;i<=n;i++) if(length(s[i])>m)m=length(s[i]); for(i=1;i<=n;i++){p=s[i]; while(length(p)<m)p=p "-"; print h[i]; for(j=1;j<=length(p);j+=60) print substr(p,j,60)}}' "$in"

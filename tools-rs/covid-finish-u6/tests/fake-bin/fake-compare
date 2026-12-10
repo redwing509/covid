@@ -1,0 +1,7 @@
+#!/bin/bash
+# Stands in for covid-u6-compare, run by finish-unit06.sh and by covid-finish-u6: it gets
+# "e1 e2 e3 report", prints the same text, writes a report, and exit with $FAKE_CASE/compare-rc.
+echo "fake compare: $*"
+echo "fake compare stderr" >&2
+echo "report for $*" > "$4"
+exit "$(cat "$FAKE_CASE/compare-rc" 2>/dev/null || echo 0)"

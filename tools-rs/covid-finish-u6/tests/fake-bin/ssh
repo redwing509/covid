@@ -1,0 +1,11 @@
+#!/bin/bash
+# Fake ssh: args "-o ConnectTimeout=10 HOST CMD". Poll n of host answers line n of $FAKE_CASE/counts-HOST
+# (the last line repeats); the word FAIL makes it exit 255 with no output.
+host=$3
+echo "ssh $host" >> "$FAKE_STATE/calls.log"
+f="$FAKE_CASE/counts-$host"
+n=$(( $(cat "$FAKE_STATE/ssh-$host" 2>/dev/null || echo 0) + 1 )); echo $n > "$FAKE_STATE/ssh-$host"
+total=$(wc -l < "$f"); [ "$n" -gt "$total" ] && n=$total
+v=$(sed -n "${n}p" "$f")
+[ "$v" = FAIL ] && exit 255
+echo "$v"

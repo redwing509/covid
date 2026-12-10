@@ -1,0 +1,5 @@
+=== stdout
+=== stderr
+selection accessions are not unique across query, S_cov, S_flu, and outgroup
+=== rc
+1

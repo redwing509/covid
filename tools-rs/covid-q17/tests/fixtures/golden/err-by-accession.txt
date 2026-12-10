@@ -1,0 +1,5 @@
+=== stdout
+=== stderr
+by-accession @ROOT@/data/raw/test-01/fasta/by-accession/XQ000001.1.fasta differs from hashed combined FASTA
+=== rc
+1

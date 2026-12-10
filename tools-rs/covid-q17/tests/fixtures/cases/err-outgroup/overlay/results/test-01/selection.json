@@ -1,0 +1,346 @@
+{
+  "flu_a": [
+    {
+      "org": "Influenza A virus (synthetic 1)",
+      "subtype": "syn",
+      "first": 1,
+      "segs": [
+        {
+          "segment": 4,
+          "accession": "XF010401.1",
+          "length": 35
+        },
+        {
+          "segment": 5,
+          "accession": "XF010501.1",
+          "length": 35
+        },
+        {
+          "segment": 6,
+          "accession": "XF010601.1",
+          "length": 35
+        },
+        {
+          "segment": 7,
+          "accession": "XF010701.1",
+          "length": 35
+        },
+        {
+          "segment": 8,
+          "accession": "XF010801.1",
+          "length": 35
+        },
+        {
+          "segment": 1,
+          "accession": "XF010101.1",
+          "length": 35
+        },
+        {
+          "segment": 2,
+          "accession": "XF010201.1",
+          "length": 35
+        },
+        {
+          "segment": 3,
+          "accession": "XF010301.1",
+          "length": 35
+        }
+      ]
+    },
+    {
+      "org": "Influenza A virus (synthetic 2)",
+      "subtype": "syn",
+      "first": 2,
+      "segs": [
+        {
+          "segment": 4,
+          "accession": "XF020401.1",
+          "length": 35
+        },
+        {
+          "segment": 5,
+          "accession": "XF020501.1",
+          "length": 35
+        },
+        {
+          "segment": 6,
+          "accession": "XF020601.1",
+          "length": 35
+        },
+        {
+          "segment": 7,
+          "accession": "XF020701.1",
+          "length": 35
+        },
+        {
+          "segment": 8,
+          "accession": "XF020801.1",
+          "length": 35
+        },
+        {
+          "segment": 1,
+          "accession": "XF020101.1",
+          "length": 35
+        },
+        {
+          "segment": 2,
+          "accession": "XF020201.1",
+          "length": 35
+        },
+        {
+          "segment": 3,
+          "accession": "XF020301.1",
+          "length": 35
+        }
+      ]
+    },
+    {
+      "org": "Influenza A virus (synthetic 3)",
+      "subtype": "syn",
+      "first": 3,
+      "segs": [
+        {
+          "segment": 4,
+          "accession": "XF030401.1",
+          "length": 35
+        },
+        {
+          "segment": 5,
+          "accession": "XF030501.1",
+          "length": 35
+        },
+        {
+          "segment": 6,
+          "accession": "XF030601.1",
+          "length": 35
+        },
+        {
+          "segment": 7,
+          "accession": "XF030701.1",
+          "length": 35
+        },
+        {
+          "segment": 8,
+          "accession": "XF030801.1",
+          "length": 35
+        },
+        {
+          "segment": 1,
+          "accession": "XF030101.1",
+          "length": 35
+        },
+        {
+          "segment": 2,
+          "accession": "XF030201.1",
+          "length": 35
+        },
+        {
+          "segment": 3,
+          "accession": "XF030301.1",
+          "length": 35
+        }
+      ]
+    },
+    {
+      "org": "Influenza A virus (synthetic 4)",
+      "subtype": "syn",
+      "first": 4,
+      "segs": [
+        {
+          "segment": 4,
+          "accession": "XF040401.1",
+          "length": 35
+        },
+        {
+          "segment": 5,
+          "accession": "XF040501.1",
+          "length": 35
+        },
+        {
+          "segment": 6,
+          "accession": "XF040601.1",
+          "length": 35
+        },
+        {
+          "segment": 7,
+          "accession": "XF040701.1",
+          "length": 35
+        },
+        {
+          "segment": 8,
+          "accession": "XF040801.1",
+          "length": 35
+        },
+        {
+          "segment": 1,
+          "accession": "XF040101.1",
+          "length": 35
+        },
+        {
+          "segment": 2,
+          "accession": "XF040201.1",
+          "length": 35
+        },
+        {
+          "segment": 3,
+          "accession": "XF040301.1",
+          "length": 35
+        }
+      ]
+    }
+  ],
+  "flu_b": [
+    {
+      "org": "Influenza B virus (synthetic 5)",
+      "subtype": "syn",
+      "first": 5,
+      "segs": [
+        {
+          "segment": 1,
+          "accession": "XF050101.1",
+          "length": 35
+        },
+        {
+          "segment": 2,
+          "accession": "XF050201.1",
+          "length": 35
+        },
+        {
+          "segment": 3,
+          "accession": "XF050301.1",
+          "length": 35
+        },
+        {
+          "segment": 4,
+          "accession": "XF050401.1",
+          "length": 35
+        },
+        {
+          "segment": 5,
+          "accession": "XF050501.1",
+          "length": 35
+        },
+        {
+          "segment": 6,
+          "accession": "XF050601.1",
+          "length": 35
+        },
+        {
+          "segment": 7,
+          "accession": "XF050701.1",
+          "length": 35
+        },
+        {
+          "segment": 8,
+          "accession": "XF050801.1",
+          "length": 35
+        }
+      ]
+    },
+    {
+      "org": "Influenza B virus (synthetic 6)",
+      "subtype": "syn",
+      "first": 6,
+      "segs": [
+        {
+          "segment": 1,
+          "accession": "XF060101.1",
+          "length": 35
+        },
+        {
+          "segment": 2,
+          "accession": "XF060201.1",
+          "length": 35
+        },
+        {
+          "segment": 3,
+          "accession": "XF060301.1",
+          "length": 35
+        },
+        {
+          "segment": 4,
+          "accession": "XF060401.1",
+          "length": 35
+        },
+        {
+          "segment": 5,
+          "accession": "XF060501.1",
+          "length": 35
+        },
+        {
+          "segment": 6,
+          "accession": "XF060601.1",
+          "length": 35
+        },
+        {
+          "segment": 7,
+          "accession": "XF060701.1",
+          "length": 35
+        },
+        {
+          "segment": 8,
+          "accession": "XF060801.1",
+          "length": 35
+        }
+      ]
+    },
+    {
+      "org": "Influenza B virus (synthetic 7)",
+      "subtype": "syn",
+      "first": 7,
+      "segs": [
+        {
+          "segment": 1,
+          "accession": "XF070101.1",
+          "length": 35
+        },
+        {
+          "segment": 2,
+          "accession": "XF070201.1",
+          "length": 35
+        },
+        {
+          "segment": 3,
+          "accession": "XF070301.1",
+          "length": 35
+        },
+        {
+          "segment": 4,
+          "accession": "XF070401.1",
+          "length": 35
+        },
+        {
+          "segment": 5,
+          "accession": "XF070501.1",
+          "length": 35
+        },
+        {
+          "segment": 6,
+          "accession": "XF070601.1",
+          "length": 35
+        },
+        {
+          "segment": 7,
+          "accession": "XF070701.1",
+          "length": 35
+        },
+        {
+          "segment": 8,
+          "accession": "XF070801.1",
+          "length": 35
+        }
+      ]
+    }
+  ],
+  "cov": {
+    "CoV-1": "XC000001.1",
+    "CoV-2": "XC000002.1",
+    "CoV-3": "XC000003.1",
+    "CoV-4": "XC000004.1",
+    "CoV-5": "XC000005.1",
+    "CoV-6": "XC000006.1"
+  },
+  "query": "XQ000001.1",
+  "outgroup": "XO999999.1",
+  "outgroup_note": "synthetic"
+}

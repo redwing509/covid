@@ -1,0 +1,9 @@
+[package]
+name = "covid-pairwise-identity"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.89"
+license = "MIT"
+description = "Mean pairwise identity of a FASTA alignment (Covid Test 1 identity gate); Rust port of tools/test01_mean_pairwise_identity.py"
+
+[dependencies]

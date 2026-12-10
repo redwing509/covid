@@ -1,0 +1,5 @@
+=== stdout
+=== stderr
+influenza genome 6 does not have 8 segments
+=== rc
+1

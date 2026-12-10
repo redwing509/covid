@@ -1,0 +1,23 @@
+{
+  "expected_ok": true,
+  "has_q_cov": false,
+  "has_q_flu": false,
+  "leaves": [
+    "C1",
+    "C2",
+    "F1",
+    "F2",
+    "O",
+    "Q"
+  ],
+  "outgroup_label": "inferred-from-supported-mixed-split",
+  "outgroup_split": true,
+  "q_cov_label": null,
+  "q_cov_sh": null,
+  "q_cov_uf": null,
+  "q_flu_label": null,
+  "q_flu_sh": null,
+  "q_flu_uf": null,
+  "reason": "supported topology places Q outside both {Q+S_cov} and {Q+S_flu}",
+  "verdict": "DISAGREE"
+}

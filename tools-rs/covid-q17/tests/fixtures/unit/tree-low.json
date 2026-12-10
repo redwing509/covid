@@ -1,0 +1,23 @@
+{
+  "expected_ok": true,
+  "has_q_cov": true,
+  "has_q_flu": false,
+  "leaves": [
+    "C1",
+    "C2",
+    "F1",
+    "F2",
+    "O",
+    "Q"
+  ],
+  "outgroup_label": "inferred-from-monophyly-split",
+  "outgroup_split": true,
+  "q_cov_label": "50/70",
+  "q_cov_sh": 50.0,
+  "q_cov_uf": 70.0,
+  "q_flu_label": null,
+  "q_flu_sh": null,
+  "q_flu_uf": null,
+  "reason": "required monophyly split missing or support below threshold",
+  "verdict": "INCONCLUSIVE"
+}

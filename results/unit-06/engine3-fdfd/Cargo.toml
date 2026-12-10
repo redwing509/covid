@@ -1,0 +1,12 @@
+[package]
+name = "unit06-e3"
+version = "0.1.0"
+edition = "2021"
+description = "Covid unit 6 engine 3: planar tissue stack by 1-D finite-difference frequency-domain Helmholtz solve (no transfer matrix), std-only"
+license = "MIT"
+
+[dependencies]
+
+[profile.release]
+opt-level = 3
+debug = false

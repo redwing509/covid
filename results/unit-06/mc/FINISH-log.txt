@@ -1,0 +1,33 @@
+# The lines below are verbatim from /workspace/covid-unit06-engines/FINISH.log (waiter finish-unit06.sh).
+# MC-REPORT.md lines in that log are the compare_mc.py stdout, identical to mc/MC-REPORT.md.
+# Two entries appended at the end of this copy, dated, by the controller after the run:
+2026-12-07 11:57:13 PST e2=4/480 e3=6/480
+2026-12-07 11:58:17 PST e2=6/480 e3=15/480
+2026-12-07 12:08:21 PST e2=48/480 e3=88/480
+2026-12-07 12:18:25 PST e2=90/480 e3=143/480
+2026-12-07 12:28:30 PST e2=136/480 e3=204/480
+2026-12-07 12:38:35 PST e2=182/480 e3=271/480
+2026-12-07 12:48:38 PST e2=233/480 e3=319/480
+2026-12-07 12:58:43 PST e2=277/480 e3=398/480
+2026-12-07 13:08:47 PST e2=322/480 e3=455/480
+2026-12-07 13:18:51 PST e2=366/480 e3=480/480
+2026-12-07 13:28:56 PST e2=410/480 e3=480/480
+2026-12-07 13:39:00 PST e2=433/480 e3=480/480
+2026-12-07 13:49:05 PST e2=453/480 e3=480/480
+2026-12-07 13:59:09 PST e2=471/480 e3=480/480
+2026-12-07 14:09:13 PST e2=480/480 e3=480/480
+# Rule B (Monte Carlo percentile curves)
+
+OVERALL: **PASS**  (engine 2: 20 seeds, engine 3: 20 seeds, engine 1: 20 seeds)
+
+| comparison | cells | share |z|>3.5 | max |z| | mean z | max rel diff of p50 | verdict |
+|---|---|---|---|---|---|---|
+| B1 peak(grid): engine2 - engine1 | 4392 | 0.39 % | 4.80 | -0.030 | 3.520 % (stack/freq (22, 15)) | PASS |
+| B1 R: engine2 - engine1 | 4392 | 0.39 % | 4.91 | -0.011 | 4.536 % (stack/freq (4, 6)) | PASS |
+| B2 R: engine3 - engine1 | 4392 | 0.25 % | 4.53 | -0.069 | 4.664 % (stack/freq (4, 6)) | PASS |
+| B3 dense peak: engine3 - engine2 | 4392 | 0.18 % | 4.48 | +0.146 | 0.799 % (stack/freq (16, 40)) | PASS |
+| B3b R: engine3 - engine2 | 4392 | 0.27 % | 4.41 | -0.153 | 1.336 % (stack/freq (6, 5)) | PASS |
+
+2026-12-07 14:09:22 PST finished rc=0
+2026-12-07 14:22 PST controller: re-ran compare_mc.py e1-results run-e2-mc run-e3-mc; output byte-identical to MC-REPORT.md (sha256 9655d33309723db7674e60c1deb8896ad35080a3cfea4983cdc5d8ccb71c58a9)
+2026-12-07 14:22 PST controller: inputs engine2 480 csv (480 = 24 stacks x 20 seeds), engine3 480 csv (480), engine1 480 csv (480)

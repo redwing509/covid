@@ -1,0 +1,15 @@
+#!/bin/bash
+# Fake iqtree3 for parity tests. --version prints $FAKE_CASE/iqtree.version or 3.1.4.
+# Copies $FAKE_CASE/<pre>.nwk to <pre>.treefile and $FAKE_CASE/<pre>.iqtree (or a stub) to <pre>.iqtree;
+# $FAKE_CASE/<pre>.noreport skips the report.
+if [ "$1" = "--version" ]; then
+  if [ -f "$FAKE_CASE/iqtree.version" ]; then cat "$FAKE_CASE/iqtree.version"; else echo "IQ-TREE version 3.1.4 for Linux x86 64-bit built (fake)"; fi
+  exit 0
+fi
+while [ $# -gt 0 ]; do case "$1" in -pre) pre=$2; shift;; esac; shift; done
+echo "fake iqtree3 pre=$pre"
+if [ -f "$FAKE_CASE/$pre.nwk" ]; then
+  cp "$FAKE_CASE/$pre.nwk" "$pre.treefile"
+  if [ -f "$FAKE_CASE/$pre.iqtree" ]; then cp "$FAKE_CASE/$pre.iqtree" "$pre.iqtree"
+  elif [ ! -f "$FAKE_CASE/$pre.noreport" ]; then printf 'fake IQ-TREE report for %s\n' "$pre" > "$pre.iqtree"; fi
+fi

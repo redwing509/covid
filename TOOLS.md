@@ -38,7 +38,7 @@ A login-shell snippet was also added at `/etc/profile.d/covid-tools.sh` on both 
   - BLAST+: constructed 60-nt query against a two-sequence local database; exact self-hit, 100% identity, length 60. PASS on box and mail.
   - MAFFT: four constructed nucleotide sequences; one alignment of length 60. PASS on box and mail.
   - IQ-TREE: official bundled `example.phy` (17 sequences, 1998 nucleotide sites) with `-m HKY`; report and treefile written; best score **-23117.030**. PASS on box and mail. Both hosts printed a non-fatal `libarcher.so: cannot open shared object file` message; the run still finished.
-- **Plan:** A small MIT-licensed runner now lives at [`tools/test01_run.py`](tools/test01_run.py), with the pinned identity-gate script at [`tools/test01_mean_pairwise_identity.py`](tools/test01_mean_pairwise_identity.py). The first Test 1 decision run used that runner on the box.
+- **Plan:** A small MIT-licensed Python runner was written for this, with a pinned Python identity-gate script. Both Python files were removed after the Rust ports ([`tools-rs/covid-test01`](tools-rs/covid-test01), [`tools-rs/covid-pairwise-identity`](tools-rs/covid-pairwise-identity)) matched them; they remain in git history at commit `8486c49`. The first Test 1 decision run used that runner on the box.
 
 ### 2. Public sequence snapshot (NCBI; GISAID if a legitimate open view exists)
 
@@ -103,7 +103,7 @@ A login-shell snippet was also added at `/etc/profile.d/covid-tools.sh` on both 
 
 ## Build order
 
-1. Test 1 runner at [`tools/test01_run.py`](tools/test01_run.py) (used for the first run; post-run review fix for the combined-tree path logged in the Test 1 run log).
+1. Test 1 runner (Python; used for the first run; now the Rust port [`tools-rs/covid-test01`](tools-rs/covid-test01), the Python is in git history at `8486c49`; post-run review fix for the combined-tree path logged in the Test 1 run log).
 2. Ecological time-series script (core H-B test).
 3. Photon-energy calculator (small).
 4. Analytic SAR reuse, then Meep only if needed.

@@ -1,0 +1,5 @@
+#!/bin/bash
+# Fake mafft for parity tests: pads every sequence with '-' to the longest length (prints FASTA on stdout).
+in="${@: -1}"
+echo "fake mafft $in" >&2
+awk '/^>/{if(n)s[n]=q; n++; h[n]=$0; q=""; next}{q=q $0}END{s[n]=q; m=0; for(i=1;i<=n;i++) if(length(s[i])>m)m=length(s[i]); for(i=1;i<=n;i++){p=s[i]; while(length(p)<m)p=p "-"; print h[i]; for(j=1;j<=length(p);j+=60) print substr(p,j,60)}}' "$in"

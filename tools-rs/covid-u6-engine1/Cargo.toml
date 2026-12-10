@@ -1,0 +1,13 @@
+[package]
+name = "covid-u6-engine1"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.89"
+license = "MIT AND BSD-3-Clause" # ported NumPy random code: see LICENSES/
+description = "Covid unit 6 engine 1 (analytic transfer-matrix SAR, 4-Cole-Cole tissue model); Rust port of results/unit-06/engine1-reference/unit06_sar.py with ccq.analytic and ccq.cole_cole"
+
+[dependencies]
+covid-test01 = { path = "../covid-test01" }
+
+[profile.dev]
+opt-level = 2

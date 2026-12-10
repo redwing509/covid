@@ -1,0 +1,6 @@
+#!/bin/bash
+# Fake rsync: "-a HOST:PATH/ DEST/" copies nothing but drops a marker file; $FAKE_CASE/rsync-fail makes the vps3 pull fail.
+src=$2; dest=$3; host=${src%%:*}
+echo "rsync $src $dest" >> "$FAKE_STATE/calls.log"
+[ -f "$FAKE_CASE/rsync-fail" ] && [ "$host" = vps3 ] && { echo "rsync: connection unexpectedly closed" >&2; exit 12; }
+touch "$dest/from-$host.txt"
