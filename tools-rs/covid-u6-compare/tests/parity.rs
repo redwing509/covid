@@ -180,7 +180,12 @@ fn mc_missing_seeds_is_an_error() {
 
 // ---- Regression tests for the Codex review of PR 6 (t2009u): M1 (rule B input validation) and M2 (rule A row matching, depth).
 
-fn run_bin(args: &[&str], e: [&Path; 3], report: &Path, stacks: &str) -> (Option<i32>, String, String) {
+fn run_bin(
+    args: &[&str],
+    e: [&Path; 3],
+    report: &Path,
+    stacks: &str,
+) -> (Option<i32>, String, String) {
     let o = Command::new(env!("CARGO_BIN_EXE_covid-u6-compare"))
         .arg(args[0])
         .args(e)
@@ -255,7 +260,12 @@ fn m1_mc_constant_unequal_populations_fail() {
     for p in csv_files(&root.join("e2")) {
         fs::write(&p, &doubled).unwrap();
     }
-    let (rc, out, err) = run_bin(&["mc"], [&root.join("e1"), &root.join("e2"), &root.join("e3")], &root.join("r.md"), "0");
+    let (rc, out, err) = run_bin(
+        &["mc"],
+        [&root.join("e1"), &root.join("e2"), &root.join("e3")],
+        &root.join("r.md"),
+        "0",
+    );
     assert_eq!(rc, Some(1), "stdout: {out} stderr: {err}");
     assert!(out.contains("OVERALL: **FAIL**"), "{out}");
 }
@@ -270,7 +280,12 @@ fn m1_mc_nan_is_an_input_error() {
     f[2] = "nan".into();
     lines[3] = f.join(",");
     fs::write(&p, lines.join("\n") + "\n").unwrap();
-    let (rc, _, err) = run_bin(&["mc"], [&root.join("e1"), &root.join("e2"), &root.join("e3")], &root.join("r.md"), "0");
+    let (rc, _, err) = run_bin(
+        &["mc"],
+        [&root.join("e1"), &root.join("e2"), &root.join("e3")],
+        &root.join("r.md"),
+        "0",
+    );
     assert_eq!(rc, Some(1));
     assert!(err.contains("non-finite value"), "{err}");
 }
@@ -282,7 +297,12 @@ fn m1_mc_shifted_frequency_grid_is_an_input_error() {
         let v: f64 = f[0].parse().unwrap();
         f[0] = format!("{:?}", v * 1.01);
     });
-    let (rc, _, err) = run_bin(&["mc"], [&root.join("e1"), &root.join("e2"), &root.join("e3")], &root.join("r.md"), "0");
+    let (rc, _, err) = run_bin(
+        &["mc"],
+        [&root.join("e1"), &root.join("e2"), &root.join("e3")],
+        &root.join("r.md"),
+        "0",
+    );
     assert_eq!(rc, Some(1));
     assert!(err.contains("frequency row"), "{err}");
 }
@@ -303,7 +323,12 @@ fn m2_det_engine3_angle_mismatch_is_an_error() {
             f[1] = "3".into();
         }
     });
-    let (rc, _, err) = run_bin(&["det"], [&root.join("e1"), &root.join("e2"), &root.join("e3")], &root.join("r.md"), "0");
+    let (rc, _, err) = run_bin(
+        &["det"],
+        [&root.join("e1"), &root.join("e2"), &root.join("e3")],
+        &root.join("r.md"),
+        "0",
+    );
     assert_eq!(rc, Some(1));
     assert!(err.contains("angle e1="), "{err}");
 }
@@ -317,10 +342,18 @@ fn m2_det_depth_mismatch_fails_rule_a() {
             f[8] = format!("{:?}", v + 0.001);
         }
     });
-    let (rc, out, _) = run_bin(&["det"], [&root.join("e1"), &root.join("e2"), &root.join("e3")], &root.join("r.md"), "0");
+    let (rc, out, _) = run_bin(
+        &["det"],
+        [&root.join("e1"), &root.join("e2"), &root.join("e3")],
+        &root.join("r.md"),
+        "0",
+    );
     assert_eq!(rc, Some(1));
     assert!(out.contains("OVERALL: **FAIL**"), "{out}");
-    assert!(out.contains("grid peak depth mismatches (>1e-9 m): 24"), "{out}");
+    assert!(
+        out.contains("grid peak depth mismatches (>1e-9 m): 24"),
+        "{out}"
+    );
 }
 
 #[test]
@@ -349,9 +382,20 @@ fn m1_mc_adjacent_float_constants_fail() {
     };
     set_const(&root.join("e1"), "0.10020000000000001");
     set_const(&root.join("e2"), "0.10020000000000003");
-    let (rc, out, err) = run_bin(&["mc"], [&root.join("e1"), &root.join("e2"), &root.join("e3")], &root.join("r.md"), "0");
+    let (rc, out, err) = run_bin(
+        &["mc"],
+        [&root.join("e1"), &root.join("e2"), &root.join("e3")],
+        &root.join("r.md"),
+        "0",
+    );
     assert_eq!(rc, Some(1), "stdout: {out} stderr: {err}");
-    assert!(out.contains("| B1 peak(grid): engine2 - engine1 |") , "{out}");
-    let line = out.lines().find(|l| l.starts_with("| B1 peak(grid)")).unwrap();
+    assert!(
+        out.contains("| B1 peak(grid): engine2 - engine1 |"),
+        "{out}"
+    );
+    let line = out
+        .lines()
+        .find(|l| l.starts_with("| B1 peak(grid)"))
+        .unwrap();
     assert!(line.ends_with("| FAIL |"), "{line}");
 }

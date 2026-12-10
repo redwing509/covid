@@ -391,7 +391,8 @@ fn max_balance_err(dir: &str, name: &str) -> Result<f64, String> {
     let path = Path::new(dir).join(format!("{name}.json"));
     let shown = path.display();
     let txt = fs::read_to_string(&path).map_err(|e| format!("cannot read {shown}: {e}"))?;
-    let j = covid_test01::py::parse_json(&txt).map_err(|e| format!("{shown}: invalid JSON: {e}"))?;
+    let j =
+        covid_test01::py::parse_json(&txt).map_err(|e| format!("{shown}: invalid JSON: {e}"))?;
     let v = j
         .get("result")
         .and_then(|r| r.get("max_balance_err"))
@@ -404,7 +405,10 @@ fn max_balance_err(dir: &str, name: &str) -> Result<f64, String> {
             if x.is_finite() && x >= 0.0 {
                 Ok(x)
             } else {
-                Err(format!("{shown}: result.max_balance_err {} is not a finite non-negative number", float_repr(x)))
+                Err(format!(
+                    "{shown}: result.max_balance_err {} is not a finite non-negative number",
+                    float_repr(x)
+                ))
             }
         }
         _ => Err(format!("{shown}: result.max_balance_err is not a number")),

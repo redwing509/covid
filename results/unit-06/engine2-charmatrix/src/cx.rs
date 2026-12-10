@@ -30,6 +30,7 @@ impl C {
         let m = self.re.exp();
         c(m * self.im.cos(), m * self.im.sin())
     }
+    #[allow(dead_code)]
     pub fn ln(self) -> C {
         c(self.abs().ln(), self.im.atan2(self.re))
     }
@@ -49,10 +50,16 @@ impl C {
     }
     pub fn cos(self) -> C {
         // cos(x+iy) = cos x cosh y - i sin x sinh y
-        c(self.re.cos() * self.im.cosh(), -self.re.sin() * self.im.sinh())
+        c(
+            self.re.cos() * self.im.cosh(),
+            -self.re.sin() * self.im.sinh(),
+        )
     }
     pub fn sin(self) -> C {
-        c(self.re.sin() * self.im.cosh(), self.re.cos() * self.im.sinh())
+        c(
+            self.re.sin() * self.im.cosh(),
+            self.re.cos() * self.im.sinh(),
+        )
     }
 }
 impl Add for C {
@@ -70,14 +77,20 @@ impl Sub for C {
 impl Mul for C {
     type Output = C;
     fn mul(self, o: C) -> C {
-        c(self.re * o.re - self.im * o.im, self.re * o.im + self.im * o.re)
+        c(
+            self.re * o.re - self.im * o.im,
+            self.re * o.im + self.im * o.re,
+        )
     }
 }
 impl Div for C {
     type Output = C;
     fn div(self, o: C) -> C {
         let d = o.abs2();
-        c((self.re * o.re + self.im * o.im) / d, (self.im * o.re - self.re * o.im) / d)
+        c(
+            (self.re * o.re + self.im * o.im) / d,
+            (self.im * o.re - self.re * o.im) / d,
+        )
     }
 }
 impl Neg for C {

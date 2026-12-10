@@ -148,7 +148,10 @@ fn skeleton(txt: &str) -> String {
             }
             continue;
         }
-        if c.is_ascii_digit() || (in_num && matches!(c, '.' | 'e' | 'E' | '+' | '-')) || (!in_num && c == '-') {
+        if c.is_ascii_digit()
+            || (in_num && matches!(c, '.' | 'e' | 'E' | '+' | '-'))
+            || (!in_num && c == '-')
+        {
             if !in_num {
                 out.push('N');
             }
@@ -261,7 +264,11 @@ fn stack_table_matches_refill_py() {
 fn copy_tmm_goldens(out: &Path) {
     let g = golden();
     for (name, _) in tmm_specs() {
-        fs::copy(g.join(format!("{name}.json")), out.join(format!("{name}.json"))).unwrap();
+        fs::copy(
+            g.join(format!("{name}.json")),
+            out.join(format!("{name}.json")),
+        )
+        .unwrap();
     }
 }
 
@@ -269,22 +276,52 @@ fn copy_tmm_goldens(out: &Path) {
 fn summary_and_chain_report_damaged_result_files() {
     let bin = env!("CARGO_BIN_EXE_covid-u6-engine1");
     for (tag, damage, needle) in [
-        ("nofield", r#"{"spec": {}, "result": {}}"#, "missing result.max_balance_err"),
-        ("noresult", r#"{"spec": {}}"#, "missing result.max_balance_err"),
-        ("text", r#"{"result": {"max_balance_err": "x"}}"#, "is not a number"),
+        (
+            "nofield",
+            r#"{"spec": {}, "result": {}}"#,
+            "missing result.max_balance_err",
+        ),
+        (
+            "noresult",
+            r#"{"spec": {}}"#,
+            "missing result.max_balance_err",
+        ),
+        (
+            "text",
+            r#"{"result": {"max_balance_err": "x"}}"#,
+            "is not a number",
+        ),
         ("broken", "{not json", "invalid JSON"),
-        ("negative", r#"{"result": {"max_balance_err": -1}}"#, "not a finite non-negative"),
-        ("neginf", r#"{"result": {"max_balance_err": -1e999}}"#, "not a finite non-negative"),
-        ("posinf", r#"{"result": {"max_balance_err": 1e999}}"#, "not a finite non-negative"),
+        (
+            "negative",
+            r#"{"result": {"max_balance_err": -1}}"#,
+            "not a finite non-negative",
+        ),
+        (
+            "neginf",
+            r#"{"result": {"max_balance_err": -1e999}}"#,
+            "not a finite non-negative",
+        ),
+        (
+            "posinf",
+            r#"{"result": {"max_balance_err": 1e999}}"#,
+            "not a finite non-negative",
+        ),
     ] {
         for step in ["summary", "chain"] {
             let out = tempdir(&format!("{step}-{tag}"));
             copy_tmm_goldens(&out);
             fs::write(out.join("tmm_s03.json"), damage).unwrap();
-            let o = Command::new(bin).args([step, out.to_str().unwrap()]).output().unwrap();
+            let o = Command::new(bin)
+                .args([step, out.to_str().unwrap()])
+                .output()
+                .unwrap();
             let err = String::from_utf8_lossy(&o.stderr);
             assert_eq!(o.status.code(), Some(1), "{step} {tag}: {err}");
-            assert!(err.contains("tmm_s03.json") && err.contains(needle), "{step} {tag}: {err}");
+            assert!(
+                err.contains("tmm_s03.json") && err.contains(needle),
+                "{step} {tag}: {err}"
+            );
             assert!(!err.contains("panicked"), "{step} {tag}: {err}");
             let _ = fs::remove_dir_all(&out);
         }
@@ -293,9 +330,15 @@ fn summary_and_chain_report_damaged_result_files() {
     let out = tempdir("summary-missing");
     copy_tmm_goldens(&out);
     fs::remove_file(out.join("tmm_s07.json")).unwrap();
-    let o = Command::new(bin).args(["summary", out.to_str().unwrap()]).output().unwrap();
+    let o = Command::new(bin)
+        .args(["summary", out.to_str().unwrap()])
+        .output()
+        .unwrap();
     let err = String::from_utf8_lossy(&o.stderr);
     assert_eq!(o.status.code(), Some(1), "{err}");
-    assert!(err.contains("tmm_s07.json") && err.contains("cannot read"), "{err}");
+    assert!(
+        err.contains("tmm_s07.json") && err.contains("cannot read"),
+        "{err}"
+    );
     let _ = fs::remove_dir_all(&out);
 }

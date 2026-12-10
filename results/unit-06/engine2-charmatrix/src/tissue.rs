@@ -21,16 +21,46 @@ const NS: f64 = 1e-9;
 const US: f64 = 1e-6;
 const MS: f64 = 1e-3;
 
-pub const MUSCLE: Tissue = Tissue { name: "muscle", einf: 4.0, de: [50.0, 7000.0, 1.2e6, 2.5e7],
-    tau: [7.23 * PS, 353.68 * NS, 318.31 * US, 2.274 * MS], alpha: [0.10, 0.10, 0.10, 0.0], sigma: 0.2 };
-pub const SKIN_DRY: Tissue = Tissue { name: "skin_dry", einf: 4.0, de: [32.0, 1100.0, 0.0, 0.0],
-    tau: [7.23 * PS, 32.48 * NS, 0.0, 0.0], alpha: [0.0, 0.2, 0.0, 0.0], sigma: 0.0002 };
-pub const SKIN_WET: Tissue = Tissue { name: "skin_wet", einf: 4.0, de: [39.0, 280.0, 3.0e4, 3.0e4],
-    tau: [7.96 * PS, 79.58 * NS, 1.59 * US, 1.592 * MS], alpha: [0.10, 0.0, 0.16, 0.20], sigma: 0.0004 };
-pub const FAT_NI: Tissue = Tissue { name: "fat_not_infiltrated", einf: 2.5, de: [3.0, 15.0, 3.3e4, 1.0e7],
-    tau: [7.96 * PS, 15.92 * NS, 159.15 * US, 7.958 * MS], alpha: [0.20, 0.10, 0.05, 0.01], sigma: 0.01 };
-pub const FAT_I: Tissue = Tissue { name: "fat_infiltrated", einf: 2.5, de: [9.0, 35.0, 3.3e4, 1.0e7],
-    tau: [7.96 * PS, 15.92 * NS, 159.15 * US, 15.915 * MS], alpha: [0.20, 0.10, 0.05, 0.01], sigma: 0.035 };
+pub const MUSCLE: Tissue = Tissue {
+    name: "muscle",
+    einf: 4.0,
+    de: [50.0, 7000.0, 1.2e6, 2.5e7],
+    tau: [7.23 * PS, 353.68 * NS, 318.31 * US, 2.274 * MS],
+    alpha: [0.10, 0.10, 0.10, 0.0],
+    sigma: 0.2,
+};
+pub const SKIN_DRY: Tissue = Tissue {
+    name: "skin_dry",
+    einf: 4.0,
+    de: [32.0, 1100.0, 0.0, 0.0],
+    tau: [7.23 * PS, 32.48 * NS, 0.0, 0.0],
+    alpha: [0.0, 0.2, 0.0, 0.0],
+    sigma: 0.0002,
+};
+pub const SKIN_WET: Tissue = Tissue {
+    name: "skin_wet",
+    einf: 4.0,
+    de: [39.0, 280.0, 3.0e4, 3.0e4],
+    tau: [7.96 * PS, 79.58 * NS, 1.59 * US, 1.592 * MS],
+    alpha: [0.10, 0.0, 0.16, 0.20],
+    sigma: 0.0004,
+};
+pub const FAT_NI: Tissue = Tissue {
+    name: "fat_not_infiltrated",
+    einf: 2.5,
+    de: [3.0, 15.0, 3.3e4, 1.0e7],
+    tau: [7.96 * PS, 15.92 * NS, 159.15 * US, 7.958 * MS],
+    alpha: [0.20, 0.10, 0.05, 0.01],
+    sigma: 0.01,
+};
+pub const FAT_I: Tissue = Tissue {
+    name: "fat_infiltrated",
+    einf: 2.5,
+    de: [9.0, 35.0, 3.3e4, 1.0e7],
+    tau: [7.96 * PS, 15.92 * NS, 159.15 * US, 15.915 * MS],
+    alpha: [0.20, 0.10, 0.05, 0.01],
+    sigma: 0.035,
+};
 
 /// eps in the exp(-i w t) convention: eps' + i eps'' (eps'' > 0 for loss).
 pub fn eps_phys(t: &Tissue, f: f64) -> C {

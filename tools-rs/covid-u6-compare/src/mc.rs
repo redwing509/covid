@@ -231,7 +231,11 @@ pub fn run(
     let d2 = load(e2d, "e2_mc_s", k2, stacks)?;
     let d3 = load(e3d, "e3_mc_s", k3, stacks)?;
     validate_inputs(
-        &[("engine 1", e1d, &d1), ("engine 2", e2d, &d2), ("engine 3", e3d, &d3)],
+        &[
+            ("engine 1", e1d, &d1),
+            ("engine 2", e2d, &d2),
+            ("engine 3", e3d, &d3),
+        ],
         stacks,
     )?;
     // column maps (0-based, after freq col 0)

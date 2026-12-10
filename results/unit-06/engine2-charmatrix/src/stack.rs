@@ -14,15 +14,16 @@ pub struct Layer {
 }
 
 pub struct Solved {
+    #[allow(dead_code)]
     pub f: f64,
     pub te: bool,
     pub k0: f64,
     pub kx: f64,
     pub cos_th: f64,
-    pub eps: Vec<C>, // layers..., substrate (no air)
-    pub d: Vec<f64>, // thicknesses of finite layers
-    pub kz: Vec<C>,  // layers..., substrate
-    pub y: Vec<C>,   // admittances, same indexing
+    pub eps: Vec<C>,        // layers..., substrate (no air)
+    pub d: Vec<f64>,        // thicknesses of finite layers
+    pub kz: Vec<C>,         // layers..., substrate
+    pub y: Vec<C>,          // admittances, same indexing
     pub front: Vec<(C, C)>, // normalised (u,v) at the front of each layer; last entry = substrate start
     pub back: Vec<(C, C)>,  // normalised (u,v) at the back of each finite layer (= front of next)
     pub r: C,
@@ -46,8 +47,13 @@ pub fn solve(f: f64, layers: &[Layer], last: C, theta_deg: f64, te: bool) -> Sol
     let mut eps: Vec<C> = layers.iter().map(|l| l.eps).collect();
     eps.push(last);
     let d: Vec<f64> = layers.iter().map(|l| l.d).collect();
-    let kz: Vec<C> = eps.iter().map(|e| root_up(e.scale(k0 * k0) - c(kx * kx, 0.0))).collect();
-    let y: Vec<C> = (0..=n).map(|j| if te { kz[j] } else { kz[j] / eps[j] }).collect();
+    let kz: Vec<C> = eps
+        .iter()
+        .map(|e| root_up(e.scale(k0 * k0) - c(kx * kx, 0.0)))
+        .collect();
+    let y: Vec<C> = (0..=n)
+        .map(|j| if te { kz[j] } else { kz[j] / eps[j] })
+        .collect();
     // back-to-front
     let mut state = (ONE, y[n]); // substrate start
     let mut front = vec![(ZERO, ZERO); n + 1];
@@ -74,7 +80,20 @@ pub fn solve(f: f64, layers: &[Layer], last: C, theta_deg: f64, te: bool) -> Sol
     for s in back.iter_mut() {
         *s = (s.0 / a, s.1 / a);
     }
-    Solved { f, te, k0, kx, cos_th: th.cos(), eps, d, kz, y, front, back, r }
+    Solved {
+        f,
+        te,
+        k0,
+        kx,
+        cos_th: th.cos(),
+        eps,
+        d,
+        kz,
+        y,
+        front,
+        back,
+        r,
+    }
 }
 
 impl Solved {
@@ -90,7 +109,10 @@ impl Solved {
         let (u, v) = self.back[j];
         let dl = self.kz[j].scale(self.d[j] - z);
         let (cs, sn) = (dl.cos(), dl.sin());
-        (cs * u - I * sn / self.y[j] * v, cs * v - I * self.y[j] * sn * u)
+        (
+            cs * u - I * sn / self.y[j] * v,
+            cs * v - I * self.y[j] * sn * u,
+        )
     }
     /// state in the substrate at depth z
     pub fn state_sub(&self, z: f64) -> (C, C) {
@@ -177,7 +199,13 @@ pub fn layer_integral(s: &Solved, j: usize, m: usize) -> f64 {
     let mut acc = 0.0;
     for i in 0..=m {
         let val = s.sar(j, s.state_in(j, h * i as f64)) * RHO;
-        let wgt = if i == 0 || i == m { 1.0 } else if i % 2 == 1 { 4.0 } else { 2.0 };
+        let wgt = if i == 0 || i == m {
+            1.0
+        } else if i % 2 == 1 {
+            4.0
+        } else {
+            2.0
+        };
         acc += wgt * val;
     }
     acc * h / 3.0 / s.cos_th

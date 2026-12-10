@@ -101,7 +101,9 @@ pub fn run(e1d: &str, e2d: &str, e3d: &str) -> Result<Outcome, String> {
             // engine 3. The earlier string prefix match let "3" match "30" and skipped engine 3's angle.
             let z1 = col(z, 1, &ctx)?;
             if !(parse(x1)? == parse(y1)? && parse(x1)? == parse(z1)?) {
-                return Err(format!("AssertionError: {ctx} (angle e1={x1} e2={y1} e3={z1})"));
+                return Err(format!(
+                    "AssertionError: {ctx} (angle e1={x1} e2={y1} e3={z1})"
+                ));
             }
             let (x2, y2, z2) = (col(x, 2, &ctx)?, col(y, 2, &ctx)?, col(z, 2, &ctx)?);
             if !(x2 == y2 && y2 == z2) {

@@ -159,7 +159,10 @@ pub fn run(cfg: &Config) -> i32 {
         Err(e) => {
             sync_ok = false;
             if let Ok(mut l) = open() {
-                append(&mut l, &format!("{} mkdir run-e2-mc failed: {e}\n", stamp()));
+                append(
+                    &mut l,
+                    &format!("{} mkdir run-e2-mc failed: {e}\n", stamp()),
+                );
             }
         }
     }
