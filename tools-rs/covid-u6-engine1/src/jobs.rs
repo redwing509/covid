@@ -289,6 +289,43 @@ fn now_stamp() -> String {
         .unwrap_or_default()
 }
 
+/// `json.dumps(v)` with the default separators (`", "` and `": "`): the format of the job files
+/// (`json.dump(doc, f)` in unit06_sar.py). The file writer used to call `covid_test01::py::dumps`, which is
+/// `indent=2`, so the files were not byte-identical to the Python's (Codex review of PR 6, S2).
+pub fn dumps_compact(v: &J) -> String {
+    let mut out = String::new();
+    compact(v, &mut out);
+    out
+}
+
+fn compact(v: &J, out: &mut String) {
+    match v {
+        J::Obj(o) => {
+            out.push('{');
+            for (i, (k, x)) in o.iter().enumerate() {
+                if i > 0 {
+                    out.push_str(", ");
+                }
+                out.push_str(&covid_test01::py::dumps(&J::Str(k.clone())));
+                out.push_str(": ");
+                compact(x, out);
+            }
+            out.push('}');
+        }
+        J::List(l) => {
+            out.push('[');
+            for (i, x) in l.iter().enumerate() {
+                if i > 0 {
+                    out.push_str(", ");
+                }
+                compact(x, out);
+            }
+            out.push(']');
+        }
+        other => out.push_str(&covid_test01::py::dumps(other)),
+    }
+}
+
 /// `json.dumps(v, indent=1)`.
 pub fn dumps_indent1(v: &J) -> String {
     let mut out = String::new();
@@ -326,6 +363,45 @@ fn indent(v: &J, level: usize, out: &mut String) {
     }
 }
 
+/// One `tmm` or `mc` job: compute, then write `<name>.json` (and the csv) the way the Python does, through a
+/// temporary file. `ps` is the path of the json file. Public so the tests exercise this exact code path.
+pub fn run_job(spec: &J, ps: &str) -> Result<(), String> {
+    let t = Instant::now();
+    let res = if spec.get("kind").and_then(J::as_str) == Some("tmm_sweep") {
+        tmm_sweep(spec, ps)?
+    } else {
+        crate::mc::mc_uncertainty(spec, ps)?
+    };
+    let sec = round1(t.elapsed().as_secs_f64());
+    let doc = J::Obj(vec![
+        ("spec".into(), spec.clone()),
+        ("result".into(), res),
+        ("sec".into(), J::Float(sec)),
+        ("model_only".into(), J::Bool(true)),
+    ]);
+    let tmp = format!("{ps}.tmp");
+    fs::write(&tmp, dumps_compact(&doc)).map_err(|e| e.to_string())?;
+    fs::rename(&tmp, ps).map_err(|e| e.to_string())?;
+    Ok(())
+}
+
+/// `result.max_balance_err` of an existing TMM result file. A missing, unreadable or damaged file is an
+/// error that names the file (Codex review of PR 6, S3), not a panic.
+fn max_balance_err(dir: &str, name: &str) -> Result<f64, String> {
+    let path = Path::new(dir).join(format!("{name}.json"));
+    let shown = path.display();
+    let txt = fs::read_to_string(&path).map_err(|e| format!("cannot read {shown}: {e}"))?;
+    let j = covid_test01::py::parse_json(&txt).map_err(|e| format!("{shown}: invalid JSON: {e}"))?;
+    let v = j
+        .get("result")
+        .and_then(|r| r.get("max_balance_err"))
+        .ok_or_else(|| format!("{shown}: missing result.max_balance_err"))?;
+    match v {
+        J::Float(_) | J::Int(_) => Ok(as_f64(v)),
+        _ => Err(format!("{shown}: result.max_balance_err is not a number")),
+    }
+}
+
 pub fn run(args: &[String]) -> Result<i32, String> {
     if args.len() < 2 {
         return Err("IndexError: list index out of range".into());
@@ -350,22 +426,7 @@ pub fn run(args: &[String]) -> Result<i32, String> {
                 println!("{} {} skip", now_stamp(), name);
                 continue;
             }
-            let t = Instant::now();
-            let res = if spec.get("kind").unwrap().as_str() == Some("tmm_sweep") {
-                tmm_sweep(&spec, &ps)?
-            } else {
-                crate::mc::mc_uncertainty(&spec, &ps)?
-            };
-            let sec = round1(t.elapsed().as_secs_f64());
-            let doc = J::Obj(vec![
-                ("spec".into(), spec),
-                ("result".into(), res),
-                ("sec".into(), J::Float(sec)),
-                ("model_only".into(), J::Bool(true)),
-            ]);
-            let tmp = format!("{ps}.tmp");
-            fs::write(&tmp, covid_test01::py::dumps(&doc)).map_err(|e| e.to_string())?;
-            fs::rename(&tmp, &p).map_err(|e| e.to_string())?;
+            run_job(&spec, &ps)?;
             println!("{} {} ok", now_stamp(), name);
         }
         println!("{}_DONE", step.to_uppercase());
@@ -388,12 +449,7 @@ pub fn run(args: &[String]) -> Result<i32, String> {
         ];
         let mut bal = Vec::new();
         for (n, _) in tmm_specs() {
-            let txt = fs::read_to_string(Path::new(out).join(format!("{n}.json")))
-                .map_err(|e| e.to_string())?;
-            let j = covid_test01::py::parse_json(&txt)?;
-            bal.push(as_f64(
-                j.get("result").unwrap().get("max_balance_err").unwrap(),
-            ));
+            bal.push(max_balance_err(out, &n)?);
         }
         let mb = bal
             .iter()
@@ -444,12 +500,7 @@ fn chain(out: &str) -> Result<i32, String> {
     }
     let mut m = f64::NEG_INFINITY;
     for (name, _) in tmm_specs() {
-        let txt = fs::read_to_string(Path::new(out).join(format!("{name}.json")))
-            .map_err(|e| e.to_string())?;
-        let j = covid_test01::py::parse_json(&txt)?;
-        m = m.max(as_f64(
-            j.get("result").unwrap().get("max_balance_err").unwrap(),
-        ));
+        m = m.max(max_balance_err(out, &name)?);
     }
     println!("max_balance_err {}", float_repr(m));
     if m >= 1e-6 {

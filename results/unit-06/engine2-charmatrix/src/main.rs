@@ -27,9 +27,14 @@ fn build(st: &([(&'static Tissue, f64); 2], &'static str), f: f64) -> (Vec<Layer
     (layers, eps_phys(by_name(st.1), f))
 }
 
-fn sweep(out: &str, only: Option<usize>) {
-    std::fs::create_dir_all(out).unwrap();
+fn sweep(out: &str, only: Option<usize>) -> Result<(), String> {
+    std::fs::create_dir_all(out).map_err(|e| format!("cannot create {out}: {e}"))?;
     let st = stacks();
+    if let Some(o) = only {
+        if o >= st.len() {
+            return Err(format!("stack index {o} out of range (0..{})", st.len() - 1));
+        }
+    }
     for (si, s) in st.iter().enumerate() {
         if let Some(o) = only {
             if o != si {
@@ -59,9 +64,10 @@ fn sweep(out: &str, only: Option<usize>) {
             }
         }
         let p = format!("{out}/e2_tmm_s{si:02}.csv");
-        std::fs::write(&p, csv).unwrap();
+        std::fs::write(&p, csv).map_err(|e| format!("cannot write {p}: {e}"))?;
         eprintln!("wrote {p}");
     }
+    Ok(())
 }
 
 fn pct(v: &mut Vec<f64>, q: f64) -> f64 {
@@ -72,15 +78,47 @@ fn pct(v: &mut Vec<f64>, q: f64) -> f64 {
     v[lo] + (v[hi] - v[lo]) * (idx - lo as f64)
 }
 
-fn mc_one(out: &str, si: usize, seed: usize, samples: usize, rel_sd: f64, thick_sd: f64) {
+const MC_HEADER: &str = "freq_hz,peak_sar_p5,peak_sar_p50,peak_sar_p95,R_p5,R_p50,R_p95,depth_p5,depth_p50,depth_p95,dense_p5,dense_p50,dense_p95";
+const MC_COLS: usize = 13;
+
+/// Is `p` a complete engine 2 Monte Carlo file: the right header, one row per frequency of the grid, 13 finite
+/// numbers per row and the first column on the frequency grid? Resume only skips files that pass this
+/// (Codex review of PR 6, S1); a truncated or foreign file is regenerated.
+fn mc_file_complete(p: &str) -> bool {
+    let Ok(text) = std::fs::read_to_string(p) else { return false };
+    let mut lines = text.lines();
+    if lines.next() != Some(MC_HEADER) {
+        return false;
+    }
+    let grid = freqs();
+    let mut n = 0;
+    for l in lines {
+        let f: Vec<&str> = l.split(',').collect();
+        if f.len() != MC_COLS || n >= grid.len() {
+            return false;
+        }
+        let vals: Option<Vec<f64>> = f.iter().map(|x| x.parse::<f64>().ok().filter(|v| v.is_finite())).collect();
+        let Some(vals) = vals else { return false };
+        if (vals[0] - grid[n]).abs() > 1e-12 * grid[n] {
+            return false;
+        }
+        n += 1;
+    }
+    n == grid.len()
+}
+
+fn mc_one(out: &str, si: usize, seed: usize, samples: usize, rel_sd: f64, thick_sd: f64) -> Result<(), String> {
     let p = format!("{out}/e2_mc_s{si:02}_seed{seed:03}.csv");
     if std::path::Path::new(&p).exists() {
-        return;
+        if mc_file_complete(&p) {
+            return Ok(());
+        }
+        eprintln!("regenerating incomplete or invalid {p}");
     }
     let st = stacks();
     let s = &st[si];
     let mut rng = Rng::new(9_100_000 + 1000 * si as u64 + seed as u64);
-    let mut csv = String::from("freq_hz,peak_sar_p5,peak_sar_p50,peak_sar_p95,R_p5,R_p50,R_p95,depth_p5,depth_p50,depth_p95,dense_p5,dense_p50,dense_p95\n");
+    let mut csv = format!("{MC_HEADER}\n");
     for f in freqs() {
         let base: Vec<C> = s.0.iter().map(|(t, _)| eps_phys(t, f)).collect();
         let bl = eps_phys(by_name(s.1), f);
@@ -113,12 +151,54 @@ fn mc_one(out: &str, si: usize, seed: usize, samples: usize, rel_sd: f64, thick_
         csv.push('\n');
     }
     let tmp = format!("{p}.tmp");
-    std::fs::write(&tmp, csv).unwrap();
-    std::fs::rename(&tmp, &p).unwrap();
+    std::fs::write(&tmp, csv).map_err(|e| format!("cannot write {tmp}: {e}"))?;
+    std::fs::rename(&tmp, &p).map_err(|e| format!("cannot rename {tmp}: {e}"))?;
+    Ok(())
 }
 
-fn mc(out: &str, seeds: usize, samples: usize, threads: usize, seed0: usize) {
-    std::fs::create_dir_all(out).unwrap();
+/// Settings that make two Monte Carlo files of the same stack and seed interchangeable. Written next to the
+/// output; a rerun with different settings (for example another sample count) is refused instead of silently
+/// mixing old and new files (Codex review of PR 6, S1).
+fn mc_config(samples: usize, rel_sd: f64, thick_sd: f64) -> String {
+    format!("engine=unit06-e2\nsamples={samples}\nrel_sd={rel_sd:e}\nthick_sd={thick_sd:e}\nnfreq={NF}\nfmin={FMIN:e}\nfmax={FMAX:e}\n")
+}
+
+fn check_mc_config(out: &str, cfg: &str) -> Result<(), String> {
+    let path = format!("{out}/e2_mc_config.txt");
+    match std::fs::read_to_string(&path) {
+        Ok(old) => {
+            if old == cfg {
+                return Ok(());
+            }
+            return Err(format!(
+                "{path} records different settings from this run.\n--- recorded\n{old}--- this run\n{cfg}Use a new OUT directory, or delete the old files first."
+            ));
+        }
+        Err(e) if e.kind() == std::io::ErrorKind::NotFound => {}
+        Err(e) => return Err(format!("cannot read {path}: {e}")),
+    }
+    let legacy = std::fs::read_dir(out)
+        .map_err(|e| format!("cannot read {out}: {e}"))?
+        .filter_map(|e| e.ok())
+        .any(|e| {
+            let n = e.file_name().to_string_lossy().to_string();
+            n.starts_with("e2_mc_s") && n.ends_with(".csv")
+        });
+    if legacy && std::env::var("U06_ADOPT_EXISTING").map(|v| v != "1").unwrap_or(true) {
+        return Err(format!(
+            "{out} already has Monte Carlo files but no e2_mc_config.txt, so their settings are unknown.\nIf they were made with these settings, rerun with U06_ADOPT_EXISTING=1 to record them; otherwise use a new OUT directory."
+        ));
+    }
+    std::fs::write(&path, cfg).map_err(|e| format!("cannot write {path}: {e}"))
+}
+
+fn mc(out: &str, seeds: usize, samples: usize, threads: usize, seed0: usize) -> Result<(), String> {
+    if seeds == 0 || samples == 0 || threads == 0 {
+        return Err("SEEDS, SAMPLES and THREADS must each be at least 1".into());
+    }
+    std::fs::create_dir_all(out).map_err(|e| format!("cannot create {out}: {e}"))?;
+    check_mc_config(out, &mc_config(samples, 0.1, 0.2))?;
+    let failed = std::sync::Mutex::new(None::<String>);
     let jobs: Vec<(usize, usize)> = (0..stacks().len()).flat_map(|s| (seed0..seed0 + seeds).map(move |k| (s, k))).collect();
     let next = AtomicUsize::new(0);
     std::thread::scope(|sc| {
@@ -129,11 +209,19 @@ fn mc(out: &str, seeds: usize, samples: usize, threads: usize, seed0: usize) {
                     break;
                 }
                 let (s, k) = jobs[i];
-                mc_one(out, s, k, samples, 0.1, 0.2);
+                if let Err(e) = mc_one(out, s, k, samples, 0.1, 0.2) {
+                    *failed.lock().unwrap() = Some(e);
+                    next.store(jobs.len(), Ordering::SeqCst);
+                    break;
+                }
                 eprintln!("done stack {s} seed {k} ({}/{})", i + 1, jobs.len());
             });
         }
     });
+    match failed.into_inner().unwrap() {
+        Some(e) => Err(e),
+        None => Ok(()),
+    }
 }
 
 fn summary() {
@@ -169,17 +257,44 @@ fn gate() -> bool {
     ok
 }
 
-fn main() {
-    let a: Vec<String> = std::env::args().collect();
+const USAGE: &str = "usage: unit06-e2 sweep OUT [stack] | mc OUT SEEDS SAMPLES THREADS [SEED0] | summary | gate";
+
+fn arg<T: std::str::FromStr>(a: &[String], i: usize, name: &str) -> Result<T, String> {
+    let v = a.get(i).ok_or_else(|| format!("missing argument {name}\n{USAGE}"))?;
+    v.parse().map_err(|_| format!("invalid {name} '{v}'\n{USAGE}"))
+}
+
+fn real_main(a: &[String]) -> Result<i32, String> {
     match a.get(1).map(|s| s.as_str()) {
-        Some("sweep") => sweep(&a[2], a.get(3).map(|x| x.parse().unwrap())),
-        Some("mc") => mc(&a[2], a[3].parse().unwrap(), a[4].parse().unwrap(), a[5].parse().unwrap(), a.get(6).map(|x| x.parse().unwrap()).unwrap_or(0)),
+        Some("sweep") => {
+            let out: String = arg(a, 2, "OUT")?;
+            let only = if a.len() > 3 { Some(arg::<usize>(a, 3, "stack")?) } else { None };
+            sweep(&out, only)?;
+        }
+        Some("mc") => {
+            let out: String = arg(a, 2, "OUT")?;
+            let seed0 = if a.len() > 6 { arg::<usize>(a, 6, "SEED0")? } else { 0 };
+            mc(&out, arg(a, 3, "SEEDS")?, arg(a, 4, "SAMPLES")?, arg(a, 5, "THREADS")?, seed0)?;
+        }
         Some("summary") => summary(),
         Some("gate") => {
             if !gate() {
-                std::process::exit(2)
+                return Ok(2);
             }
         }
-        _ => eprintln!("usage: unit06-e2 sweep OUT [stack] | mc OUT SEEDS SAMPLES THREADS [SEED0] | summary | gate"),
+        _ => return Err(USAGE.into()),
+    }
+    Ok(0)
+}
+
+fn main() {
+    let a: Vec<String> = std::env::args().collect();
+    match real_main(&a) {
+        Ok(0) => {}
+        Ok(rc) => std::process::exit(rc),
+        Err(e) => {
+            eprintln!("{e}");
+            std::process::exit(2);
+        }
     }
 }

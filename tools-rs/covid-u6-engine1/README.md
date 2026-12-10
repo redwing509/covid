@@ -14,13 +14,13 @@ covid-u6-engine1 summary OUTDIR     # SUMMARY.json
 covid-u6-engine1 chain   OUTDIR     # run.sh: tmm, gate (24 files, balance error < 1e-6), mc, summary
 ```
 
-Output files, names and formats are the same as the Python (`tmm_sNN.csv/json`, `mc_sNN_seedMM.csv/json`,
-`SUMMARY.json`). Existing result files are skipped, as in the Python. The worker-count argument is accepted
+Output file names and formats are the same as the Python (`tmm_sNN.csv/json`, `mc_sNN_seedMM.csv/json`,
+`SUMMARY.json`). Existing result files are skipped, as in the Python. `summary` and `chain` read the 24 TMM result files; a missing or damaged one is reported as an error naming the file (exit 1), not a panic. The worker-count argument is accepted
 and ignored (the Rust runs the jobs one after another).
 
 ## How the numbers stay identical to Python
 
-The goal is byte-identical files, so the port reproduces what CPython and numpy actually compute, not just
+The goal is byte-identical files (CSV exactly; JSON apart from the `sec` timing), so the port reproduces what CPython and numpy actually compute, not just
 the formulas:
 
 * **Cole-Cole** uses plain Python complex arithmetic: CPython's `complex ** float` (polar form with libm
@@ -41,9 +41,16 @@ the formulas:
 and an AVX2+FMA CPU: all 24 TMM sweeps, the seed-00 Monte Carlo run of each stack and the matching
 `SUMMARY.json`.
 
-* On that kind of machine `COVID_U6_STRICT=1 cargo test --release` requires byte-identical files.
-  Full run there: all 24 TMM sweeps and all 480 Monte Carlo runs are byte-identical to the 504 CSV and 504 JSON
-  files of the original (JSON compared without the `sec` timing field).
+* On that kind of machine `COVID_U6_STRICT=1 cargo test --release` requires byte-identical CSV files and byte-identical
+  JSON text once the `"sec"` timing value is normalized. The TMM test runs the command-line binary; the Monte Carlo
+  test calls `jobs::run_job`, the function the `mc` step runs for every job, for the seed-00 job of each stack.
+  The tests do not run the whole 480-job `mc` command. A full run of the original code on such a machine (all 24 TMM
+  sweeps and all 480 Monte Carlo runs) gave byte-identical CSV files; that full run was made before the JSON writer
+  was fixed (see below) and has not been repeated since, so for the 504 JSON files only the strict test above backs
+  the claim.
+* The job JSON files are written like `json.dump(doc, f)` (one line, `", "` and `": "` separators). Before the
+  review fix they were written with `indent=2`, which the parity tests did not notice because they compared parsed
+  values; the tests now also compare the text layout with every number masked.
 * Elsewhere the default test accepts 1e-12 relative (+1e-15 absolute) differences. libm results can differ
   by one ulp between glibc versions: on a glibc 2.41 box 8 of 8,808 TMM rows differ in the last digit of R.
 * numpy's own `np.exp` on AVX-512 CPUs is not libm's `exp`; the Monte Carlo step matches the AVX2 behaviour.
@@ -54,5 +61,5 @@ The old Python (`results/unit-06/engine1-reference/unit06_sar.py`) is kept for c
 Linux only (links glibc's libm for `cpow`, `csqrt`, `cexp`). Rust 1.89.
 
 ## Licensing
-The crate is MIT, like the repository. `src/rng.rs` and `src/zig.rs` are ports of NumPy's random code (SeedSequence,
+The crate's own code is MIT, like the repository (`license = "MIT AND BSD-3-Clause"` because of the ported NumPy code). `src/rng.rs` and `src/zig.rs` are ports of NumPy's random code (SeedSequence,
 PCG64, ziggurat normal and tables); the upstream NumPy, PCG (MIT) and Julia notices are in [`LICENSES/`](LICENSES/README.md).

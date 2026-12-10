@@ -4,7 +4,10 @@
 //! server (numpy 2.4.4, glibc 2.39, AVX2+FMA CPU): all 24 TMM sweeps, the seed-00 Monte Carlo run of
 //! every stack, and a SUMMARY.json for exactly those files.
 //!
-//! * `COVID_U6_STRICT=1` (use it on a machine like mail): output must be byte-identical.
+//! * `COVID_U6_STRICT=1` (use it on a machine like mail): output must be byte-identical: the CSV files, and the
+//!   JSON files as text after the `"sec"` timing value is normalized. The TMM test goes through the command-line
+//!   binary; the Monte Carlo test calls `jobs::run_job`, the function the `mc` step runs for each job (it runs the
+//!   seed-00 job of each stack, not all 480).
 //! * default: numbers must agree to 1e-12 relative (+1e-15 absolute), because libm results (pow,
 //!   cexp, csqrt, exp) can differ by one ulp between glibc versions; 8 of 8,808 TMM rows differ in
 //!   the last digit of R on a glibc 2.41 box.
@@ -114,9 +117,60 @@ fn check_job(dir: &Path, name: &str, errs: &mut Vec<String>) {
     let got_csv = fs::read_to_string(dir.join(format!("{name}.csv"))).unwrap();
     let want_csv = fs::read_to_string(g.join(format!("{name}.csv"))).unwrap();
     cmp_csv(&got_csv, &want_csv, &format!("{name}.csv"), errs);
-    let got = parse_json(&fs::read_to_string(dir.join(format!("{name}.json"))).unwrap()).unwrap();
-    let want = parse_json(&fs::read_to_string(g.join(format!("{name}.json"))).unwrap()).unwrap();
+    let got_txt = fs::read_to_string(dir.join(format!("{name}.json"))).unwrap();
+    let want_txt = fs::read_to_string(g.join(format!("{name}.json"))).unwrap();
+    if strict() && normalize_sec(&got_txt) != normalize_sec(&want_txt) {
+        errs.push(format!("{name}.json: bytes differ (after normalizing sec)"));
+    }
+    // Even where numbers may differ in the last digit, the text layout (separators, key order, strings) must
+    // be the Python's: compare the text with every number replaced by N.
+    if skeleton(&got_txt) != skeleton(&want_txt) {
+        errs.push(format!("{name}.json: layout differs from the Python's"));
+    }
+    let got = parse_json(&got_txt).unwrap();
+    let want = parse_json(&want_txt).unwrap();
     cmp_json(&got, &want, name, errs);
+}
+
+/// The JSON text with each number outside a string replaced by `N`.
+fn skeleton(txt: &str) -> String {
+    let mut out = String::new();
+    let (mut in_str, mut esc, mut in_num) = (false, false, false);
+    for c in txt.chars() {
+        if in_str {
+            out.push(c);
+            if esc {
+                esc = false;
+            } else if c == '\\' {
+                esc = true;
+            } else if c == '"' {
+                in_str = false;
+            }
+            continue;
+        }
+        if c.is_ascii_digit() || (in_num && matches!(c, '.' | 'e' | 'E' | '+' | '-')) || (!in_num && c == '-') {
+            if !in_num {
+                out.push('N');
+            }
+            in_num = true;
+            continue;
+        }
+        in_num = false;
+        if c == '"' {
+            in_str = true;
+        }
+        out.push(c);
+    }
+    out
+}
+
+/// Replace the value of the `"sec": <number>` timing field, the only part of a job file that is not
+/// reproducible, so that strict mode can compare the JSON text byte for byte.
+fn normalize_sec(txt: &str) -> String {
+    let key = "\"sec\": ";
+    let i = txt.find(key).expect("sec field") + key.len();
+    let n = txt[i..].find([',', '}']).expect("end of sec value");
+    format!("{}0{}", &txt[..i], &txt[i + n..])
 }
 
 #[test]
@@ -153,14 +207,7 @@ fn monte_carlo_seed00_matches_python() {
             continue;
         }
         let p = out.join(format!("{name}.json"));
-        let res = covid_u6_engine1::mc::mc_uncertainty(&spec, p.to_str().unwrap()).unwrap();
-        let doc = J::Obj(vec![
-            ("spec".into(), spec),
-            ("result".into(), res),
-            ("sec".into(), J::Float(0.0)),
-            ("model_only".into(), J::Bool(true)),
-        ]);
-        fs::write(&p, covid_test01::py::dumps(&doc)).unwrap();
+        covid_u6_engine1::jobs::run_job(&spec, p.to_str().unwrap()).unwrap();
         check_job(&out, &name, &mut errs);
         n += 1;
     }
@@ -209,4 +256,43 @@ fn stack_table_matches_refill_py() {
     assert_eq!(mc_specs()[41].0, "mc_s02_seed01");
     let spec = &mc_specs()[41].1;
     assert_eq!(spec.get("seed").unwrap().as_i64(), Some(9_000_201));
+}
+
+fn copy_tmm_goldens(out: &Path) {
+    let g = golden();
+    for (name, _) in tmm_specs() {
+        fs::copy(g.join(format!("{name}.json")), out.join(format!("{name}.json"))).unwrap();
+    }
+}
+
+#[test]
+fn summary_and_chain_report_damaged_result_files() {
+    let bin = env!("CARGO_BIN_EXE_covid-u6-engine1");
+    for (tag, damage, needle) in [
+        ("nofield", r#"{"spec": {}, "result": {}}"#, "missing result.max_balance_err"),
+        ("noresult", r#"{"spec": {}}"#, "missing result.max_balance_err"),
+        ("text", r#"{"result": {"max_balance_err": "x"}}"#, "is not a number"),
+        ("broken", "{not json", "invalid JSON"),
+    ] {
+        for step in ["summary", "chain"] {
+            let out = tempdir(&format!("{step}-{tag}"));
+            copy_tmm_goldens(&out);
+            fs::write(out.join("tmm_s03.json"), damage).unwrap();
+            let o = Command::new(bin).args([step, out.to_str().unwrap()]).output().unwrap();
+            let err = String::from_utf8_lossy(&o.stderr);
+            assert_eq!(o.status.code(), Some(1), "{step} {tag}: {err}");
+            assert!(err.contains("tmm_s03.json") && err.contains(needle), "{step} {tag}: {err}");
+            assert!(!err.contains("panicked"), "{step} {tag}: {err}");
+            let _ = fs::remove_dir_all(&out);
+        }
+    }
+    // a missing file is named too
+    let out = tempdir("summary-missing");
+    copy_tmm_goldens(&out);
+    fs::remove_file(out.join("tmm_s07.json")).unwrap();
+    let o = Command::new(bin).args(["summary", out.to_str().unwrap()]).output().unwrap();
+    let err = String::from_utf8_lossy(&o.stderr);
+    assert_eq!(o.status.code(), Some(1), "{err}");
+    assert!(err.contains("tmm_s07.json") && err.contains("cannot read"), "{err}");
+    let _ = fs::remove_dir_all(&out);
 }

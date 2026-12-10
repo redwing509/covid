@@ -22,6 +22,13 @@ python3 compare/compare_det.py E1_DIR E2_DIR E3_DIR REPORT.md
 python3 compare/compare_mc.py  E1_DIR E2_DIR E3_DIR REPORT.md
 ```
 
+Rerunning `mc` on an existing OUT resumes: a seed file is skipped only if it is complete (header, 61 frequency rows on
+the grid, 13 or 10 finite numbers per row) and OUT's `e2_mc_config.txt` / `e3_mc_config.txt` records the same settings
+(samples, relative and thickness sd, grid, and for engine 3 points per wavelength); incomplete files are regenerated,
+different settings are refused (exit 2). An OUT that has Monte Carlo files but no config record (made before this check
+existed) is refused unless `U06_ADOPT_EXISTING=1` says to record the current settings for it. Bad or missing arguments
+exit 2 with a message naming the argument. `cargo test --release` in each engine directory checks this.
+
 `outputs/` holds the deterministic sweeps of engines 2 and 3 and `DET-REPORT.md`. Engine 1's outputs stay on mail
 (`/opt/covid-tools/unit06-sar/results`) and in `/workspace/covid-unit06-engines/e1-results` on the box.
 `compare/finish-unit06.sh` waits for the Monte-Carlo runs and then writes `MC-REPORT.md`.
