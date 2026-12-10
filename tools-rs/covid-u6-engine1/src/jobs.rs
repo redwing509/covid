@@ -397,7 +397,16 @@ fn max_balance_err(dir: &str, name: &str) -> Result<f64, String> {
         .and_then(|r| r.get("max_balance_err"))
         .ok_or_else(|| format!("{shown}: missing result.max_balance_err"))?;
     match v {
-        J::Float(_) | J::Int(_) => Ok(as_f64(v)),
+        J::Float(_) | J::Int(_) => {
+            let x = as_f64(v);
+            // An energy-balance error is |1 - R - sum(absorbed) - transmitted|: finite and not negative. A negative
+            // value could never trip the upper-bound gate, so it must not pass as "small".
+            if x.is_finite() && x >= 0.0 {
+                Ok(x)
+            } else {
+                Err(format!("{shown}: result.max_balance_err {} is not a finite non-negative number", float_repr(x)))
+            }
+        }
         _ => Err(format!("{shown}: result.max_balance_err is not a number")),
     }
 }

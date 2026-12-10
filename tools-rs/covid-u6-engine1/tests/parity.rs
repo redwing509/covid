@@ -273,6 +273,9 @@ fn summary_and_chain_report_damaged_result_files() {
         ("noresult", r#"{"spec": {}}"#, "missing result.max_balance_err"),
         ("text", r#"{"result": {"max_balance_err": "x"}}"#, "is not a number"),
         ("broken", "{not json", "invalid JSON"),
+        ("negative", r#"{"result": {"max_balance_err": -1}}"#, "not a finite non-negative"),
+        ("neginf", r#"{"result": {"max_balance_err": -1e999}}"#, "not a finite non-negative"),
+        ("posinf", r#"{"result": {"max_balance_err": 1e999}}"#, "not a finite non-negative"),
     ] {
         for step in ["summary", "chain"] {
             let out = tempdir(&format!("{step}-{tag}"));

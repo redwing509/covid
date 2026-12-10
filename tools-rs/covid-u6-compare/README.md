@@ -37,7 +37,9 @@ Number formatting copies Python (`.3e` gives `1.234e-05`), and sums use CPython 
 ## Input validation and rule A depth check (Codex review of Covid PR 6, 9 Dec 2026)
 
 These checks are stricter than the Python originals, so on invalid inputs the Rust and Python results differ on purpose.
-On valid inputs, including all committed unit 6 data, the reports are byte-identical to Python (parity tests unchanged).
+What is tested: the 5 golden cases from the Python scripts (PASS and FAIL) and a run on the committed unit 6 data (DET-REPORT.md and
+MC-REPORT.md reproduced byte for byte) give reports, stdout and exit codes identical to Python. Other valid inputs are not
+claimed to be byte-identical; in particular a rule A depth difference that the frozen rule would excuse as a listed tie fails here (below).
 
 - `mc` (rule B): rejects (exit 1, message `input error: ...`) a non-finite value in any seed file, a seed file without
   exactly 61 frequency rows, and a frequency grid that differs from the first file's by more than relative 1e-12

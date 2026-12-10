@@ -25,7 +25,7 @@ The shell original stays until James approves removing it.
 
 ## Parity
 
-`cargo test` runs 8 cases against golden output from the original shell script (`tests/regen-golden.sh`), with fake
+`cargo test` runs 8 cases: 5 against golden output of the original shell script (`tests/regen-golden.sh`) and 3 failure cases against corrected expectations (below), with fake
 `ssh`, `rsync`, `sleep` and a fake compare program shared by both sides: ready at once, two polls needed, ssh
 failures, engine 3 short then complete, rsync failure, compare exit 1 and 2, counts over target. Compared:
 FINISH.log (timestamps normalized), files in `run-e2-mc`, stdout, stderr, exit code, and the sequence of

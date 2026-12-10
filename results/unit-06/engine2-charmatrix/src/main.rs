@@ -150,7 +150,7 @@ fn mc_one(out: &str, si: usize, seed: usize, samples: usize, rel_sd: f64, thick_
         csv.push_str(&row);
         csv.push('\n');
     }
-    let tmp = format!("{p}.tmp");
+    let tmp = format!("{p}.tmp.{}", std::process::id());
     std::fs::write(&tmp, csv).map_err(|e| format!("cannot write {tmp}: {e}"))?;
     std::fs::rename(&tmp, &p).map_err(|e| format!("cannot rename {tmp}: {e}"))?;
     Ok(())
@@ -161,6 +161,54 @@ fn mc_one(out: &str, si: usize, seed: usize, samples: usize, rel_sd: f64, thick_
 /// mixing old and new files (Codex review of PR 6, S1).
 fn mc_config(samples: usize, rel_sd: f64, thick_sd: f64) -> String {
     format!("engine=unit06-e2\nsamples={samples}\nrel_sd={rel_sd:e}\nthick_sd={thick_sd:e}\nnfreq={NF}\nfmin={FMIN:e}\nfmax={FMAX:e}\n")
+}
+
+
+/// Exclusive use of an OUT directory for Monte Carlo runs: a lock file holding the owner's pid. A lock whose owner no
+/// longer exists is taken over. Without this two concurrent runs could write different settings into one OUT
+/// (Codex re-check of PR 6).
+struct OutLock(String);
+
+impl OutLock {
+    fn acquire(out: &str) -> Result<OutLock, String> {
+        let path = format!("{out}/e2_mc.lock");
+        for _ in 0..2 {
+            match std::fs::OpenOptions::new().write(true).create_new(true).open(&path) {
+                Ok(mut f) => {
+                    use std::io::Write as _;
+                    let _ = write!(f, "{}", std::process::id());
+                    return Ok(OutLock(path));
+                }
+                Err(e) if e.kind() == std::io::ErrorKind::AlreadyExists => {
+                    let pid = std::fs::read_to_string(&path).unwrap_or_default();
+                    let alive = pid.trim().parse::<u32>().map(|p| std::path::Path::new(&format!("/proc/{p}")).exists()).unwrap_or(false);
+                    if alive {
+                        return Err(format!("another Monte Carlo run (pid {}) is using {out}; lock file {path}", pid.trim()));
+                    }
+                    let _ = std::fs::remove_file(&path);
+                }
+                Err(e) => return Err(format!("cannot create {path}: {e}")),
+            }
+        }
+        Err(format!("cannot take the lock {path}"))
+    }
+}
+
+impl Drop for OutLock {
+    fn drop(&mut self) {
+        let _ = std::fs::remove_file(&self.0);
+    }
+}
+
+/// Largest seed offset per stack: the RNG seed is base + 1000 * stack + seed, so seeds from 1000 up would reuse
+/// the streams of the next stack, and a huge SEED0 would overflow.
+const MAX_SEED_END: usize = 1000;
+
+fn check_seed_range(seeds: usize, seed0: usize) -> Result<(), String> {
+    match seed0.checked_add(seeds) {
+        Some(end) if end <= MAX_SEED_END => Ok(()),
+        _ => Err(format!("SEED0 + SEEDS must not exceed {MAX_SEED_END} (seed streams of stacks would overlap)")),
+    }
 }
 
 fn check_mc_config(out: &str, cfg: &str) -> Result<(), String> {
@@ -189,14 +237,18 @@ fn check_mc_config(out: &str, cfg: &str) -> Result<(), String> {
             "{out} already has Monte Carlo files but no e2_mc_config.txt, so their settings are unknown.\nIf they were made with these settings, rerun with U06_ADOPT_EXISTING=1 to record them; otherwise use a new OUT directory."
         ));
     }
-    std::fs::write(&path, cfg).map_err(|e| format!("cannot write {path}: {e}"))
+    let tmp = format!("{path}.tmp.{}", std::process::id());
+    std::fs::write(&tmp, cfg).map_err(|e| format!("cannot write {tmp}: {e}"))?;
+    std::fs::rename(&tmp, &path).map_err(|e| format!("cannot rename {tmp}: {e}"))
 }
 
 fn mc(out: &str, seeds: usize, samples: usize, threads: usize, seed0: usize) -> Result<(), String> {
     if seeds == 0 || samples == 0 || threads == 0 {
         return Err("SEEDS, SAMPLES and THREADS must each be at least 1".into());
     }
+    check_seed_range(seeds, seed0)?;
     std::fs::create_dir_all(out).map_err(|e| format!("cannot create {out}: {e}"))?;
+    let _lock = OutLock::acquire(out)?;
     check_mc_config(out, &mc_config(samples, 0.1, 0.2))?;
     let failed = std::sync::Mutex::new(None::<String>);
     let jobs: Vec<(usize, usize)> = (0..stacks().len()).flat_map(|s| (seed0..seed0 + seeds).map(move |k| (s, k))).collect();

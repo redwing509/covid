@@ -44,10 +44,10 @@ and an AVX2+FMA CPU: all 24 TMM sweeps, the seed-00 Monte Carlo run of each stac
 * On that kind of machine `COVID_U6_STRICT=1 cargo test --release` requires byte-identical CSV files and byte-identical
   JSON text once the `"sec"` timing value is normalized. The TMM test runs the command-line binary; the Monte Carlo
   test calls `jobs::run_job`, the function the `mc` step runs for every job, for the seed-00 job of each stack.
-  The tests do not run the whole 480-job `mc` command. A full run of the original code on such a machine (all 24 TMM
-  sweeps and all 480 Monte Carlo runs) gave byte-identical CSV files; that full run was made before the JSON writer
-  was fixed (see below) and has not been repeated since, so for the 504 JSON files only the strict test above backs
-  the claim.
+  The tests cover 24 TMM jobs and 24 Monte Carlo jobs (the seed-00 job of each stack), so 48 job files, not all 504,
+  and they do not run the whole 480-job `mc` command. A full run of the original code on such a machine (all 24 TMM
+  sweeps and all 480 Monte Carlo runs) gave byte-identical CSV files; that run was made before the JSON writer was
+  fixed (see below) and has not been repeated, so the full 504-file JSON claim is not backed by a run of the current code.
 * The job JSON files are written like `json.dump(doc, f)` (one line, `", "` and `": "` separators). Before the
   review fix they were written with `indent=2`, which the parity tests did not notice because they compared parsed
   values; the tests now also compare the text layout with every number masked.

@@ -32,6 +32,9 @@ fn bad_arguments_fail_with_a_message() {
         (vec!["mc", "o", "1", "1", "1", "-3"], "SEED0 '-3'"),
         (vec!["mc", "o", "0", "1", "1"], "at least 1"),
         (vec!["mc", "o", "1", "0", "1"], "at least 1"),
+        (vec!["mc", "o", "1", "1", "1", "1000"], "must not exceed"),
+        (vec!["mc", "o", "2", "1", "1", "18446744073709551615"], "must not exceed"),
+        (vec!["mc", "o", "1001", "1", "1"], "must not exceed"),
         (vec!["sweep"], "OUT"),
         (vec!["sweep", "o", "z"], "stack 'z'"),
         (vec!["sweep", "o", "99"], "out of range"),
@@ -85,5 +88,26 @@ fn resume_checks_configuration_and_completeness() {
     let o = Command::new(BIN).args(["mc", ds, "1", "2", "4"]).env("U06_ADOPT_EXISTING", "1").output().unwrap();
     assert!(o.status.success(), "{}", err(&o));
     assert!(cfg.exists());
+    let _ = fs::remove_dir_all(&d);
+}
+
+#[test]
+fn concurrent_runs_are_refused_and_stale_locks_taken_over() {
+    let d = tmp("lock");
+    fs::create_dir_all(&d).unwrap();
+    let ds = d.to_str().unwrap();
+    let lock = d.join(format!("{X}_mc.lock"));
+    // a live owner (this test process): refused, and its lock is left alone
+    fs::write(&lock, std::process::id().to_string()).unwrap();
+    let o = run(&["mc", ds, "1", "2", "4"]);
+    assert_eq!(o.status.code(), Some(2));
+    assert!(err(&o).contains("another Monte Carlo run"), "{}", err(&o));
+    assert!(lock.exists());
+    assert!(!d.join(format!("{X}_mc_config.txt")).exists());
+    // a dead owner: taken over, and the lock is removed at the end
+    fs::write(&lock, "999999999").unwrap();
+    let o = run(&["mc", ds, "1", "2", "4"]);
+    assert!(o.status.success(), "{}", err(&o));
+    assert!(!lock.exists());
     let _ = fs::remove_dir_all(&d);
 }
