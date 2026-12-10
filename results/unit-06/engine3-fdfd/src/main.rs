@@ -410,39 +410,36 @@ fn mc_config(samples: usize, ppw: f64) -> String {
 }
 
 
-/// Exclusive use of an OUT directory for Monte Carlo runs: a lock file holding the owner's pid. A lock whose owner no
-/// longer exists is taken over. Without this two concurrent runs could write different settings into one OUT
-/// (Codex re-check of PR 6).
-struct OutLock(String);
+/// Exclusive use of an OUT directory for Monte Carlo runs. The lock is an operating-system file lock (`flock`) on
+/// `e3_mc.lock`, taken with `File::try_lock`: it is released when the process ends, however it ends, so there are no
+/// stale locks to take over and no window in which a second run can steal a live lock. The file holds the owner's
+/// pid for the refusal message only; it stays in OUT, unlocked, after the run (removing it would reopen a race).
+struct OutLock(#[allow(dead_code)] std::fs::File);
 
 impl OutLock {
     fn acquire(out: &str) -> Result<OutLock, String> {
+        use std::fs::{File, OpenOptions, TryLockError};
+        use std::io::Write as _;
         let path = format!("{out}/e3_mc.lock");
-        for _ in 0..2 {
-            match std::fs::OpenOptions::new().write(true).create_new(true).open(&path) {
-                Ok(mut f) => {
-                    use std::io::Write as _;
-                    let _ = write!(f, "{}", std::process::id());
-                    return Ok(OutLock(path));
-                }
-                Err(e) if e.kind() == std::io::ErrorKind::AlreadyExists => {
-                    let pid = std::fs::read_to_string(&path).unwrap_or_default();
-                    let alive = pid.trim().parse::<u32>().map(|p| std::path::Path::new(&format!("/proc/{p}")).exists()).unwrap_or(false);
-                    if alive {
-                        return Err(format!("another Monte Carlo run (pid {}) is using {out}; lock file {path}", pid.trim()));
-                    }
-                    let _ = std::fs::remove_file(&path);
-                }
-                Err(e) => return Err(format!("cannot create {path}: {e}")),
+        let mut f: File = OpenOptions::new()
+            .read(true)
+            .write(true)
+            .create(true)
+            .truncate(false)
+            .open(&path)
+            .map_err(|e| format!("cannot open {path}: {e}"))?;
+        match f.try_lock() {
+            Ok(()) => {
+                let _ = f.set_len(0);
+                let _ = write!(f, "{}", std::process::id());
+                Ok(OutLock(f))
             }
+            Err(TryLockError::WouldBlock) => {
+                let pid = std::fs::read_to_string(&path).unwrap_or_default();
+                Err(format!("another Monte Carlo run (pid {}) is using {out}; lock file {path}", pid.trim()))
+            }
+            Err(TryLockError::Error(e)) => Err(format!("cannot lock {path}: {e}")),
         }
-        Err(format!("cannot take the lock {path}"))
-    }
-}
-
-impl Drop for OutLock {
-    fn drop(&mut self) {
-        let _ = std::fs::remove_file(&self.0);
     }
 }
 

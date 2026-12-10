@@ -15,7 +15,7 @@ covid-u6-engine1 chain   OUTDIR     # run.sh: tmm, gate (24 files, balance error
 ```
 
 Output file names and formats are the same as the Python (`tmm_sNN.csv/json`, `mc_sNN_seedMM.csv/json`,
-`SUMMARY.json`). Existing result files are skipped, as in the Python. `summary` and `chain` read the 24 TMM result files; a missing or damaged one is reported as an error naming the file (exit 1), not a panic. The worker-count argument is accepted
+`SUMMARY.json`). Existing result files are skipped, as in the Python. `summary` and `chain` read the 24 TMM result files; a missing or damaged one is reported as an error naming the file (exit 1), not a panic. A `max_balance_err` that is negative, infinite or not a number is also an error (the Python accepted a negative one, which can never trip the `< 1e-6` gate); this is intentionally stricter than the Python. The worker-count argument is accepted
 and ignored (the Rust runs the jobs one after another).
 
 ## How the numbers stay identical to Python

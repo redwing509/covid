@@ -92,22 +92,28 @@ fn resume_checks_configuration_and_completeness() {
 }
 
 #[test]
-fn concurrent_runs_are_refused_and_stale_locks_taken_over() {
+fn concurrent_runs_are_refused_and_dead_owners_do_not_block() {
     let d = tmp("lock");
     fs::create_dir_all(&d).unwrap();
     let ds = d.to_str().unwrap();
     let lock = d.join(format!("{X}_mc.lock"));
-    // a live owner (this test process): refused, and its lock is left alone
-    fs::write(&lock, std::process::id().to_string()).unwrap();
-    let o = run(&["mc", ds, "1", "2", "4"]);
-    assert_eq!(o.status.code(), Some(2));
-    assert!(err(&o).contains("another Monte Carlo run"), "{}", err(&o));
-    assert!(lock.exists());
-    assert!(!d.join(format!("{X}_mc_config.txt")).exists());
-    // a dead owner: taken over, and the lock is removed at the end
+    // another process holds the OS lock (here: this test process): the run is refused, before any config is written
+    {
+        let held = fs::OpenOptions::new().read(true).write(true).create(true).truncate(false).open(&lock).unwrap();
+        held.lock().unwrap();
+        let o = run(&["mc", ds, "1", "2", "4"]);
+        assert_eq!(o.status.code(), Some(2));
+        assert!(err(&o).contains("another Monte Carlo run"), "{}", err(&o));
+        assert!(lock.exists());
+        assert!(!d.join(format!("{X}_mc_config.txt")).exists());
+    }
+    // the holder is gone (lock released); a leftover lock file, even with a dead or garbage pid in it, does not block
     fs::write(&lock, "999999999").unwrap();
     let o = run(&["mc", ds, "1", "2", "4"]);
     assert!(o.status.success(), "{}", err(&o));
-    assert!(!lock.exists());
+    assert!(d.join(format!("{X}_mc_config.txt")).exists());
+    // a finished run releases the lock, so the next run can take it again
+    let o = run(&["mc", ds, "1", "2", "4"]);
+    assert!(o.status.success(), "{}", err(&o));
     let _ = fs::remove_dir_all(&d);
 }

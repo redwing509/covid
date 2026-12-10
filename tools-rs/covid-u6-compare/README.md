@@ -37,9 +37,12 @@ Number formatting copies Python (`.3e` gives `1.234e-05`), and sums use CPython 
 ## Input validation and rule A depth check (Codex review of Covid PR 6, 9 Dec 2026)
 
 These checks are stricter than the Python originals, so on invalid inputs the Rust and Python results differ on purpose.
-What is tested: the 5 golden cases from the Python scripts (PASS and FAIL) and a run on the committed unit 6 data (DET-REPORT.md and
-MC-REPORT.md reproduced byte for byte) give reports, stdout and exit codes identical to Python. Other valid inputs are not
-claimed to be byte-identical; in particular a rule A depth difference that the frozen rule would excuse as a listed tie fails here (below).
+What `cargo test` proves: the 5 golden cases from the Python scripts (`det-real`, `det-fail`, `mc-real`, `mc-k5k7`, `mc-fail`, table
+above) give reports, stdout and exit codes identical to Python. `det-real` runs on the committed unit 6 sweeps and its report
+is byte-identical to the committed `results/unit-06/DET-REPORT.md`. The Monte Carlo cases cover stack 0 (20 seeds per engine)
+only; the full all-stack `MC-REPORT.md` is not reproduced by any test (engine 1's Monte Carlo files are not in the repository).
+It was reproduced once by hand (full-data check above). Other valid inputs are not claimed to be byte-identical; in particular
+a rule A depth difference that the frozen rule would excuse as a listed tie fails here (below).
 
 - `mc` (rule B): rejects (exit 1, message `input error: ...`) a non-finite value in any seed file, a seed file without
   exactly 61 frequency rows, and a frequency grid that differs from the first file's by more than relative 1e-12

@@ -27,7 +27,7 @@ the grid, 13 or 10 finite numbers per row) and OUT's `e2_mc_config.txt` / `e3_mc
 (samples, relative and thickness sd, grid, and for engine 3 points per wavelength); incomplete files are regenerated,
 different settings are refused (exit 2). An OUT that has Monte Carlo files but no config record (made before this check
 existed) is refused unless `U06_ADOPT_EXISTING=1` says to record the current settings for it. Bad or missing arguments
-exit 2 with a message naming the argument; SEED0 + SEEDS must not exceed 1000 (the RNG seed is base + 1000 x stack + seed, so larger offsets would reuse the next stack's streams). A lock file `e2_mc.lock` / `e3_mc.lock` (holding the pid) keeps two runs from using one OUT at once; a lock whose process is gone is taken over. `cargo test --release` in each engine directory checks this.
+exit 2 with a message naming the argument; SEED0 + SEEDS must not exceed 1000 (the RNG seed is base + 1000 x stack + seed, so larger offsets would reuse the next stack's streams). An operating-system file lock on `e2_mc.lock` / `e3_mc.lock` in OUT keeps two runs from using one OUT at once (the second exits 2 and names the first run's pid); the lock is released when the process ends, however it ends, so a leftover lock file never blocks a later run and nothing has to be cleaned up. `cargo test --release` in each engine directory checks this.
 
 `outputs/` holds the deterministic sweeps of engines 2 and 3 and `DET-REPORT.md`. Engine 1's outputs stay on mail
 (`/opt/covid-tools/unit06-sar/results`) and in `/workspace/covid-unit06-engines/e1-results` on the box.
