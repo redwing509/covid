@@ -1,5 +1,5 @@
 //! Parity: stdout, stderr and exit code must equal what the original Python
-//! script produced on each fixture (tests/regen-golden.sh writes the golden files).
+//! script produced on each fixture (the golden files are committed; see ../PARITY-FIXTURES.md).
 
 use std::fs;
 use std::path::PathBuf;

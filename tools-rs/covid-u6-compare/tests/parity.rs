@@ -1,6 +1,6 @@
 //! Parity tests: the Rust binary must reproduce, byte for byte, the report, stdout
 //! and exit code that the original Python scripts produced on the same inputs
-//! (golden files written by tests/regen-golden.sh from compare_det.py / compare_mc.py).
+//! (golden files written from compare_det.py / compare_mc.py, now removed; see ../PARITY-FIXTURES.md).
 
 use std::fs;
 use std::path::{Path, PathBuf};
@@ -26,7 +26,7 @@ fn copy_dir(src: &Path, dst: &Path) {
     }
 }
 
-/// Same edits as the awk step in regen-golden.sh.
+/// Same edits as the awk step of the (removed) regen-golden.sh that wrote the goldens.
 fn perturb(spec: &Path, root: &Path) {
     for line in fs::read_to_string(spec).unwrap().lines() {
         if line.starts_with('#') || line.trim().is_empty() {

@@ -56,7 +56,7 @@ and an AVX2+FMA CPU: all 24 TMM sweeps, the seed-00 Monte Carlo run of each stac
 * numpy's own `np.exp` on AVX-512 CPUs is not libm's `exp`; the Monte Carlo step matches the AVX2 behaviour.
 * Known-answer tests cover the random generator (4 seeds incl. a seed above 2^32) and `np.percentile`.
 
-The old Python (`results/unit-06/engine1-reference/unit06_sar.py`) is kept for comparison; it needs the `ccq` package from cancer-compute.
+The old Python (`results/unit-06/engine1-reference/unit06_sar.py`) was removed from the repository (git history, `8486c49`). It needed the `ccq` package from cancer-compute, so it could not be rerun from this repository; the golden files are the output it wrote on mail (see `../PARITY-FIXTURES.md`).
 
 Linux only (links glibc's libm for `cpow`, `csqrt`, `cexp`). Rust 1.89.
 

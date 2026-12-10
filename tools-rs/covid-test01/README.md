@@ -16,12 +16,12 @@ Differences from the Python runner, on purpose:
 - the default root is the current directory (the Python default was the script's repo); `COVID_TOOLS_BIN`
   can point at another tool directory (the tests use it for fake tools).
 
-The Python original stays until James approves removing it.
+The Python original was removed (git history, `8486c49`); see `../PARITY-FIXTURES.md`.
 
 ## Parity
 
 - `cargo test` runs 20 fixture cases against golden bundles written by the original Python runner
-  (`tests/regen-golden.sh`, same fake tools in `tests/fake-bin`, synthetic sequences): every decision letter
+  (committed in `tests/fixtures/golden`, same fake tools in `tests/fake-bin`, synthetic sequences): every decision letter
   (A-blast, B-blast, A, A-nested, B, C-neither, C-unrooted, C-homology, C-alignment, C-BLAST, C-support), tied
   bitscores, versionless BLAST accessions, quoted Newick leaves, missing tree, and three error exits.
   Each bundle holds stdout, stderr, exit code and every file the runner writes (BLAST-SUMMARY.json, TRIM-INFO.json,

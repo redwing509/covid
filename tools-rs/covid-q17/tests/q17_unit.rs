@@ -1,5 +1,5 @@
 //! Rust versions of tests/test_q17.py, plus exact comparisons against outputs of the original Python
-//! functions (tests/fixtures/unit, written by tests/regen-unit-golden.py).
+//! functions (tests/fixtures/unit, committed in tests/fixtures/unit).
 
 use covid_q17::kmer::{canonical_kmers, jaccard, mash_distance, neighbor_joining, K};
 use covid_q17::runner::{method3, sort_keys, validate_selection, Fail, G};

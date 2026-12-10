@@ -8,7 +8,7 @@ Rust port (Rust 1.89.0, standard library only, no crates) of the Covid unit 6 en
 | `covid-u6-compare mc E1_DIR E2_DIR E3_DIR REPORT.md [E2_SEEDS E3_SEEDS]` | `results/unit-06/compare/compare_mc.py` | Rule B, Monte Carlo (env `STACKS=0,1,...`) |
 
 Same arguments, same report file, same stdout and same exit code (0 PASS, 1 FAIL or error) as the Python scripts.
-The Python originals stay in place until James approves removing them.
+The Python originals were removed (they are in git history at `8486c49`); see `../PARITY-FIXTURES.md`.
 
 ```
 cargo +1.89.0 build --release
@@ -18,7 +18,7 @@ cargo +1.89.0 build --release
 ## Parity
 
 `cargo test` checks the Rust binary byte for byte (report, stdout, exit code) against golden files that the
-**original Python scripts** wrote on the same inputs (`tests/regen-golden.sh` regenerates them):
+**original Python scripts** wrote on the same inputs (committed fixtures; provenance in `../PARITY-FIXTURES.md`):
 
 | case | inputs | Python verdict |
 |---|---|---|

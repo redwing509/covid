@@ -16,6 +16,6 @@ Python's `str.splitlines()`, headers take the first whitespace word, and the mea
 
 `cargo test` runs the binary on the 9 fixtures in `tests/fixtures` (normal, 15 x 29,903 genome-length, CRLF,
 lower case, preamble before the first header, unequal lengths, all gap, single sequence, empty) and checks stdout,
-stderr and exit code against golden files written by the original Python script (`tests/regen-golden.sh`).
+stderr and exit code against golden files written by the original Python script (committed in `tests/fixtures/golden`).
 A one-off fuzz run of 300 random FASTA files (mixed line endings, tabs, odd headers) also matched on 7 Dec 2026.
-The Python original stays until James approves removing it.
+The Python original was removed (git history, `8486c49`); see `../PARITY-FIXTURES.md`.

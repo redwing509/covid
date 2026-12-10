@@ -22,12 +22,12 @@ Differences from the Python runner, on purpose:
   can point at another tool directory (the tests use it for fake tools).
 
 `tests/test_q17.py` is ported too (`tests/q17_unit.rs`: frozen agreement document, pins, k-mers, Mash, NJ,
-tree rule, Method 3 rule, committed selection). The Python originals stay until James approves removing them.
+tree rule, Method 3 rule, committed selection). The Python originals were removed (git history, `8486c49`); see `../PARITY-FIXTURES.md`.
 
 ## Parity
 
 - `cargo test` runs 44 fixture cases (`tests/fixtures/base` plus each case's overlay, synthetic sequences)
-  against golden bundles written by the original Python runner (`tests/regen-golden.sh`, fake MAFFT/IQ-TREE in
+  against golden bundles written by the original Python runner (committed in `tests/fixtures/golden`, fake MAFFT/IQ-TREE in
   `tests/fake-bin`): T-protocol and T-full trees, every Method 2 verdict branch (AGREE, DISAGREE, supported
   mixed placement, inferred outgroup split, low support, UFBoot-only and bad labels, leaf mismatch, missing
   tree/report), MAFFT failure, empty/ragged/CRLF alignments, low identity, identity gate with no pairs,
@@ -35,7 +35,7 @@ tree rule, Method 3 rule, committed selection). The Python originals stay until 
   exit code and every file written (`method3-pairs.json` as its SHA-256 except in `agree-tfull`).
   Timestamps and paths are normalized.
 - `tests/q17_unit.rs` compares `assess_tree`, `method3` (including a primary-vs-NJ conflict) and
-  `neighbor_joining` output with the Python functions' JSON (`tests/regen-unit-golden.py`).
+  `neighbor_joining` output with the Python functions' JSON (committed in `tests/fixtures/unit`).
 - Real data, 7 Dec 2026 (box): the real Q-17 inputs (64-record FASTA, selection, BLAST tables) with the
   recorded MAFFT alignment and IQ-TREE tree replayed by the fake tools: Python and Rust outputs were
   byte-identical (12 files plus stdout), and `method3.json` / `method3-pairs.json` are byte-identical to the

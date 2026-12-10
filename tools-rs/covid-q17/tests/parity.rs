@@ -1,7 +1,7 @@
 //! Parity: for each fixture case (tests/fixtures/base plus the case's overlay/), the Rust binary must leave the
 //! same files under results/test-01/q17 (SUMMARY.json, method2.json, method3.json, method3-pairs.json,
 //! commands.log, TRIM-INFO.json, FASTA work files, IQ-TREE copies), the same stdout, stderr and exit code as the
-//! original tools/q17_run.py did (golden bundles from tests/regen-golden.sh, same fake tools).
+//! original tools/q17_run.py did (committed golden bundles, same fake tools; see ../PARITY-FIXTURES.md).
 //! Normalized on both sides: paths (@ROOT@/@CRATE@) and run timestamps (@NOW@). Intended differences: the
 //! identity gate is `covid-pairwise-identity <aln>` (in-process) instead of `python3 identity-gate-script.py
 //! <aln>`, and no copy of identity-gate-script.py is written.

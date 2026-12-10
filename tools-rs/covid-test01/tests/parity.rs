@@ -1,6 +1,6 @@
 //! Parity: for each fixture case, the Rust binary must leave exactly the same files (BLAST-SUMMARY.json,
 //! TRIM-INFO.json, commands.log, FASTA work files, IQ-TREE copies), stdout, stderr and exit code as the
-//! original tools/test01_run.py did (golden bundles from tests/regen-golden.sh, same fake tools).
+//! original tools/test01_run.py did (committed golden bundles, same fake tools; see ../PARITY-FIXTURES.md).
 //! Paths are normalized to @ROOT@ / @CRATE@. The one intended difference: the identity-gate line in
 //! commands.log names the Rust gate (`$ covid-pairwise-identity <aln>`) instead of `python3 identity-gate-script.py`.
 
