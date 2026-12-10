@@ -2,10 +2,10 @@
 
 Rust port (Rust 1.89.0, standard library only, no crates) of the Covid unit 6 engine-agreement checks:
 
-| subcommand | replaces | rule |
-|---|---|---|
-| `covid-u6-compare det E1_DIR E2_DIR E3_DIR REPORT.md` | `results/unit-06/compare/compare_det.py` | Rule A, deterministic sweep |
-| `covid-u6-compare mc E1_DIR E2_DIR E3_DIR REPORT.md [E2_SEEDS E3_SEEDS]` | `results/unit-06/compare/compare_mc.py` | Rule B, Monte Carlo (env `STACKS=0,1,...`) |
+| subcommand | rule |
+|---|---|
+| `covid-u6-compare det E1_DIR E2_DIR E3_DIR REPORT.md` | Rule A, deterministic sweep |
+| `covid-u6-compare mc E1_DIR E2_DIR E3_DIR REPORT.md [E2_SEEDS E3_SEEDS]` | Rule B, Monte Carlo (env `STACKS=0,1,...`) |
 
 Same arguments, same report file, same stdout and same exit code (0 PASS, 1 FAIL or error) as the Python scripts.
 The Python originals were removed (they are in git history at `8486c49`); see `../PARITY-FIXTURES.md`.

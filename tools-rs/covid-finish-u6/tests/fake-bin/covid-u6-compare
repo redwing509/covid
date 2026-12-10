@@ -1,0 +1,6 @@
+#!/bin/bash
+# Golden run only: covid-u6-compare mc args... -> fake-compare args... (the shell script and covid-finish-u6 both run
+# the Rust covid-u6-compare now)
+[ "$1" = mc ] || { echo "bad subcommand $1" >&2; exit 2; }
+shift
+exec "$(dirname "$0")/fake-compare" "$@"

@@ -3,8 +3,8 @@
 //! for them is kept in tests/fixtures/shell-golden/. The five successful cases still match the shell script.
 //! Parity: for each case, covid-finish-u6 must leave the same FINISH.log, run-e2-mc contents, stdout, stderr
 //! and exit code, and make the same ssh/rsync/sleep calls, as the original finish-unit06.sh (golden output
-//! from tests/regen-golden.sh). Both use the same fake ssh, rsync, sleep and compare; the golden's
-//! `python3 .../compare_mc.py` corresponds to `covid-u6-compare mc` here (the compare program itself is
+//! from tests/regen-golden.sh). Both use the same fake ssh, rsync, sleep and compare, and both run
+//! `covid-u6-compare mc` (the compare program itself is
 //! tested in the covid-u6-compare crate). Log timestamps are normalized.
 use std::fs;
 use std::path::{Path, PathBuf};
@@ -104,7 +104,7 @@ fn every_case_matches_shell() {
             .env("PATH", &path)
             .env("FINISH_DIR", &root)
             .env("FINISH_POLL_SECS", "600")
-            .env("COVID_U6_COMPARE", fake.join("fake-u6-compare"))
+            .env("COVID_U6_COMPARE", fake.join("covid-u6-compare"))
             .env("FAKE_CASE", case)
             .env("FAKE_STATE", &state)
             .output()

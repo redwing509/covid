@@ -1,6 +1,6 @@
 # covid-test01
 
-Rust port (Rust 1.89.0, std only; uses the sibling `covid-pairwise-identity` crate) of `tools/test01_run.py`,
+Rust port (Rust 1.89.0, std only; uses the sibling `covid-pairwise-identity` crate) of the Python Test 1 runner (removed from the repository, git history at `8486c49`),
 the pre-registered Covid Test 1 genome classification runner. Same pinned commands (BLAST+, MAFFT, IQ-TREE from
 `/opt/covid-tools/bin`), same decision rule, same files written, same stdout and exit codes.
 
@@ -12,7 +12,7 @@ cargo +1.89.0 build --release
 Differences from the Python runner, on purpose:
 
 - the identity gate runs in-process (the Rust `covid-pairwise-identity` port) instead of starting
-  `python3 identity-gate-script.py`, so that one line of `commands.log` reads `$ covid-pairwise-identity <aln>`;
+  the Python identity-gate script, so that one line of `commands.log` reads `$ covid-pairwise-identity <aln>`;
 - the default root is the current directory (the Python default was the script's repo); `COVID_TOOLS_BIN`
   can point at another tool directory (the tests use it for fake tools).
 

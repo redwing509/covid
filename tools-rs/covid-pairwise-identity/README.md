@@ -1,7 +1,7 @@
 # covid-pairwise-identity
 
-Rust port (Rust 1.89.0, std only) of `tools/test01_mean_pairwise_identity.py`, the Test 1 identity gate
-(same code as `results/test-01/run-logs/identity-gate-script.py`, which `tools/test01_run.py` calls).
+Rust port (Rust 1.89.0, std only) of the Python Test 1 identity-gate script, which the Python Test 1 runner called
+(both removed from the repository, git history at `8486c49`; the two copies were the same file).
 
 ```
 cargo +1.89.0 build --release

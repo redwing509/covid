@@ -18,8 +18,8 @@ cd engine2-charmatrix && cargo +1.89.0 build --release
 ./target/release/unit06-e2 mc OUT SEEDS SAMPLES THREADS [SEED0]
 ./target/release/unit06-e2 summary                    # photon energy
 # engine3-fdfd: same commands, binary unit06-e3 (`photon` instead of `summary`)
-covid-u6-compare det E1_DIR E2_DIR E3_DIR REPORT.md   # tools-rs/covid-u6-compare (replaces compare/compare_det.py)
-covid-u6-compare mc  E1_DIR E2_DIR E3_DIR REPORT.md   # replaces compare/compare_mc.py
+covid-u6-compare det E1_DIR E2_DIR E3_DIR REPORT.md   # tools-rs/covid-u6-compare, rule A
+covid-u6-compare mc  E1_DIR E2_DIR E3_DIR REPORT.md   # rule B
 ```
 
 Rerunning `mc` on an existing OUT resumes: a seed file is skipped only if it is complete (header, 61 frequency rows on

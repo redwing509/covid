@@ -1,6 +1,6 @@
 #!/bin/bash
 # Writes tests/fixtures/golden/<case>.txt by running the ORIGINAL finish-unit06.sh on each case with fake
-# ssh, rsync, sleep and python3 (which runs the shared fake-compare). Only edit: the cd target comes from
+# ssh, rsync, sleep and covid-u6-compare (which runs the shared fake-compare). Only edit: the cd target comes from
 # FINISH_DIR and the 600 s sleep is fake.
 # Output goes to tests/fixtures/shell-golden/ (the shell script's behaviour). tests/fixtures/golden/ holds the
 # expected covid-finish-u6 output; since the M3 fix its three failure cases differ from the shell, so this script

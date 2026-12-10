@@ -1,4 +1,0 @@
-#!/bin/bash
-# Golden run only: python3 SCRIPT args... -> fake-compare args...
-shift
-exec "$(dirname "$0")/fake-compare" "$@"

@@ -1,6 +1,6 @@
 # covid-u6-engine1
 
-Rust port of Covid unit 6 **engine 1** (`results/unit-06/engine1-reference/unit06_sar.py` and `run.sh`):
+Rust port of Covid unit 6 **engine 1** (its Python driver, removed from the repository, git history at `8486c49`, and `run.sh`):
 the analytic transfer-matrix model of plane-wave absorption (SAR, per 1 W/m² incident) in skin, fat and
 muscle slabs, with the 4-Cole-Cole tissue model of Gabriel, Lau and Gabriel (1996). It also ports the
 parts of cancer-compute's `ccq` package that engine 1 uses: `analytic.py` (`layered`),
@@ -56,7 +56,7 @@ and an AVX2+FMA CPU: all 24 TMM sweeps, the seed-00 Monte Carlo run of each stac
 * numpy's own `np.exp` on AVX-512 CPUs is not libm's `exp`; the Monte Carlo step matches the AVX2 behaviour.
 * Known-answer tests cover the random generator (4 seeds incl. a seed above 2^32) and `np.percentile`.
 
-The old Python (`results/unit-06/engine1-reference/unit06_sar.py`) was removed from the repository (git history, `8486c49`). It needed the `ccq` package from cancer-compute, so it could not be rerun from this repository; the golden files are the output it wrote on mail (see `../PARITY-FIXTURES.md`).
+The old Python driver was removed from the repository (git history, `8486c49`). It needed the `ccq` package from cancer-compute, so it could not be rerun from this repository; the golden files are the output it wrote on mail (see `../PARITY-FIXTURES.md`).
 
 Linux only (links glibc's libm for `cpow`, `csqrt`, `cexp`). Rust 1.89.
 

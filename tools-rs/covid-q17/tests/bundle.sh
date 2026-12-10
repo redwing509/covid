@@ -1,8 +1,8 @@
 #!/bin/bash
 # bundle.sh ROOT OUTDIR CRATE_DIR CASE_DIR: prints stdout/stderr/rc from OUTDIR and every file the Q-17 runner wrote
 # under ROOT/results/test-01/q17, normalized: ROOT/crate paths -> @ROOT@/@CRATE@, run timestamps -> @NOW@, and
-# the Python identity-gate command (python3 .../identity-gate-script.py) -> covid-pairwise-identity.
-# identity-gate-script.py (the Python runner's copy of the gate script) is left out; method3-pairs.json is
+# the Python identity-gate command (python3 running the Python gate script) -> covid-pairwise-identity.
+# The Python runner's copy of the gate script is left out; method3-pairs.json is
 # recorded as its SHA-256 unless CASE_DIR/full-pairs exists.
 root=$1 out=$2 cr=$3 case=$4
 norm() {

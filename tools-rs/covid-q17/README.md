@@ -1,7 +1,7 @@
 # covid-q17
 
 Rust port (Rust 1.89.0, std only; uses the sibling `covid-test01` and `covid-pairwise-identity` crates) of
-`tools/q17_run.py`, the Q-17 verification runner: Method 2 (T-protocol site-homology trim, falling back to
+the Python Q-17 verification runner (removed from the repository, git history at `8486c49`): Method 2 (T-protocol site-homology trim, falling back to
 T-full; MAFFT 7.526 + IQ-TREE 3.1.4 from `/opt/covid-tools/bin`; monophyly rule) and Method 3 (k = 21
 canonical k-mers, Jaccard, Mash distance, nearest/mean rule, neighbor-joining topology). It does not change
 the Test 1 letter (B-blast). Same pins check (FASTA SHA-256, record count, selection, tool versions), same
@@ -16,12 +16,12 @@ Q17_ROOT=/path/to/covid ./target/release/covid-q17   # Q17_RESULT_DIR overrides 
 Differences from the Python runner, on purpose:
 
 - the identity gate runs in-process (the Rust `covid-pairwise-identity` port) instead of
-  `python3 identity-gate-script.py`, so that line of `commands.log` (and a failure note, if any) reads
-  `covid-pairwise-identity <aln>`, and no `identity-gate-script.py` copy is written to the result directory;
+  the Python identity-gate script, so that line of `commands.log` (and a failure note, if any) reads
+  `covid-pairwise-identity <aln>`, and no copy of the Python identity-gate script is written to the result directory;
 - the default root is the current directory (the Python default was the script's repo); `COVID_TOOLS_BIN`
   can point at another tool directory (the tests use it for fake tools).
 
-`tests/test_q17.py` is ported too (`tests/q17_unit.rs`: frozen agreement document, pins, k-mers, Mash, NJ,
+The Python unit tests are ported too (`tests/q17_unit.rs`: frozen agreement document, pins, k-mers, Mash, NJ,
 tree rule, Method 3 rule, committed selection). The Python originals were removed (git history, `8486c49`); see `../PARITY-FIXTURES.md`.
 
 ## Parity
@@ -40,10 +40,10 @@ tree rule, Method 3 rule, committed selection). The Python originals were remove
   recorded MAFFT alignment and IQ-TREE tree replayed by the fake tools: Python and Rust outputs were
   byte-identical (12 files plus stdout), and `method3.json` / `method3-pairs.json` are byte-identical to the
   committed 22 Nov 2026 run (AGREE, nearest NC_004718.3, D_M 0.143719; overall PASS).
-- Real tools, 7 Dec 2026 on mail: the original `q17_run.py` and then `covid-q17` on the real Q-17 inputs (64-record
+- Real tools, 7 Dec 2026 on mail: the original Python runner and then `covid-q17` on the real Q-17 inputs (64-record
   FASTA, selection, BLAST tables) with the real MAFFT 7.526 and IQ-TREE 3.1.4 in `/opt/covid-tools/bin` (one IQ-TREE run
   each, one thread, nice 19). Every file matched after normalizing the two result-directory paths, the run
   timestamps and IQ-TREE's own timing lines: SUMMARY.json, method2.json, method3.json, method3-pairs.json,
   commands.log, TRIM-INFO.json, the MAFFT alignment, and IQ-TREE's treefile, contree, splits, mldist, bionj, report,
   log, checkpoint and model files (the last two after gunzip). Both runs: Method 2 AGREE, Method 3 AGREE, overall
-  PASS. The only other differences are the intended identity-gate line and the missing identity-gate-script.py copy.
+  PASS. The only other differences are the intended identity-gate line and the missing copy of the Python identity-gate script.
